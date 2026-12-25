@@ -648,7 +648,7 @@ if (m.containsKey(kod)) throw new IllegalArgumentException("Yinelenen kod");`,
       ects: 4,
       midterm: 60,
       targetText: "Final: 31.12.2026 11:00 · 1NF→2NF→3NF Normalizasyon + Canlı SQL Lab",
-      strategy: "🔥 DİKKAT: Hoca Hafta 7 Normalizasyonu (1NF→2NF→3NF, Anomaliler, Kayıpsız Ayrıştırma) vizelerden sonra işledi ve final sınavında yüksek puan ağırlığına sahiptir! Final çekirdeği: Hafta 7 Normalizasyon + Hafta 10–14 (DML, DDL, JOIN, GROUP BY/HAVING, Alt Sorgular/Küme/VIEW/GRANT).",
+      strategy: "🔥 25.12 FİNAL KAPSAMI: Baştan sona (vize öncesi dahil), klasik ağırlıklı! Kesin odak: Chen ER (Metin ↔ Diyagram), Hafta 7 Normalizasyon (1NF→2NF→3NF), Uzun SQL (DML, DDL, JOIN, CASE, Alt Sorgu) ve 'Verilen tablolara göre sorgu çıktısı ne olur?' soruları. NOT: GROUP BY / HAVING bu dönem MUAF (2. dönemde çıkacak)!",
       notes: [
         {
           id: "vt-h10",
