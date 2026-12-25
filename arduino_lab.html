@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dnyARDUINO v4 Sanal Lab · Deney 1–12 | Final Çalışma Stüdyosu</title>
+  <link rel="stylesheet" href="arduino_lab.css" />
+</head>
+<body>
+  <header class="lab-topbar">
+    <div class="lab-brand">
+      <a href="index.html?course=gomulu&mode=notes" class="back-btn">← Ana Portala Dön</a>
+      <div class="lab-title-group">
+        <span class="lab-badge">BLG-2109 · dnyARDUINO v4</span>
+        <h1>🔌 Gömülü Sistemler Sanal Deney Laboratuvarı</h1>
+      </div>
+    </div>
+
+    <div class="lab-top-controls">
+      <div class="progress-pill" id="labProgressPill">
+        <span>Tamamlanan: <strong id="labDoneCount">0 / 12</strong></span>
+        <div class="mini-bar"><div class="mini-bar-fill" id="labProgressFill"></div></div>
+      </div>
+
+      <div class="speed-group" title="delay() simülasyon hızı">
+        <button type="button" class="speed-btn active" data-speed="1">1× Gerçek</button>
+        <button type="button" class="speed-btn" data-speed="5">5× Hızlı</button>
+      </div>
+
+      <button type="button" id="muteBtn" class="icon-pill" title="Buzzer sesini aç/kapat">🔊 Ses Açık</button>
+    </div>
+  </header>
+
+  <div class="lab-shell">
+    <!-- Left Rail: Deney 1 -> 12 -->
+    <aside class="exp-rail" aria-label="Deney listesi">
+      <div class="rail-header">
+        <span>DENEY FÖYÜ (1–12)</span>
+        <span class="rail-sub">Sırayla tamamla</span>
+      </div>
+      <div id="expList" class="exp-list"></div>
+    </aside>
+
+    <!-- Center Column: Brief + Code Editor + Rubric -->
+    <main class="editor-stage">
+      <section class="exp-brief" id="expBrief"></section>
+
+      <section class="editor-card">
+        <div class="editor-bar">
+          <div class="editor-dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="editor-file" id="editorFileName">deney_01.ino</span>
+            <span class="cursor-pos" id="cursorPos">Satır 1, Sütun 1</span>
+          </div>
+          <div class="editor-actions">
+            <button type="button" id="verifyBtn" class="btn-verify" title="Kodu Arduino IDE gibi derleyip hataları satır satır göster">✓ Doğrula</button>
+            <button type="button" id="runBtn" class="btn-run">▶ Yükle &amp; Çalıştır</button>
+            <button type="button" id="stopBtn" class="btn-stop" disabled>⏹ Durdur</button>
+            <button type="button" id="checkBtn" class="btn-check">✅ Rubrik</button>
+          </div>
+        </div>
+
+        <!-- Arduino IDE Synced Editor: Line Gutter + Live Syntax Highlight + Transparent Textarea -->
+        <div class="ide-editor-wrap" id="ideEditorWrap">
+          <div class="ide-gutter" id="ideGutter" aria-hidden="true"></div>
+          <div class="ide-code-area">
+            <pre class="ide-highlight" id="ideHighlight" aria-hidden="true"></pre>
+            <textarea id="codeEditor" class="code-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <div class="footer-left">
+            <button type="button" id="hintBtn" class="btn-ghost">💡 İpucu</button>
+            <button type="button" id="solutionBtn" class="btn-ghost">🔓 Föy Çözümünü Yükle</button>
+            <button type="button" id="resetCodeBtn" class="btn-ghost">↺ Şablona Sıfırla</button>
+          </div>
+          <div class="footer-right">
+            <span class="shortcut-hint">Ctrl+Enter: Çalıştır · Tab: Girinti · Doğru komutlar renklenir!</span>
+          </div>
+        </div>
+
+        <!-- Arduino IDE Compiler / Diagnostics Output Console -->
+        <div class="ide-console" id="ideConsole">
+          <div class="ide-console-head">
+            <span>🛠️ Arduino IDE Çıktı &amp; Hata Konsolu</span>
+            <span class="console-badge ok" id="consoleBadge">Hazır</span>
+          </div>
+          <div class="ide-console-body" id="ideConsoleBody">
+            <div class="c-line info">Kodu yazıp <strong>✓ Doğrula</strong> veya <strong>▶ Yükle &amp; Çalıştır</strong> butonuna bas. Hatalar satır numarasıyla burada listelenir.</div>
+          </div>
+        </div>
+
+        <div id="runtimeAlert" class="runtime-alert hidden"></div>
+        <div id="hintBox" class="info-box hidden"></div>
+        <div id="rubricBox" class="rubric-box hidden"></div>
+      </section>
+    </main>
+
+    <!-- Right Column: Live Virtual dnyARDUINO v4 Board + Serial Monitor -->
+    <aside class="board-stage">
+      <section class="board-card">
+        <div class="board-header">
+          <div>
+            <span class="board-chip">ATmega328P · 5V · 16 MHz</span>
+            <h2>dnyARDUINO v4 Sanal Kart</h2>
+          </div>
+          <span class="sim-status idle" id="simStatusBadge">● HAZIR</span>
+        </div>
+
+        <!-- Dynamic Active Components for Current Experiment -->
+        <div id="boardWidgets" class="board-widgets"></div>
+
+        <!-- Live Pin State Strip -->
+        <div class="pin-strip-wrap">
+          <div class="pin-strip-title">CANLI PİN DURUMLARI (D2–D12 · A0)</div>
+          <div id="pinStrip" class="pin-strip"></div>
+        </div>
+      </section>
+
+      <!-- Live Interactive Serial Monitor -->
+      <section class="serial-card">
+        <div class="serial-header">
+          <span>📟 Seri Monitör <small id="serialBaud">9600 baud (kapalı)</small></span>
+          <button type="button" id="clearSerialBtn" class="btn-tiny">Temizle</button>
+        </div>
+        <div id="serialOutput" class="serial-output"></div>
+        <form id="serialForm" class="serial-input-row">
+          <input type="text" id="serialInput" placeholder="Seri Monitöre veri gönder (ör. 700 veya Merhaba)..." autocomplete="off" />
+          <button type="submit" class="btn-send">Gönder</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <script src="arduino_lab_data.js"></script>
+  <script src="arduino_lab.js"></script>
+</body>
+</html>

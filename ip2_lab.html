@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP2 (Laravel & Canlı JS/DOM) Sanal Lab · Deney 1–10 | Final Çalışma Stüdyosu</title>
+  <link rel="stylesheet" href="ip2_lab.css" />
+</head>
+<body>
+  <header class="lab-topbar">
+    <div class="lab-brand">
+      <a href="index.html?course=ip2&mode=notes" class="back-btn">← Ana Portala Dön</a>
+      <div class="lab-title-group">
+        <span class="lab-badge">BLG-2105 · MURAT SARI MÜFREDATI · LARAVEL &amp; JS/DOM</span>
+        <h1>🌐 İnternet Programcılığı II (Laravel + Canlı JS) Sanal Lab</h1>
+      </div>
+    </div>
+
+    <div class="lab-top-controls">
+      <div class="progress-pill">
+        <span>Temel: <strong id="labDoneCount">0 / 10</strong></span>
+        <span class="pill-sep">·</span>
+        <span>Ek Görev: <strong id="labBonusCount">0 / 20</strong></span>
+        <div class="mini-bar"><div class="mini-bar-fill" id="labProgressFill"></div></div>
+      </div>
+
+      <div class="mode-group" title="Rehberli modda temel kod referansı açık; Kör Sınav modunda kâğıt gibi sıfırdan yazarsın">
+        <button type="button" class="mode-btn active" data-lab-mode="guided">📖 Rehberli Mod</button>
+        <button type="button" class="mode-btn" data-lab-mode="exam">📝 Kör Sınav</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lab-shell">
+    <!-- Left Rail: Deney 1 -> 10 -->
+    <aside class="exp-rail" aria-label="Deney listesi">
+      <div class="rail-header">
+        <span>IP2 DENEY FÖYÜ (1–10)</span>
+        <span class="rail-sub">6 Laravel · 4 JS</span>
+      </div>
+      <div id="expList" class="exp-list"></div>
+    </aside>
+
+    <!-- Center Column: Brief + Reference Code + Synced PHP/JS IDE + Diagnostics Console -->
+    <main class="editor-stage">
+      <section class="exp-brief" id="expBrief"></section>
+
+      <section class="editor-card">
+        <div class="editor-bar">
+          <div class="editor-dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="editor-file" id="editorFileName">deney01_route_controller.php</span>
+            <span class="cursor-pos" id="cursorPos">Satır 1, Sütun 1</span>
+          </div>
+          <div class="editor-actions">
+            <button type="button" id="verifyBtn" class="btn-verify" title="Kod sözdizimini ve Murat Hoca tuzaklarını denetle">✓ Doğrula</button>
+            <button type="button" id="runBtn" class="btn-run">▶ Çalıştır &amp; Test Et</button>
+            <button type="button" id="checkBtn" class="btn-check">✅ Görev Kontrolü</button>
+          </div>
+        </div>
+
+        <!-- Synced PHP/JS IDE Editor -->
+        <div class="ide-editor-wrap">
+          <div class="ide-gutter" id="ideGutter" aria-hidden="true"></div>
+          <div class="ide-code-area">
+            <pre class="ide-highlight" id="ideHighlight" aria-hidden="true"></pre>
+            <textarea id="codeEditor" class="code-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <div class="footer-left">
+            <button type="button" id="hintBtn" class="btn-ghost">💡 İpucu</button>
+            <button type="button" id="loadBasicBtn" class="btn-ghost">📄 Temel Kodu Yükle</button>
+            <button type="button" id="solutionBtn" class="btn-ghost">🏆 Ek Görevli Çözüm</button>
+            <button type="button" id="resetCodeBtn" class="btn-ghost">↺ Şablona Sıfırla</button>
+          </div>
+          <div class="footer-right">
+            <span class="shortcut-hint">Ctrl+Enter: Çalıştır · Tab: Girinti</span>
+          </div>
+        </div>
+
+        <!-- Laravel / JS Diagnostics & Murat Hoca Trap Console -->
+        <div class="ide-console">
+          <div class="ide-console-head">
+            <span>🛠️ Laravel / JavaScript &amp; Murat Hoca Tuzak Konsolu</span>
+            <span class="console-badge ok" id="consoleBadge">Hazır</span>
+          </div>
+          <div class="ide-console-body" id="ideConsoleBody">
+            <div class="c-line info">Kodu yazıp <strong>✓ Doğrula</strong> veya <strong>▶ Çalıştır &amp; Test Et</strong> butonuna bas.</div>
+          </div>
+        </div>
+
+        <div id="hintBox" class="info-box hidden"></div>
+      </section>
+    </main>
+
+    <!-- Right Column: Dual Live Preview (Laravel HTTP/Schema OR Interactive Clickable JS/DOM Sandbox!) -->
+    <aside class="live-stage">
+      <!-- 1. Live Interactive Panel -->
+      <section class="live-card">
+        <div class="live-header">
+          <div>
+            <span class="live-chip" id="liveModeChip">LARAVEL 12 · HTTP &amp; ELOQUENT SİMÜLATÖRÜ</span>
+            <h2 id="livePanelTitle">⚡ Canlı Önizleme</h2>
+          </div>
+          <span class="sim-status idle" id="simStatusBadge">● HAZIR</span>
+        </div>
+
+        <!-- Laravel Visual Simulator Output -->
+        <div id="laravelVizArea" class="laravel-viz-area">
+          <div class="viz-empty">Kodu çalıştırdığında HTTP durum kodu (200/302/403/419), veritabanı şema/pivot ilişkileri ve N+1 sorgu analizi burada canlı çizilir.</div>
+        </div>
+
+        <!-- Live Clickable JS/DOM Sandbox Iframe (for Deney 7-10) -->
+        <div id="domSandboxWrap" class="dom-sandbox-wrap hidden">
+          <div class="dom-toolbar">
+            <span class="dom-url">🌐 Canlı Mini Sayfa · Hazır HTML üstüne senin JS kodun!</span>
+            <button type="button" id="reloadDomBtn" class="btn-tiny">↻ Yenile</button>
+          </div>
+          <iframe id="domIframe" class="dom-iframe" title="Canlı JS DOM Önizleme"></iframe>
+          <div id="domConsoleLog" class="dom-console-log hidden"></div>
+        </div>
+      </section>
+
+      <!-- 2. Automatic Test Suite (Temel + Ek Görev 1 & 2) -->
+      <section class="live-card">
+        <div class="live-header">
+          <div>
+            <span class="live-chip">OTOMATİK SINAV RUBRİĞİ &amp; CANLI TIKLAMA TESTİ</span>
+            <h2>✅ Temel &amp; Ek Görev Testleri</h2>
+          </div>
+          <span class="score-pill" id="testScorePill">0 / 0</span>
+        </div>
+        <div id="testSuiteBox" class="test-suite-box">
+          <div class="viz-empty">Test sonuçları kodu çalıştırdığında otomatik güncellenir.</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="ip2_lab_data.js"></script>
+  <script src="ip2_lab.js"></script>
+</body>
+</html>

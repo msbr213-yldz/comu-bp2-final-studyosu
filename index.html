@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Çalışma Stüdyosu · ÇOMÜ Bilgisayar Programcılığı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cosmic Background Layers -->
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glass Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="10" fill="url(#bgGrad)" stroke="rgba(157,143,255,0.45)" stroke-width="1.2"/>
+            <path d="M12 9h8.5c3.2 0 5.5 1.8 5.5 4.7 0 1.9-1 3.3-2.6 4 2 .6 3.3 2.2 3.3 4.4 0 3.2-2.5 5-6 5H12V9z" stroke="#F8FAFC" stroke-width="2" opacity="0.28"/>
+            <path d="M11 27C15 20.5 21 15.5 25 9" stroke="url(#riftGrad)" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="2.2" fill="#FFFFFF"/>
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#1c1945"/>
+                <stop offset="1" stop-color="#0a0c18"/>
+              </linearGradient>
+              <linearGradient id="riftGrad" x1="11" y1="27" x2="25" y2="9">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="0.5" stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>FINAL STÜDYOSU</h1>
+          <p>ÇOMÜ BP 2. Sınıf · 28–31 Ara 2026</p>
+        </div>
+      </div>
+
+      <div class="topbar-search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput" placeholder="Konu, SQL hata kodu, kavram ara... ( / )" autocomplete="off" />
+      </div>
+
+      <div class="topbar-hud">
+        <!-- XP & Streak Pill -->
+        <div class="hud-pill xp-pill" title="Seviye, Deneyim Puanı ve Doğru Serisi">
+          <span class="lv-badge" id="levelBadge">Lv.1</span>
+          <div class="xp-mini">
+            <div class="xp-row">
+              <span id="xpText">0 XP</span>
+              <span class="streak-val" id="streakText">🔥 0</span>
+            </div>
+            <div class="xp-track"><div class="xp-fill" id="xpBarFill"></div></div>
+          </div>
+        </div>
+
+        <!-- Pomodoro Pill -->
+        <div class="hud-pill pomo-pill" title="Odak Zamanlayıcı">
+          <span class="pomo-clock" id="pomoDisplay">50:00</span>
+          <button type="button" class="mini-icon-btn" id="pomoToggleBtn" aria-label="Zamanlayıcıyı başlat veya duraklat">▶</button>
+          <button type="button" class="mini-icon-btn" id="pomoResetBtn" aria-label="Sıfırla">↺</button>
+          <button type="button" class="mini-mode-btn" id="pomoModeBtn" title="50dk / 25dk geçişi">50d</button>
+        </div>
+
+        <!-- Action Icon Buttons -->
+        <div class="hud-actions">
+          <button type="button" id="soundToggle" class="icon-btn" title="Ses efektlerini aç/kapat" aria-pressed="true">🔊</button>
+          <button type="button" id="themeToggle" class="icon-btn" title="Koyu / Açık tema">☀️</button>
+          <button type="button" id="resetBtn" class="icon-btn danger-hover" title="İlerlemeyi sıfırla">🗑</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Cockpit Shell -->
+  <div class="cockpit-shell">
+    <!-- Left Command Sidebar -->
+    <aside class="sidebar" aria-label="Dersler ve Araçlar">
+      <section class="sidebar-block">
+        <div class="sidebar-label">DERSLER (5)</div>
+        <nav class="course-nav" id="courseTabs" aria-label="Ders seçimi"></nav>
+      </section>
+
+      <!-- Live ÇOMÜ Grade Simulator Widget -->
+      <section class="sidebar-block grade-widget" id="gradeWidget">
+        <div class="sidebar-label-row">
+          <span class="sidebar-label">ÇOMÜ HARF SİMÜLATÖRÜ</span>
+          <span class="grade-badge" id="simLetterBadge">CC</span>
+        </div>
+        <div class="grade-meta">
+          <label class="midterm-edit-label" for="simMidtermInput">Vize:
+            <input type="number" id="simMidtermInput" min="0" max="100" value="60" class="midterm-input" aria-label="Kendi vize notun" />
+            <span>(%40)</span>
+          </label>
+          <span>Final Hedefi: <strong id="simFinalVal">75</strong> (%60)</span>
+        </div>
+        <input type="range" id="simFinalSlider" min="0" max="100" value="70" class="cosmic-slider" aria-label="Hedef final notu" />
+        <div class="grade-result-row">
+          <span>Ortalama: <strong id="simAvgVal">62.8</strong></span>
+          <span class="grade-status" id="simStatusText">Geçer (CC)</span>
+        </div>
+        <p class="grade-hint">Kural: Final notu 50'nin altındaysa ortalamaya bakılmaksızın FF olur.</p>
+      </section>
+
+      <!-- Quick Study Filters & Mastery Overview -->
+      <section class="sidebar-block stats-widget">
+        <div class="sidebar-label">HIZLI FİLTRELER</div>
+        <div class="filter-stack">
+          <button type="button" id="finalOnlyToggle" class="scope-btn" aria-pressed="false">
+            <span>🎯 Sadece Final (H8–14)</span>
+            <span class="scope-dot"></span>
+          </button>
+          <button type="button" id="wrongOnlyToggle" class="scope-btn" aria-pressed="false">
+            <span>⚠️ Sadece Yanlışlarım (<b id="wrongCount">0</b>)</span>
+            <span class="scope-dot"></span>
+          </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-label">TOPLAM İÇERİK HAVUZU</div>
+        <div class="pool-grid" id="poolStats"></div>
+      </section>
+
+      <div class="sidebar-shortcuts">
+        <span><kbd>/</kbd> Ara</span>
+        <span><kbd>Space</kbd> Kart Çevir</span>
+        <span><kbd>←</kbd><kbd>→</kbd> Gezin</span>
+      </div>
+    </aside>
+
+    <!-- Focused Main Study Workspace -->
+    <main class="stage">
+      <!-- Cinematic Course Hero -->
+      <section class="course-hero" id="courseBanner"></section>
+
+      <!-- 8-Mode Cosmic Dock -->
+      <nav class="mode-dock" id="modeTabs" aria-label="Çalışma modları"></nav>
+
+      <!-- Dynamic Workspace Render Area -->
+      <section id="workspace" class="workspace" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Native Confirm Reset Dialog -->
+  <dialog id="resetDialog" class="confirm-dialog">
+    <div class="dialog-glow"></div>
+    <h3>İlerlemeyi Sıfırla</h3>
+    <p>Çözdüğün tüm testler, Kod Labı cevapların, tuzaklar, XP/seri puanın ve kişisel ders notların silinecek. Emin misin?</p>
+    <div class="dialog-actions">
+      <button type="button" id="cancelResetBtn" class="btn-secondary">Vazgeç</button>
+      <button type="button" id="confirmResetBtn" class="btn-danger">Evet, Sıfırla</button>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="data_extra.js"></script>
+  <script src="data_deep_ip2_oop.js"></script>
+  <script src="data_deep_vt_py.js"></script>
+  <script src="data_midterm_ip2_oop.js"></script>
+  <script src="data_midterm_vt.js"></script>
+  <script src="data_gomulu.js"></script>
+  <script src="data_class_notes.js"></script>
+  <script src="data_cikmis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

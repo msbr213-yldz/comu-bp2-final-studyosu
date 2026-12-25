@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VT I (MySQL & 3NF) Sanal Deney Lab · Deney 1–10 | Final Çalışma Stüdyosu</title>
+  <link rel="stylesheet" href="vt_lab.css" />
+</head>
+<body>
+  <header class="lab-topbar">
+    <div class="lab-brand">
+      <a href="index.html?course=vt1&mode=notes" class="back-btn">← Ana Portala Dön</a>
+      <div class="lab-title-group">
+        <span class="lab-badge">BLG-2101 · MURAT SARI MÜFREDATI · MYSQL 8 &amp; 3NF</span>
+        <h1>🗄️ Veri Tabanı I (MySQL &amp; Normalizasyon) Sanal Lab</h1>
+      </div>
+    </div>
+
+    <div class="lab-top-controls">
+      <div class="progress-pill">
+        <span>Temel: <strong id="labDoneCount">0 / 10</strong></span>
+        <span class="pill-sep">·</span>
+        <span>Ek Görev: <strong id="labBonusCount">0 / 20</strong></span>
+        <div class="mini-bar"><div class="mini-bar-fill" id="labProgressFill"></div></div>
+      </div>
+
+      <div class="mode-group" title="Rehberli modda temel SQL referansı açık; Kör Sınav modunda kâğıt gibi sıfırdan yazarsın">
+        <button type="button" class="mode-btn active" data-lab-mode="guided">📖 Rehberli Mod</button>
+        <button type="button" class="mode-btn" data-lab-mode="exam">📝 Kör Sınav</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lab-shell">
+    <!-- Left Rail: Deney 1 -> 10 -->
+    <aside class="exp-rail" aria-label="Deney listesi">
+      <div class="rail-header">
+        <span>VT I DENEY FÖYÜ (1–10)</span>
+        <span class="rail-sub">SQL + 3NF</span>
+      </div>
+      <div id="expList" class="exp-list"></div>
+    </aside>
+
+    <!-- Center Column: Brief + Reference SQL + Synced SQL IDE + MySQL Console -->
+    <main class="editor-stage">
+      <section class="exp-brief" id="expBrief"></section>
+
+      <section class="editor-card">
+        <div class="editor-bar">
+          <div class="editor-dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="editor-file" id="editorFileName">deney01_ddl_tablo.sql</span>
+            <span class="cursor-pos" id="cursorPos">Satır 1, Sütun 1</span>
+          </div>
+          <div class="editor-actions">
+            <button type="button" id="verifyBtn" class="btn-verify" title="SQL sözdizimini ve Murat Hoca tuzaklarını denetle">✓ Doğrula</button>
+            <button type="button" id="runBtn" class="btn-run">▶ Sorguyu Çalıştır</button>
+            <button type="button" id="checkBtn" class="btn-check">✅ Görev Kontrolü</button>
+          </div>
+        </div>
+
+        <!-- Synced SQL IDE Editor -->
+        <div class="ide-editor-wrap">
+          <div class="ide-gutter" id="ideGutter" aria-hidden="true"></div>
+          <div class="ide-code-area">
+            <pre class="ide-highlight" id="ideHighlight" aria-hidden="true"></pre>
+            <textarea id="codeEditor" class="code-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <div class="footer-left">
+            <button type="button" id="hintBtn" class="btn-ghost">💡 İpucu</button>
+            <button type="button" id="loadBasicBtn" class="btn-ghost">📄 Temel Kodu Yükle</button>
+            <button type="button" id="solutionBtn" class="btn-ghost">🏆 Ek Görevli Çözüm</button>
+            <button type="button" id="resetCodeBtn" class="btn-ghost">↺ Şablona Sıfırla</button>
+          </div>
+          <div class="footer-right">
+            <span class="shortcut-hint">Ctrl+Enter: Çalıştır · Tab: Girinti</span>
+          </div>
+        </div>
+
+        <!-- MySQL Linter & Murat Hoca Trap Console -->
+        <div class="ide-console">
+          <div class="ide-console-head">
+            <span>🛠️ MySQL Sorgu &amp; Murat Hoca Tuzak Konsolu</span>
+            <span class="console-badge ok" id="consoleBadge">Hazır</span>
+          </div>
+          <div class="ide-console-body" id="ideConsoleBody">
+            <div class="c-line info">SQL komutlarını yazıp <strong>✓ Doğrula</strong> veya <strong>▶ Sorguyu Çalıştır</strong> butonuna bas.</div>
+          </div>
+        </div>
+
+        <div id="hintBox" class="info-box hidden"></div>
+      </section>
+    </main>
+
+    <!-- Right Column: Live SQL Result Table + Execution Pipeline / 3NF Schema + Seed Tables + Tests -->
+    <aside class="db-stage">
+      <!-- 1. Live SQL Results & Schema Cards -->
+      <section class="db-card">
+        <div class="db-header">
+          <div>
+            <span class="db-chip" id="activeDbBadge">MYSQL 8 · localhost:3306 · universite_db</span>
+            <h2>📊 Canlı Sorgu Sonucu &amp; Şema</h2>
+          </div>
+          <span class="sim-status idle" id="simStatusBadge">● HAZIR</span>
+        </div>
+        <div id="sqlPipelineBar" class="pipeline-bar hidden"></div>
+        <div id="sqlResultArea" class="sql-result-area">
+          <div class="viz-empty">Henüz sorgu çalıştırılmadı. ▶ Sorguyu Çalıştır butonuna basarak gerçek tablolar üzerinde canlı sonucu gör.</div>
+        </div>
+      </section>
+
+      <!-- 2. Automatic Test Suite (Temel + Ek Görev 1 & 2) -->
+      <section class="db-card">
+        <div class="db-header">
+          <div>
+            <span class="db-chip">OTOMATİK SINAV RUBRİĞİ</span>
+            <h2>✅ Temel &amp; Ek Görev Testleri</h2>
+          </div>
+          <span class="score-pill" id="testScorePill">0 / 0</span>
+        </div>
+        <div id="testSuiteBox" class="test-suite-box">
+          <div class="viz-empty">Test sonuçları sorguyu çalıştırdığında otomatik güncellenir.</div>
+        </div>
+      </section>
+
+      <!-- 3. Live Seed Database Tables Explorer -->
+      <section class="db-card">
+        <div class="db-header">
+          <div>
+            <span class="db-chip">HAZIR ÖRNEK VERİTABANI</span>
+            <h2>📋 Tabloları İncele</h2>
+          </div>
+          <select id="seedTablePicker" class="table-picker" aria-label="Örnek tablo seç">
+            <option value="ders">ders (5 satır)</option>
+            <option value="ogrenci">ogrenci (5 satır)</option>
+            <option value="bolum">bolum (3 satır)</option>
+            <option value="kayit">kayit (5 satır)</option>
+            <option value="personel">personel (5 satır)</option>
+            <option value="satis">satis (6 satır)</option>
+            <option value="musteri">musteri (5 satır)</option>
+            <option value="siparis">siparis (4 satır)</option>
+            <option value="urun">urun (3 satır)</option>
+          </select>
+        </div>
+        <div id="seedTablePreview" class="seed-table-preview"></div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="vt_lab_data.js"></script>
+  <script src="vt_lab.js"></script>
+</body>
+</html>

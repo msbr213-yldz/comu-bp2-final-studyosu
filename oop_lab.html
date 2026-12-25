@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP I (Java) Sanal Deney Lab · Deney 1–11 | Final Çalışma Stüdyosu</title>
+  <link rel="stylesheet" href="oop_lab.css" />
+</head>
+<body>
+  <header class="lab-topbar">
+    <div class="lab-brand">
+      <a href="index.html?course=oop1&mode=notes" class="back-btn">← Ana Portala Dön</a>
+      <div class="lab-title-group">
+        <span class="lab-badge">BLG-2107 · MURAT SARI MÜFREDATI · JAVA 21</span>
+        <h1>☕ OOP I (Java) Sanal Deney Laboratuvarı</h1>
+      </div>
+    </div>
+
+    <div class="lab-top-controls">
+      <div class="progress-pill" id="labProgressPill">
+        <span>Temel: <strong id="labDoneCount">0 / 11</strong></span>
+        <span class="pill-sep">·</span>
+        <span>Ek Görev: <strong id="labBonusCount">0 / 22</strong></span>
+        <div class="mini-bar"><div class="mini-bar-fill" id="labProgressFill"></div></div>
+      </div>
+
+      <div class="mode-group" title="Rehberli modda temel kodu bakarak yazarsın; Kör Sınav modunda kâğıt gibi sıfırdan yazarsın">
+        <button type="button" class="mode-btn active" data-lab-mode="guided">📖 Rehberli Mod</button>
+        <button type="button" class="mode-btn" data-lab-mode="exam">📝 Kör Sınav</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lab-shell">
+    <!-- Left Rail: Deney 1 -> 10 -->
+    <aside class="exp-rail" aria-label="Deney listesi">
+      <div class="rail-header">
+        <span>JAVA DENEY FÖYÜ (1–11)</span>
+        <span class="rail-sub">Sınav odaklı</span>
+      </div>
+      <div id="expList" class="exp-list"></div>
+    </aside>
+
+    <!-- Center Column: Brief + Reference Basic Code + Java IDE + javac Console -->
+    <main class="editor-stage">
+      <section class="exp-brief" id="expBrief"></section>
+
+      <section class="editor-card">
+        <div class="editor-bar">
+          <div class="editor-dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="editor-file" id="editorFileName">Deney01_TiplerPrintf.java</span>
+            <span class="cursor-pos" id="cursorPos">Satır 1, Sütun 1</span>
+          </div>
+          <div class="editor-actions">
+            <button type="button" id="verifyBtn" class="btn-verify" title="Kodu javac mantığıyla derle ve hoca tuzaklarını satır satır göster">✓ Derle (javac)</button>
+            <button type="button" id="runBtn" class="btn-run">▶ Çalıştır &amp; Test Et</button>
+            <button type="button" id="checkBtn" class="btn-check">✅ Görev Kontrolü</button>
+          </div>
+        </div>
+
+        <!-- Java Synced IDE Editor -->
+        <div class="ide-editor-wrap" id="ideEditorWrap">
+          <div class="ide-gutter" id="ideGutter" aria-hidden="true"></div>
+          <div class="ide-code-area">
+            <pre class="ide-highlight" id="ideHighlight" aria-hidden="true"></pre>
+            <textarea id="codeEditor" class="code-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <div class="footer-left">
+            <button type="button" id="hintBtn" class="btn-ghost">💡 İpucu</button>
+            <button type="button" id="loadBasicBtn" class="btn-ghost">📄 Temel Kodu Yükle</button>
+            <button type="button" id="solutionBtn" class="btn-ghost">🏆 Ek Görevli Çözüm</button>
+            <button type="button" id="resetCodeBtn" class="btn-ghost">↺ Şablona Sıfırla</button>
+          </div>
+          <div class="footer-right">
+            <span class="shortcut-hint">Ctrl+Enter: Çalıştır · Tab: Girinti</span>
+          </div>
+        </div>
+
+        <!-- javac Diagnostics & Murat Hoca Trap Console -->
+        <div class="ide-console" id="ideConsole">
+          <div class="ide-console-head">
+            <span>🛠️ javac Derleyici &amp; Murat Hoca Tuzak Konsolu</span>
+            <span class="console-badge ok" id="consoleBadge">Hazır</span>
+          </div>
+          <div class="ide-console-body" id="ideConsoleBody">
+            <div class="c-line info">Kodu yazıp <strong>✓ Derle (javac)</strong> veya <strong>▶ Çalıştır &amp; Test Et</strong> butonuna bas. Hatalar ve sınav tuzakları satır numarasıyla burada listelenir.</div>
+          </div>
+        </div>
+
+        <div id="hintBox" class="info-box hidden"></div>
+      </section>
+    </main>
+
+    <!-- Right Column: Live JVM Console + Stack/Heap Dynamic Binding Visualizer + Test Suite -->
+    <aside class="jvm-stage">
+      <!-- 1. System.out Console -->
+      <section class="jvm-card">
+        <div class="jvm-header">
+          <div>
+            <span class="jvm-chip">JVM · System.out &amp; Exception Akışı</span>
+            <h2>💻 Canlı Konsol Çıktısı</h2>
+          </div>
+          <span class="sim-status idle" id="simStatusBadge">● HAZIR</span>
+        </div>
+        <pre id="jvmConsoleOut" class="jvm-console-out">Henüz çalıştırılmadı. ▶ Çalıştır &amp; Test Et butonuna bas.</pre>
+      </section>
+
+      <!-- 2. Stack vs Heap & Dynamic Binding Visualizer -->
+      <section class="jvm-card">
+        <div class="jvm-header">
+          <div>
+            <span class="jvm-chip">DERLEME TÜRÜ (STACK) ──▶ ÇALIŞMA TÜRÜ (HEAP)</span>
+            <h2>🧠 Bellek &amp; Dinamik Bağlama</h2>
+          </div>
+        </div>
+        <div id="memoryViz" class="memory-viz">
+          <div class="viz-empty">Kodu çalıştırdığında oluşturulan nesneler, değişkenlerin derleme vs çalışma türleri ve dinamik bağlama çağrıları burada canlı çizilir.</div>
+        </div>
+      </section>
+
+      <!-- 3. Automatic Test Suite (Temel + Ek Görev 1 & 2) -->
+      <section class="jvm-card">
+        <div class="jvm-header">
+          <div>
+            <span class="jvm-chip">OTOMATİK SINAV RUBRİĞİ</span>
+            <h2>✅ Temel &amp; Ek Görev Testleri</h2>
+          </div>
+          <span class="score-pill" id="testScorePill">0 / 0</span>
+        </div>
+        <div id="testSuiteBox" class="test-suite-box">
+          <div class="viz-empty">Test sonuçları kodu çalıştırdığında otomatik güncellenir.</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="oop_lab_data.js"></script>
+  <script src="oop_lab.js"></script>
+</body>
+</html>
