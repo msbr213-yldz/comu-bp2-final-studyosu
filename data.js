@@ -648,7 +648,7 @@ if (m.containsKey(kod)) throw new IllegalArgumentException("Yinelenen kod");`,
       ects: 4,
       midterm: 60,
       targetText: "Final: 31.12.2026 11:00 · 1NF→2NF→3NF Normalizasyon + Canlı SQL Lab",
-      strategy: "🔥 DİKKAT: Hoca Hafta 7 Normalizasyonu (1NF→2NF→3NF, Anomaliler, Kayıpsız Ayrıştırma) vizelerden sonra işledi ve geçen yılki finalde büyük puan buradan geldi! Final çekirdeği: Hafta 7 Normalizasyon + Hafta 10–14 (DML, DDL, JOIN, GROUP BY/HAVING, Alt Sorgular/Küme/VIEW/GRANT).",
+      strategy: "🔥 DİKKAT: Hoca Hafta 7 Normalizasyonu (1NF→2NF→3NF, Anomaliler, Kayıpsız Ayrıştırma) vizelerden sonra işledi ve final sınavında yüksek puan ağırlığına sahiptir! Final çekirdeği: Hafta 7 Normalizasyon + Hafta 10–14 (DML, DDL, JOIN, GROUP BY/HAVING, Alt Sorgular/Küme/VIEW/GRANT).",
       notes: [
         {
           id: "vt-h10",
@@ -980,7 +980,7 @@ GRANT SELECT ON kutuphane.v_acik_odunc TO 'gorevli'@'localhost';`,
       examDate: "28 Aralık 2026 · 14:30 · LAB 3",
       ects: 2,
       midterm: 60,
-      targetText: "Final: 28.12.2026 14:30 · Çoktan Seçmeli + 2026 Çıkmış 20 Soruluk Final",
+      targetText: "Final: 28.12.2026 14:30 · Çoktan Seçmeli + 20 Soruluk Final Provası",
       strategy: "Hocanın Drive'a attığı PyhtonGiris.zip içindeki 38 dosya birebir 4 ana konudan oluşuyor: Temel/Fonk/Class, Dosya & os, try/except/finally, sqlite3 ve NumPy (np1–np7).",
       notes: [
         {

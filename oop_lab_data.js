@@ -1312,20 +1312,20 @@ public class Main {
   {
     id: "oop-exp-10",
     num: 10,
-    fileName: "Deney10_CikmisFinal.java",
+    fileName: "Deney10_FinalProvasi.java",
     title: "🏆 Final Provası: Observer + List + Exception",
-    shortTitle: "🏆 Çıkmış Final",
-    weekTag: "🏆 Çıkmış Final",
+    shortTitle: "⭐ Final Provası",
+    weekTag: "⭐ Final Provası",
     examWeight: "30+ Puan Provası",
     isFinalCore: true,
-    goal: "Murat Sarı'nın geçmiş Java finalindeki birebir 3 yapı taşını tek projede birleştir: Observer arayüzü (implements), NewsAgency içinde List<Observer> bildirim döngüsü ve divide() içinde IllegalArgumentException fırlatma.",
+    goal: "Murat Sarı'nın kapsamlı Java final provasındaki 3 kritik yapı taşını tek projede birleştir: Observer arayüzü (implements), NewsAgency içinde List<Observer> bildirim döngüsü ve divide() içinde IllegalArgumentException fırlatma.",
     steps: [
       "interface Observer { void update(String message); } ve EmailObserver implements Observer yaz.",
       "NewsAgency sınıfında private List<Observer> observers = new ArrayList<>(); tut; addObserver(Observer o) ve notifyObservers(String msg) (for-each) yaz.",
       "main içinde EmailObserver ekleyip notifyObservers(\"Yeni Ders Notu\") çağır."
     ],
-    trap: "Hoca Tuzağı (Çıkmış Sınav): NewsAgency içinde konkret EmailObserver yerine arayüz türü List<Observer> tutulmalı! Exception metodunda ise b == 0 olunca return 0 değil, bizzat 'throw new IllegalArgumentException(...)' fırlatılmalıdır.",
-    starterCode: `// Deney 10: Murat Sari Cikmis Java Final Provasi
+    trap: "Hoca Tuzağı (Final Provası): NewsAgency içinde konkret EmailObserver yerine arayüz türü List<Observer> tutulmalı! Exception metodunda ise b == 0 olunca return 0 değil, bizzat 'throw new IllegalArgumentException(...)' fırlatılmalıdır.",
+    starterCode: `// Deney 10: Java Final Provasi: Observer + Exception
 interface Observer {
   void update(String message);
 }
@@ -1451,7 +1451,7 @@ public class Main {
       },
       {
         id: "e2",
-        title: "Ek Görev 2: divide(a, b) + IllegalArgumentException (Çıkmış Soru)",
+        title: "Ek Görev 2: divide(a, b) + IllegalArgumentException (Final Provası)",
         desc: "b == 0 iken throw new IllegalArgumentException fırlatan divide metodunu yaz; divide(10, 2) = 5 ve divide(10, 0) yakalama çıktısını al.",
         test: (code, res) => /divide\s*\(/.test(code) && /throw\s+new\s+IllegalArgumentException/.test(code) && /\b5(\.0)?\b/.test(res.stdout) && /sifir|Yakalandi/i.test(res.stdout)
       }

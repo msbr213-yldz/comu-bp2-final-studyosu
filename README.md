@@ -12,7 +12,7 @@
 4. **BLG-2105 · İnternet Programcılığı II (Laravel & JS/DOM)** + **[IP2 Sanal Lab (Deney 1–10)](ip2_lab.html)**
    - 6 Laravel (Route, `@csrf`/Validation, `1:N`, `M:N` Pivot `cascade`, N+1/Pagination, Auth/403) + 4 canlı tıklanabilir JS/DOM & `fetch` deneyi.
 5. **BLG-21019 · Python Programlama**
-   - Detaylı konu özetleri, çoktan seçmeli test havuzu, çıkmış final provası ve flashcard'lar.
+   - Detaylı konu özetleri, çoktan seçmeli test havuzu, 20 soruluk final provası ve flashcard'lar.
 
 ## Özellikler
 - **Kişisel ÇOMÜ Harf Notu Simülatörü:** Sol panelden her ders için kendi vize notunu girerek hedef final notuna göre harf notunu canlı hesaplayabilirsin (veriler yalnızca kendi tarayıcında saklanır).

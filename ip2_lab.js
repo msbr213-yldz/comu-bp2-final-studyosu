@@ -546,7 +546,7 @@ ${userJs}
     elExpList.innerHTML = EXPS.map((e) => {
       const active = e.id === state.activeId ? "active" : "";
       const done = state.done[e.id] ? "done" : "";
-      const kindCls = e.weekTag.includes("Çıkmış") ? "hot-exam" : e.kind === "dom" ? "dom-kind" : "";
+      const kindCls = e.weekTag.includes("⭐") ? "hot-exam" : e.kind === "dom" ? "dom-kind" : "";
       const dots = e.extraTasks.map((t) => {
         const on = state.bonusDone[`${e.id}:${t.id}`] ? "on" : "";
         return `<span class="b-dot ${on}" title="${esc(t.title)}"></span>`;

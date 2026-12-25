@@ -300,20 +300,20 @@ WHERE eposta IS NULL;`,
     id: "vt-exp-04",
     num: 4,
     fileName: "deney04_case_when.sql",
-    title: "🏆 Çıkmış Final (20p): CASE WHEN Maaş Segmentasyonu",
+    title: "⭐ Final Provası (20p): CASE WHEN Maaş Segmentasyonu",
     shortTitle: "🏆 CASE WHEN (20p)",
-    weekTag: "H9 · Çıkmış 20p",
-    examWeight: "ÇIKMIŞ FINAL S3",
+    weekTag: "H9 · Final 20p",
+    examWeight: "FİNAL PROVASI",
     isFinalCore: true,
     tablesHint: ["personel (personel_id, ad_soyad, bolum, maas)"],
-    goal: "Murat Sarı'nın geçmiş finalindeki 20 puanlık soruyu canlı personel tablosunda kodla: maaşı 100.000 ve üzeri olanlara 'Yüksek Segment', diğerlerine 'Standart Segment' etiketi ver.",
+    goal: "Murat Sarı'nın kapsamlı 20 puanlık final provası sorusunu canlı personel tablosunda kodla: maaşı 100.000 ve üzeri olanlara 'Yüksek Segment', diğerlerine 'Standart Segment' etiketi ver.",
     steps: [
       "personel tablosundan ad_soyad ve maas sütunlarını seç.",
       "CASE WHEN maas >= 100000 THEN 'Yüksek Segment' ELSE 'Standart Segment' END AS Maas_Kategorisi ifadesini yaz.",
       "ORDER BY maas DESC ile büyükten küçüğe sırala."
     ],
     trap: "Hoca Tuzağı (Hafta 7 Ders Notu): CASE dalları yukarıdan aşağı sınanır ve ilk doğru dal seçilir. Hiçbir dal tutmazsa ve ELSE yazılmamışsa hata vermez ama sonuç NULL döner! END AS ... kapatmasını asla unutma.",
-    starterCode: `-- Deney 4: Cikmis Final Soru 3 (20 Puan) — CASE WHEN
+    starterCode: `-- Deney 4: Final Provasi Soru 3 (20 Puan) — CASE WHEN
 -- Hazir tablo: personel (personel_id, ad_soyad, bolum, maas)
 -- maas >= 100000 -> 'Yüksek Segment', degilse 'Standart Segment'
 -- Takma ad: Maas_Kategorisi
@@ -363,20 +363,20 @@ ORDER BY maas DESC;`,
     id: "vt-exp-05",
     num: 5,
     fileName: "deney05_group_having.sql",
-    title: "🏆 Çıkmış Final (20p): GROUP BY & HAVING SUM > 500.000",
+    title: "⭐ Final Provası (20p): GROUP BY & HAVING SUM > 500.000",
     shortTitle: "🏆 GROUP BY & HAVING",
-    weekTag: "H9 · Çıkmış 20p",
-    examWeight: "ÇIKMIŞ FINAL S2",
+    weekTag: "H9 · Final 20p",
+    examWeight: "FİNAL PROVASI",
     isFinalCore: true,
     tablesHint: ["satis (satis_id, personel_id, satis_tutari, durum)"],
-    goal: "Murat Sarı'nın geçmiş finalindeki 20 puanlık soruyu çöz: satışları personel_id'ye göre grupla ve toplam satış tutarı 500.000'den büyük personelleri getir.",
+    goal: "Murat Sarı'nın kapsamlı 20 puanlık final provası sorusunu çöz: satışları personel_id'ye göre grupla ve toplam satış tutarı 500.000'den büyük personelleri getir.",
     steps: [
       "satis tablosundan personel_id ve SUM(satis_tutari) AS toplam_satis seç.",
       "GROUP BY personel_id ile satırları personele göre grupla.",
       "HAVING SUM(satis_tutari) > 500000 koşuluyla grupları süz ve ORDER BY toplam_satis DESC ile sırala."
     ],
-    trap: "Hoca Tuzağı (Çıkmış Sınav): SUM/COUNT/AVG gibi toplulaştırma fonksiyonları ASLA WHERE içinde yazılmaz! WHERE gruplamadan ÖNCE tekil satırları (örn. durum = 'tamamlandi'), HAVING ise gruplamadan SONRA grupları (SUM > 500000) süzer.",
-    starterCode: `-- Deney 5: Cikmis Final Soru 2 (20 Puan) — GROUP BY & HAVING
+    trap: "Hoca Tuzağı (Final Provası): SUM/COUNT/AVG gibi toplulaştırma fonksiyonları ASLA WHERE içinde yazılmaz! WHERE gruplamadan ÖNCE tekil satırları (örn. durum = 'tamamlandi'), HAVING ise gruplamadan SONRA grupları (SUM > 500000) süzer.",
+    starterCode: `-- Deney 5: Final Provasi Soru 2 (20 Puan) — GROUP BY & HAVING
 -- Hazir tablo: satis (satis_id, personel_id, satis_tutari, durum)
 -- Toplam satis tutari 500000'den buyuk personelleri bul
 
@@ -479,19 +479,19 @@ ORDER BY ogrenci_sayisi DESC;`,
     id: "vt-exp-07",
     num: 7,
     fileName: "deney07_left_join_sifir.sql",
-    title: "🏆 Çıkmış (20p): LEFT JOIN — Hiç Sipariş Vermeyenler!",
+    title: "⭐ Final (20p): LEFT JOIN — Hiç Sipariş Vermeyenler!",
     shortTitle: "🏆 LEFT JOIN (0 Sipariş)",
-    weekTag: "H10 · ★ Çıkmış 20p",
+    weekTag: "H10 · ★ Final 20p",
     examWeight: "SINAVDA ÇOK SIK!",
     isFinalCore: true,
     tablesHint: ["musteri (musteri_id, ad_soyad, sehir)", "siparis (siparis_id, musteri_id, tutar, durum)"],
-    goal: "Murat Sarı'nın 07.11.2025 20 puanlık sorusunu ve VT2 0-siparişli müşteri raporunu canlı çalıştır: LEFT JOIN ... WHERE s.siparis_id IS NULL + COUNT(s.siparis_id)!",
+    goal: "Murat Sarı'nın 20 puanlık klasik LEFT JOIN sorusunu ve VT2 0-siparişli müşteri raporunu canlı çalıştır: LEFT JOIN ... WHERE s.siparis_id IS NULL + COUNT(s.siparis_id)!",
     steps: [
       "musteri m LEFT JOIN siparis s ON m.musteri_id = s.musteri_id yaz.",
       "WHERE s.siparis_id IS NULL ile hiç siparişi olmayan 2 müşteriyi (Fatma Kaya, Ozan Yıldız) yakala."
     ],
-    trap: "Hoca Tuzağı (Çıkmış 20p): (1) INNER JOIN kullanırsan siparişi olmayan müşteriler baştan düşer! (2) Tüm müşterilerin sipariş sayısını sayarken COUNT(*) yazarsan 0 siparişli müşteriye bile '1' yazar — doğrusu COUNT(s.siparis_id) yazmaktır (NULL'ları saymaz, 0 verir)!",
-    starterCode: `-- Deney 7: Cikmis Soru (20 Puan) — Hic Siparis Vermeyen Musteriler
+    trap: "Hoca Tuzağı (Final Provası 20p): (1) INNER JOIN kullanırsan siparişi olmayan müşteriler baştan düşer! (2) Tüm müşterilerin sipariş sayısını sayarken COUNT(*) yazarsan 0 siparişli müşteriye bile '1' yazar — doğrusu COUNT(s.siparis_id) yazmaktır (NULL'ları saymaz, 0 verir)!",
+    starterCode: `-- Deney 7: Final Provasi (20 Puan) — Hic Siparis Vermeyen Musteriler
 -- Hazir tablolar: musteri (musteri_id, ad_soyad, sehir), siparis (siparis_id, musteri_id, tutar, durum)
 -- 1) LEFT JOIN + WHERE s.siparis_id IS NULL ile hic siparisi olmayanlari listele
 
@@ -593,7 +593,7 @@ ORDER BY toplam_tutar DESC;`,
       },
       {
         id: "e2",
-        title: "Ek Görev 2: Müşteri Bazlı Ciro >= 5000 Raporu (Çıkmış Kalıp)",
+        title: "Ek Görev 2: Müşteri Bazlı Ciro >= 5000 Raporu (Final Provası)",
         desc: "Tamamlanmış siparişleri müşteri bazında topla; Ali Veli (7000) ve Ayşe Yılmaz (6500) azalan sıralı gelsin.",
         test: (code, res) => /HAVING[\s\S]*SUM\s*\(\s*s\.tutar\s*\)\s*>=\s*5000/i.test(code) && res.results.some((r) => r.rows.length === 2 && Number(r.rows[0].toplam_tutar) === 7000)
       }
@@ -684,21 +684,21 @@ CREATE TABLE kitap_yazar (
   {
     id: "vt-exp-10",
     num: 10,
-    fileName: "deney10_cikmis_3nf.sql",
-    title: "🏆 Çıkmış 30p Final: Sipariş Tablosunu Kayıpsız 3NF'ye Bölme",
-    shortTitle: "🏆 Çıkmış 3NF (30p)",
-    weekTag: "🏆 Çıkmış 30p",
+    fileName: "deney10_final_3nf.sql",
+    title: "⭐ Final 30p Final: Sipariş Tablosunu Kayıpsız 3NF'ye Bölme",
+    shortTitle: "⭐ Final 3NF (30p)",
+    weekTag: "⭐ Final 30p",
     examWeight: "30 PUAN GARANTİ!",
     isFinalCore: true,
     tablesHint: ["Tek Tablo: SiparisDetay(SiparisKodu, UrunKodu, Tarih, MusteriNo, MusteriAdi, MusteriSehir, UrunAdi, BirimFiyat, Adet)"],
-    goal: "Murat Sarı'nın 07.11.2025 30 puanlık efsane normalizasyon sorusunu tam 4 tablolu 3NF şemasına böl: kısmi bağımlılıkları (2NF) ve MusteriNo → MusteriAdi, MusteriSehir geçişli bağımlılığını (3NF) ortadan kaldır!",
+    goal: "Murat Sarı'nın 30 puanlık kapsamlı normalizasyon senaryosunu tam 4 tablolu 3NF şemasına böl: kısmi bağımlılıkları (2NF) ve MusteriNo → MusteriAdi, MusteriSehir geçişli bağımlılığını (3NF) ortadan kaldır!",
     steps: [
       "Musteri3 (musteri_no PK, musteri_adi, musteri_sehir) tablosunu ayır — 3NF geçişli bağımlılık temizliği!",
       "Urun3 (urun_kodu PK, urun_adi, birim_fiyat DECIMAL(10,2)) tablosunu ayır — 2NF kısmi bağımlılık temizliği!",
       "Siparis3 (siparis_kodu PK, tarih, musteri_no FK → Musteri3) ve SiparisKalem3 (siparis_kodu FK, urun_kodu FK, adet, PRIMARY KEY(siparis_kodu, urun_kodu)) tablolarını kur."
     ],
     trap: "Hoca Tuzağı (30p Sınav Kuralı): Siparis3 içinde musteri_no'yu bırakıp musteri_adi ve musteri_sehir'i ayırmazsan tablo 2NF'te kalır ama 3NF OLMAZ (çünkü siparis_kodu → musteri_no → musteri_sehir geçişli bağımlılıktır!).",
-    starterCode: `-- Deney 10: Murat Sari Cikmis 30 Puan Normalizasyon (1NF -> 2NF -> 3NF)
+    starterCode: `-- Deney 10: Final Provasi: 30 Puan 3NF Normalizasyon (1NF -> 2NF -> 3NF)
 -- Bagimliliklar:
 --   musteri_no -> musteri_adi, musteri_sehir  (Gecisli -> 3NF!)
 --   urun_kodu  -> urun_adi, birim_fiyat       (Kismi   -> 2NF!)

@@ -62,7 +62,7 @@ window.STUDY_CLASS_NOTES = {
       "SQL bir veritabanı yazılımı değil, bir SORGU DİLİDİR (MySQL + DataGrip kullanıyoruz)."
     ],
     "vt-h7": [
-      "🔥 FİNAL İSTİHBARATI: Normalizasyon vizelerden sonra işlendi, Murat Hoca kesin soru çıkacağını belirtti ve önceki yılın finalinde büyük puan buradan geldi!",
+      "🔥 FİNAL VURGUSU: Normalizasyon vizelerden sonra işlendi; final sınavında yüksek puan ağırlığına sahiptir!",
       "Lab 7 — Sınavın 3 Altın Kuralı: (1) Bağımlılıklar soruda verilir, asla uydurma! (2) Her tablo bölme işlemi verilen bir bağımlılığa dayanır. (3) Belirleyen (sol taraf) yeni tabloda PK olur VE eski tabloda FK olarak kalır.",
       "İş Kuralı Tuzağı ('Günlük ceza 2.50 TL'): Her ödünç satırında 2.50 TL yazıyorsa — kural 'görevli her ödünçte farklı ceza/indirim yazabilir' ise bu ödüncün kendi niteliğidir (artıklık YOK!); ama 'bütün ödünçlerde günün ortak tarifesi uygulanır' ise 2.50 TL aynı olgunun tekrarıdır (artıklık VAR!).",
       "Kayıpsız Ayrıştırma Kanıtı (raf = B-02): 3 satırı ortak {isbn, kopya_no} ile bölünce 3 satır geri gelir (0 sahte); ortak {raf} ile bölünce 3×3 = 9 satır doğar (6 SAHTE satır!). Hiçbir hücre kaybolmasa bile sahte satır çıkıyorsa ayrıştırma KAYIPLIDIR!"

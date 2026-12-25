@@ -260,20 +260,20 @@ $webtoon->chapters()->create(['title' => 'Bölüm 1', 'chapter_no' => 1]);`,
     num: 4,
     kind: "laravel",
     langLabel: "PHP / Laravel",
-    fileName: "deney04_cikmis_many_to_many.php",
-    title: "🏆 Çıkmış Final S1 (40p): M:N Pivot (CASCADE) + belongsToMany",
-    shortTitle: "🏆 Çıkmış M:N (40p)",
-    weekTag: "🏆 Çıkmış 40p",
-    examWeight: "GERÇEK FINAL S1!",
+    fileName: "deney04_final_many_to_many.php",
+    title: "⭐ Final Provası S1 (40p): M:N Pivot (CASCADE) + belongsToMany",
+    shortTitle: "⭐ Final M:N (40p)",
+    weekTag: "⭐ Final 40p",
+    examWeight: "FİNAL PROVASI S1",
     isFinalCore: true,
-    goal: "Murat Sarı'nın 29.12.2025 gerçek IP2 finalindeki 40 puanlık 1. sorusunu çöz: Student ↔ Course için course_student pivot migration'ı (onDelete('cascade')) ve her iki modelde belongsToMany yaz!",
+    goal: "Murat Sarı'nın kapsamlı IP2 final provasındaki 40 puanlık 1. sorusunu çöz: Student ↔ Course için course_student pivot migration'ı (onDelete('cascade')) ve her iki modelde belongsToMany yaz!",
     steps: [
       "Schema::create('course_student', ...) içinde course_id ve student_id sütunlarını foreignId()->constrained()->onDelete('cascade') ile tanımla (alfabetik sıra: course_student!).",
       "Student modelinde public function courses() { return $this->belongsToMany(Course::class); } yaz.",
       "Course modelinde public function students() { return $this->belongsToMany(Student::class); } yaz."
     ],
-    trap: "Hoca Tuzağı (29.12.2025 Final S1): Laravel'de ara (pivot) tablo adı iki modelin tekil adlarının ALFABETİK birleşimidir: student_course değil 'course_student'! Ayrıca 'silinen öğrenci/ders tutarsızlığa yol açmasın' şartı birebir ->onDelete('cascade') demektir!",
-    starterCode: `// Deney 4: 29.12.2025 Gercek IP2 Finali Soru 1 (40 Puan)
+    trap: "Hoca Tuzağı (Final Provası S1): Laravel'de ara (pivot) tablo adı iki modelin tekil adlarının ALFABETİK birleşimidir: student_course değil 'course_student'! Ayrıca 'silinen öğrenci/ders tutarsızlığa yol açmasın' şartı birebir ->onDelete('cascade') demektir!",
+    starterCode: `// Deney 4: IP2 Final Provasi Soru 1 (40 Puan)
 // 1) Pivot Migration: course_student (course_id + student_id + cascade)
 Schema::create('course_student', function (Blueprint $table) {
   $table->id();
@@ -601,21 +601,21 @@ adInput.addEventListener("input", () => {
     num: 8,
     kind: "dom",
     langLabel: "JavaScript (DOM)",
-    fileName: "deney08_cikmis_js_sayac.js",
-    title: "🏆 Çıkmış Final S2 (60p): Canlı Sayaç & Renk Mantığı",
-    shortTitle: "🏆 Çıkmış JS Sayaç (60p)",
-    weekTag: "🏆 Çıkmış 60p",
-    examWeight: "GERÇEK FINAL S2!",
+    fileName: "deney08_final_js_sayac.js",
+    title: "⭐ Final Provası S2 (60p): Canlı Sayaç & Renk Mantığı",
+    shortTitle: "⭐ Final JS Sayaç (60p)",
+    weekTag: "⭐ Final 60p",
+    examWeight: "FİNAL PROVASI S2",
     isFinalCore: true,
-    goal: "Murat Sarı'nın 29.12.2025 gerçek IP2 finalindeki 60 PUANLIK 2. sorusu! Hazır HTML üzerinde (+1 / -1) sayaç yaz: sayı > 0 yeşil (green), < 0 kırmızı (red), === 0 siyah (black) olsun!",
+    goal: "Murat Sarı'nın kapsamlı IP2 final provasındaki 60 PUANLIK 2. sorusu! Hazır HTML üzerinde (+1 / -1) sayaç yaz: sayı > 0 yeşil (green), < 0 kırmızı (red), === 0 siyah (black) olsun!",
     steps: [
       "let sayac = 0; tanımla; #sayi, #arttir ve #azalt elementlerini seç.",
       "guncelle() fonksiyonu yaz: sayiEl.textContent = sayac; ardından >0 green, <0 red, ===0 black rengi ata.",
       "#arttir tıklanınca sayac++ + guncelle(), #azalt tıklanınca sayac-- + guncelle() çağır!"
     ],
-    trap: "Hoca Tuzağı (29.12.2025 Final S2 — 60 Puan!): HTML zaten sınav kâğıdında hazır veriliyor, SIFIR HTML yazıyorsun! Renk güncellerken her tıklamada 3 durumu (pozitif/negatif/sıfır) tek guncelle() fonksiyonunda toplamak hem temizdir hem 0'a dönünce rengin takılı kalmasını önler.",
+    trap: "Hoca Tuzağı (Final Provası S2 — 60 Puan!): HTML zaten sınav kâğıdında hazır veriliyor, SIFIR HTML yazıyorsun! Renk güncellerken her tıklamada 3 durumu (pozitif/negatif/sıfır) tek guncelle() fonksiyonunda toplamak hem temizdir hem 0'a dönünce rengin takılı kalmasını önler.",
     htmlPreview: `<div class="demo-box counter-box">
-  <div class="counter-label">29.12.2025 Finali · Hazır HTML Sayacı</div>
+  <div class="counter-label">Final Provası · Hazır HTML Sayacı</div>
   <h1 id="sayi" class="counter-num" style="color: black;">0</h1>
   <div class="demo-row center">
     <button id="azalt" type="button" class="btn-neg">− Azalt</button>
@@ -623,7 +623,7 @@ adInput.addEventListener("input", () => {
     <button id="arttir" type="button" class="btn-pos">+ Artır</button>
   </div>
 </div>`,
-    starterCode: `// Deney 8: 29.12.2025 Gercek IP2 Finali Soru 2 (60 Puan!)
+    starterCode: `// Deney 8: IP2 Final Provasi Soru 2 (60 Puan!)
 // Hazir HTML ID'leri: sayi, azalt, arttir, sifirla
 // Pozitif -> green | Negatif -> red | Sifir -> black
 

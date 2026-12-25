@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "comu_final_study_v1";
+  const STORAGE_KEY = "comu_bp2_public_study_v1";
   const courses = window.STUDY_DATA.courses;
 
   // Merge expanded question bank, code labs, and cheat sheets seamlessly
@@ -99,8 +99,8 @@
       });
     }
 
-    // Merge real past exam papers (Çıkmış Sorular — prepend practices/tryIt so they shine at top!)
-    const ck = window.STUDY_CIKMIS;
+    // Merge final practice papers (prepend practices/tryIt so they shine at top!)
+    const ck = window.STUDY_PROVA;
     if (ck) {
       courses.forEach((c) => {
         const prependUnique = (targetArr, additions) => {
@@ -724,9 +724,10 @@
   }
 
   function filterItems(list, textFn) {
+    const canFilterWrong = state.activeMode === "quiz" || state.activeMode === "traps" || state.activeMode === "codelab";
     return (list || []).filter((item) => {
       if (state.finalOnly && item.isFinal === false) return false;
-      if (state.wrongOnly && !state.wrongBank[item.id]) return false;
+      if (state.wrongOnly && canFilterWrong && !state.wrongBank[item.id]) return false;
       if (selectedWeek !== "ALL" && item.week && !item.week.includes(selectedWeek)) return false;
       return matchesSearch(textFn(item));
     });
@@ -1182,7 +1183,7 @@
         ? `<div class="arduino-lab-banner">
              <div>
                <strong>🌐 İnternet Programcılığı II (Laravel & Canlı JS/DOM) Sanal Lab (Deney 1 → Deney 10)</strong>
-               <p>29.12.2025 gerçek finalindeki 40p M:N Pivot + 60p Canlı JS Sayacı dahil 6 Laravel + 4 tıklanabilir canlı JS/DOM deneyini sıfır HTML yazmadan 20 ek görevle çöz!</p>
+               <p>kapsamlı final provasındaki 40p M:N Pivot + 60p Canlı JS Sayacı dahil 6 Laravel + 4 tıklanabilir canlı JS/DOM deneyini sıfır HTML yazmadan 20 ek görevle çöz!</p>
              </div>
              <a href="ip2_lab.html" class="arduino-lab-cta">▶ IP2 Sanal Lab'ı Başlat</a>
            </div>`
@@ -1190,7 +1191,7 @@
         ? `<div class="arduino-lab-banner">
              <div>
                <strong>☕ OOP I (Java) Sanal Deney Laboratuvarı (Deney 1 → Deney 11)</strong>
-               <p>Murat Sarı'nın sınavda sorduğu kritik konuları (Tipler, Switch, Paralel Dizi, Sınıf/Kurucu, Kalıtım, ★ Dinamik Bağlama, Polymorphism, Cast/instanceof, Interface Odeme, Çıkmış Observer Finali ve 🔥 Overloading + Abstract/Interface) canlı JVM + Stack/Heap görselleştiricisi ve 22 ek görevle kodla!</p>
+               <p>Murat Sarı'nın sınavda sorduğu kritik konuları (Tipler, Switch, Paralel Dizi, Sınıf/Kurucu, Kalıtım, ★ Dinamik Bağlama, Polymorphism, Cast/instanceof, Interface Odeme, Observer + Exception Final Provası ve 🔥 Overloading + Abstract/Interface) canlı JVM + Stack/Heap görselleştiricisi ve 22 ek görevle kodla!</p>
              </div>
              <a href="oop_lab.html" class="arduino-lab-cta">▶ Java Sanal Lab'ı Başlat</a>
            </div>`
@@ -1198,7 +1199,7 @@
         ? `<div class="arduino-lab-banner">
              <div>
                <strong>🗄️ Veri Tabanı I (MySQL & 1NF→2NF→3NF) Sanal Laboratuvarı (Deney 1 → Deney 10)</strong>
-               <p>Gerçek örnek tablolar üzerinde çalışan canlı SQL motoru, yürütme sırası izleyici ve Murat Sarı'nın çıkmış 20p CASE WHEN, 20p HAVING, 20p LEFT JOIN (0 sipariş) ile 30p 3NF normalizasyon deneylerini 20 ek görevle çöz!</p>
+               <p>Gerçek örnek tablolar üzerinde çalışan canlı SQL motoru, yürütme sırası izleyici ve Murat Sarı'nın 20p CASE WHEN, 20p HAVING, 20p LEFT JOIN (0 sipariş) ve 30p 3NF normalizasyon deneylerini 20 ek görevle çöz!</p>
              </div>
              <a href="vt_lab.html" class="arduino-lab-cta">▶ SQL Sanal Lab'ı Başlat</a>
            </div>`
