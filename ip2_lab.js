@@ -191,6 +191,12 @@
     if (/\$request->validate/.test(code)) {
       cards.push({ kind: "http", level: "ok", code: "302 / 422", title: "Validation Kuralı Aktif", detail: "Geçerli veri -> 302 Redirect · Hatalı veri -> 422 / old() geri dönüş." });
     }
+    if (/response\s*\(\s*\)->json\s*\(/.test(code)) {
+      cards.push({ kind: "http", level: "ok", code: "JSON · 200", title: "JSON API Yanıtı Hazır", detail: "Content-Type: application/json · JS tarafında await res.json() ile okunur." });
+    }
+    if (/@extends\s*\(/.test(code) && /@yield\s*\(/.test(code)) {
+      cards.push({ kind: "http", level: "ok", code: "BLADE ✓", title: "Blade Layout Mirası Aktif", detail: "@yield (<head>/<body>) yer tutucuları @extends + @section ile dolduruldu." });
+    }
     if (/abort\s*\(\s*403\s*\)/.test(code)) {
       cards.push({ kind: "http", level: "ok", code: "403 GUARD", title: "Sahiplik Yetki Koruması", detail: "Başkasının kaydına erişimde 403 Forbidden fırlatılır." });
     }
@@ -375,7 +381,7 @@ ${userJs}
 
   // Single-pass PHP/Blade/JS Syntax Highlighter
   function highlightLine(line) {
-    const re = /(\/\/[^\n]*|<!--[\s\S]*?-->)|('(?:\\.|[^'\n])*'|"(?:\\.|[^"\n])*")|(@csrf|@method|@foreach|@endforeach|@if|@endif|@error)|(\$[A-Za-z_]\w*)|\b(class|extends|public|protected|private|function|return|new|if|else|for|while|const|let|var|async|await|try|catch|throw|true|false|null)\b|\b(Route|Schema|Blueprint|Request|Model|Controller|Auth|document|window|fetch|console|view|redirect|compact|abort|old|route|getElementById|querySelector|addEventListener|createElement|appendChild|preventDefault|hasMany|belongsTo|belongsToMany|foreignId|constrained|onDelete|cascadeOnDelete|validate|paginate|withQueryString|withCount|with)\b|\b(\d+(?:\.\d+)?)\b/g;
+    const re = /(\/\/[^\n]*|<!--[\s\S]*?-->)|('(?:\\.|[^'\n])*'|"(?:\\.|[^"\n])*")|(@csrf|@method|@extends|@yield|@section|@endsection|@stack|@foreach|@endforeach|@if|@endif|@error)|(\$[A-Za-z_]\w*)|\b(class|extends|public|protected|private|function|return|new|if|else|for|while|const|let|var|async|await|try|catch|throw|true|false|null)\b|\b(Route|Schema|Blueprint|Request|Model|Controller|Auth|document|window|fetch|console|view|redirect|response|json|compact|abort|old|route|getElementById|querySelector|querySelectorAll|addEventListener|createElement|appendChild|preventDefault|hasOne|hasMany|belongsTo|belongsToMany|foreignId|constrained|onDelete|cascadeOnDelete|validate|paginate|withQueryString|withCount|with)\b|\b(\d+(?:\.\d+)?)\b/g;
     let out = "";
     let last = 0;
     let m;

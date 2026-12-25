@@ -700,7 +700,7 @@
                </div>`
             : c.id === "ip2"
             ? `<div class="arduino-lab-cta-row">
-                 <a href="ip2_lab.html" class="arduino-lab-cta">🌐 IP2 (Laravel & Canlı JS) Sanal Lab'ı Aç · Deney 1–10 →</a>
+                 <a href="ip2_lab.html" class="arduino-lab-cta">🌐 IP2 (Laravel & Canlı JS) Sanal Lab'ı Aç · Deney 1–11 →</a>
                </div>`
             : c.id === "oop1"
             ? `<div class="arduino-lab-cta-row">
@@ -1182,7 +1182,7 @@
         : c.id === "ip2"
         ? `<div class="arduino-lab-banner">
              <div>
-               <strong>🌐 İnternet Programcılığı II (Laravel & Canlı JS/DOM) Sanal Lab (Deney 1 → Deney 10)</strong>
+               <strong>🌐 İnternet Programcılığı II (Laravel & Canlı JS/DOM) Sanal Lab (Deney 1 → Deney 11)</strong>
                <p>kapsamlı final provasındaki 40p M:N Pivot + 60p Canlı JS Sayacı dahil 6 Laravel + 4 tıklanabilir canlı JS/DOM deneyini sıfır HTML yazmadan 20 ek görevle çöz!</p>
              </div>
              <a href="ip2_lab.html" class="arduino-lab-cta">▶ IP2 Sanal Lab'ı Başlat</a>

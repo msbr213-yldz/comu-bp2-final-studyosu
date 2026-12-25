@@ -993,5 +993,132 @@ yukleBtn.addEventListener("click", async () => {
       rep.filterOk = items.length === 2 && !items.some((t) => /Python/i.test(t));
       return rep;
     }
+  },
+
+  {
+    id: "ip2-exp-11",
+    num: 11,
+    kind: "laravel",
+    langLabel: "Artisan / Blade / JSON",
+    fileName: "deney11_artisan_blade_json.php",
+    title: "🔥 Ders Vurgusu: Artisan + Blade Layout + hasOne + unique + JSON",
+    shortTitle: "🔥 Artisan, Blade & JSON",
+    weekTag: "⭐ 25.12 Vurgu",
+    examWeight: "Hoca Bugün Sordu!",
+    isFinalCore: true,
+    goal: "Murat Hoca'nın son derste özellikle vurguladığı 5 parçayı tek yerde kodla: temel Artisan komutları, Blade layout (<head>, @yield, @extends, @section), 1:1 hasOne/belongsTo, unique validasyonu ve return response()->json(...)!",
+    steps: [
+      "Temel komutları yaz: composer create-project laravel/laravel okul, php artisan make:model Profile -m, php artisan make:controller ProfileController, php artisan migrate.",
+      "Blade layout şablonunu (<head><title>@yield('title')</title></head><body>@yield('content')</body>) ve alt sayfayı (@extends('layouts.app'), @section('content')...@endsection) yaz.",
+      "User::profile() içinde $this->hasOne(Profile::class) ve Profile::user() içinde $this->belongsTo(User::class) tanımla."
+    ],
+    trap: "Hoca Tuzağı (25.12 Dersi): Ana layout'ta @yield('content'), alt sayfada @extends('layouts.app') + @section('content')...@endsection yazılır (yerleri karıştırılmaz!). Validasyonda benzersizlik kuralı unique:tablo,sutun biçimindedir (ör. unique:users,email). JSON dönüşü return response()->json(..., 200); ile yapılır!",
+    starterCode: `// Deney 11: Artisan Komutlari + Blade Layout + hasOne + unique + JSON
+// 1) Artisan komutlari: composer create-project, make:model, make:controller, migrate
+// 2) Blade Layout: @yield('title'), @yield('content') ve @extends / @section / @endsection
+// 3) User (hasOne) & Profile (belongsTo)
+
+`,
+    basicCode: `// 1) Temel Artisan Komutlari
+// composer create-project laravel/laravel okul
+// php artisan make:model Profile -m
+// php artisan make:controller ProfileController --resource
+// php artisan migrate
+
+// 2) resources/views/layouts/app.blade.php
+<head>
+  <title>@yield('title')</title>
+</head>
+<body>
+  @yield('content')
+</body>
+
+// resources/views/home.blade.php
+@extends('layouts.app')
+@section('title', 'Ana Sayfa')
+@section('content')
+  <h1>Hoş Geldiniz</h1>
+@endsection
+
+// 3) Eloquent 1:1 (hasOne / belongsTo)
+class User extends Model {
+  public function profile() {
+    return $this->hasOne(Profile::class);
+  }
+}
+
+class Profile extends Model {
+  public function user() {
+    return $this->belongsTo(User::class);
+  }
+}`,
+    fullSolution: `// 1) Temel Artisan Komutlari
+// composer create-project laravel/laravel okul
+// php artisan make:model Profile -m
+// php artisan make:controller ProfileController --resource
+// php artisan migrate
+
+// 2) resources/views/layouts/app.blade.php
+<head>
+  <title>@yield('title')</title>
+  @stack('styles')
+</head>
+<body>
+  @yield('content')
+  @stack('scripts')
+</body>
+
+// resources/views/home.blade.php
+@extends('layouts.app')
+@section('title', 'Ana Sayfa')
+@section('content')
+  <h1>Hoş Geldiniz</h1>
+@endsection
+
+// 3) Eloquent 1:1 (hasOne / belongsTo)
+class User extends Model {
+  public function profile() {
+    return $this->hasOne(Profile::class);
+  }
+}
+
+class Profile extends Model {
+  public function user() {
+    return $this->belongsTo(User::class);
+  }
+}
+
+// 4) unique + required Validation & JSON Response
+public function store(Request $request) {
+  $validated = $request->validate([
+    'name' => 'required|min:3',
+    'email' => 'required|email|unique:users,email'
+  ]);
+  $user = User::create($validated);
+  return response()->json([
+    'status' => 'ok',
+    'data' => $user
+  ], 201);
+}`,
+    hint: "Ek Görev 1 için 'email' => 'required|email|unique:users,email' yaz. Ek Görev 2 için return response()->json(['status' => 'ok', 'data' => $user], 201); ekle.",
+    basicChecks: [
+      { label: "Temel Artisan komutları (create-project, make:model, make:controller, migrate) yazılmalı", test: (code) => /composer\s+create-project\s+laravel\/laravel/i.test(code) && /php\s+artisan\s+make:model/i.test(code) && /php\s+artisan\s+make:controller/i.test(code) && /php\s+artisan\s+migrate/i.test(code) },
+      { label: "Blade layout (<head>, @yield, @extends, @section, @endsection) yazılmalı", test: (code) => /<head>[\s\S]*@yield\s*\(/i.test(code) && /@extends\s*\(\s*['"]layouts\.app['"]\s*\)/.test(code) && /@section\s*\(\s*['"]content['"]\s*\)/.test(code) && /@endsection/.test(code) },
+      { label: "Eloquent 1:1 için hasOne(Profile::class) ve belongsTo(User::class) yazılmalı", test: (code) => /\$this->hasOne\s*\(\s*Profile::class\s*\)/.test(code) && /\$this->belongsTo\s*\(\s*User::class\s*\)/.test(code) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: required + email + unique:users,email Validasyonu",
+        desc: "$request->validate içinde 'email' için required, email ve unique:users,email kurallarını yaz.",
+        test: (code) => /\$request->validate\s*\(/.test(code) && /unique:users,email/.test(code) && /required/.test(code)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: JSON Yanıtı (return response()->json(...))",
+        desc: "Controller metodundan return response()->json([...]) döndür.",
+        test: (code) => /return\s+response\s*\(\s*\)->json\s*\(/.test(code)
+      }
+    ]
   }
 ];

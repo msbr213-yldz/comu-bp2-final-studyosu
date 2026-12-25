@@ -76,11 +76,39 @@ window.STUDY_CLASS_NOTES = {
     "vt-h11": [
       "🔥 04.12.2026 DEFTER VURGUSU: FLOAT yaklaşık (yuvarlama hatalı) veri verir; yeni sürümlerde para ve kesin ondalık değerlerde MUTLAKA DECIMAL kullanıyoruz!",
       "Defterdeki 3'lü Başlangıç Kalıbı: CREATE DATABASE kutuphane_kendi CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci; → USE kutuphane_kendi; → SET NAMES utf8mb4 COLLATE utf8mb4_turkish_ci;"
+    ],
+    "ip2-h8": [
+      "🔥 25.12 DERS VURGUSU — Sıfırdan Laravel & Temel Artisan Komutları (Komut olarak ezbere yazabilmelisin!): composer create-project laravel/laravel proje_adi · php artisan serve · php artisan make:model Urun -m (veya -mcr: model+migration+controller+resource) · php artisan make:controller UrunController --resource · php artisan make:migration create_uruns_table · php artisan migrate · php artisan migrate:rollback · php artisan migrate:fresh --seed",
+      "🔥 25.12 DERS VURGUSU — Blade Layout (KESİN ÇIKAR!): Ana şablonda (layouts/app.blade.php) <head> içinde <title>@yield('title')</title> ve @stack('styles'), <body> içinde @yield('content') ve @stack('scripts') yer alır. Alt sayfada @extends('layouts.app'), @section('title', 'Başlık') ve @section('content') ... @endsection yazılır!",
+      "🔥 25.12 DERS VURGUSU — Validasyonlar: $request->validate(['email' => 'required|email|unique:users,email', 'ad' => 'required|min:3|max:100', 'yas' => 'required|integer']) — özellikle required ve unique:tablo,sutun kurallarını ezbere bil!"
+    ],
+    "ip2-h9": [
+      "🔥 25.12 DERS VURGUSU — Eloquent İlişkileri: hasOne (1:1 — ör. User hasOne Profile), hasMany (1:N — ör. User hasMany Post), belongsTo (FK taşıyan ters taraf — Profile/Post belongsTo User) ve belongsToMany (M:N — pivot tablo)."
+    ],
+    "ip2-h12": [
+      "🔥 25.12 DERS VURGUSU — JSON Döndürme ve İşleme: Laravel Controller'dan JSON dönmek için return response()->json(['status' => 'ok', 'data' => $liste], 200); yazılır. İstemci (JS) tarafında fetch() ile gelen yanıt await res.json() ile JS nesnesine çevrilir (JSON.parse metni nesneye, JSON.stringify nesneyi JSON metnine çevirir)."
+    ],
+    "ip2-h13": [
+      "🔥 25.12 DERS VURGUSU — DOM (Document Object Model): Tarayıcının HTML belgesini bellekte ağaç (tree) yapısında JS nesnelerine dönüştürmesidir; JavaScript bu ağaç üzerinden element seçer, metin/stil değiştirir ve olay (event) dinler.",
+      "🔥 25.12 DERS VURGUSU — querySelector'da # (Diyez) vs . (Nokta) Farkı: '#' benzersiz ID seçicidir (document.querySelector('#baslik') → id='baslik' olan tek elementi seçer). '.' ise CLASS seçicidir (document.querySelector('.kart') ilkini, querySelectorAll('.kart') tümünü seçer). Dikkat: getElementById('baslik') içine '#' KONULMAZ!"
+    ],
+    "ip2-h14": [
+      "🔥 25.12 DERS VURGUSU — Tarayıcı Eklentisi (Browser Extension) Nedir & Nasıl Çalışır? (SÖZEL SORU ÇIKABİLİR!): Tarayıcının yeteneklerini artırmak için HTML, CSS ve JavaScript ile yazılan küçük modüllerdir. 4 temel bileşeni vardır: (1) manifest.json (zorunlu kimlik/ayar ve izinler dosyası: manifest_version, name, version, permissions, action, content_scripts, background), (2) Popup (popup.html/js — eklenti ikonuna basınca açılan arayüz), (3) Content Script (ziyaret edilen sayfanın DOM'una doğrudan erişip sayfayı değiştirir), (4) Background / Service Worker (arka planda tarayıcı olaylarını, chrome.tabs/storage API'lerini yönetir ama sayfa DOM'una doğrudan erişemez). Parçalar arası haberleşme chrome.runtime.sendMessage / onMessage ile yapılır!"
     ]
   },
 
-  // Defter notlarından doğan ek çoktan seçmeli sorular (+14 soru)
+  // Defter notlarından doğan ek çoktan seçmeli sorular
   quizzes: {
+    ip2: [
+      { id: "ip2-25q1", week: "H8", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] Sıfırdan yeni bir Laravel projesi oluşturmak ve geliştirme sunucusunu başlatmak için hangi iki komut kullanılır?", opts: ["npm init laravel && php run", "composer create-project laravel/laravel proje_adi && php artisan serve", "php artisan create && php artisan start", "git init laravel && composer serve"], ans: 1, exp: "Sıfırdan Laravel projesi 'composer create-project laravel/laravel proje_adi' (veya 'laravel new proje_adi') ile kurulur, 'php artisan serve' ile çalıştırılır." },
+      { id: "ip2-25q2", week: "H8", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] 'php artisan make:model Product -mcr' komutundaki -m, -c ve -r bayrakları sırasıyla ne oluşturur?", opts: ["Middleware, Config, Route", "Migration, Controller ve Resource (CRUD) metotları", "Module, Cache, Redirect", "MySQL, CSS, React"], ans: 1, exp: "-m: migration dosyası, -c: controller sınıfı, -r: index/create/store/show/edit/update/destroy resource CRUD metotları." },
+      { id: "ip2-25q3", week: "H8", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] Blade layout mimarisinde ana şablondaki yer tutucu (<head> içindeki başlık veya <body> içeriği) ve alt sayfanın o alanı doldurması hangi direktiflerle yapılır?", opts: ["Ana şablonda @include, alt sayfada @import", "Ana şablonda @yield('content'), alt sayfada @extends('layouts.app') ve @section('content')...@endsection", "Ana şablonda @section, alt sayfada @yield", "Ana şablonda @head, alt sayfada @body"], ans: 1, exp: "Ana layout şablonunda @yield('title') / @yield('content') yer tutucuları bulunur; alt sayfa @extends('layouts.app') ile mirası alır ve @section(...) ... @endsection ile doldurur." },
+      { id: "ip2-25q4", week: "H9", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] Bir kullanıcının (User) yalnızca 1 profili (Profile) ve birden çok yazısı (Post) varsa User modelinde hangi iki Eloquent ilişkisi tanımlanır?", opts: ["belongsTo ve belongsToMany", "hasOne(Profile::class) ve hasMany(Post::class)", "hasMany(Profile::class) ve hasOne(Post::class)", "morphOne ve hasOne"], ans: 1, exp: "1:1 ilişkide ana model hasOne, 1:N ilişkide ana model hasMany kullanır; yabancı anahtarı (user_id) tutan Profile ve Post modelleri ise belongsTo(User::class) kullanır." },
+      { id: "ip2-25q5", week: "H8", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] Laravel validasyonunda bir e-postanın zorunlu, geçerli e-posta biçiminde ve users tablosunun email sütununda benzersiz olması nasıl yazılır?", opts: ["'email' => 'not_null|mail|distinct:users'", "'email' => 'required|email|unique:users,email'", "'email' => 'must|email|primary:users'", "'email' => 'required|string|only:email'"], ans: 1, exp: "required (zorunlu), email (e-posta formatı), unique:users,email (users tablosunda benzersiz)." },
+      { id: "ip2-25q6", week: "H12", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] Laravel Controller'dan HTTP 200 durumuyla JSON yanıtı döndürmek için doğru yazım hangisidir?", opts: ["return json($veriler);", "return response()->json($veriler, 200);", "return view()->json($veriler);", "echo json_view($veriler);"], ans: 1, exp: "Laravel'de JSON yanıtı 'return response()->json($veriler, 200);' ile döndürülür; JS tarafında await res.json() ile işlenir." },
+      { id: "ip2-25q7", week: "H13", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] JavaScript'te document.querySelector('#kutu') ile document.querySelector('.kutu') arasındaki fark nedir?", opts: ["Fark yoktur, ikisi de aynı elementi seçer", "'#' (diyez) id='kutu' olan benzersiz elementi, '.' (nokta) class='kutu' sınıfına sahip ilk elementi seçer", "'#' class seçer, '.' id seçer", "'#' yalnızca form elemanlarını seçer"], ans: 1, exp: "CSS seçici kuralı: #id (diyez → benzersiz ID), .class (nokta → sınıf). Tüm .kutu sınıflarını almak için querySelectorAll('.kutu') kullanılır." },
+      { id: "ip2-25q8", week: "H14", isFinal: true, fromClass: true, q: "[25.12 Ders Vurgusu] Tarayıcı eklentilerinde (Browser Extension) ziyaret edilen web sayfasının DOM'una doğrudan erişip sayfayı değiştirebilen bileşen ve eklentinin zorunlu ayar/izin dosyası sırasıyla hangileridir?", opts: ["Service Worker ve package.json", "Content Script ve manifest.json", "Popup HTML ve composer.json", "Background JS ve index.php"], ans: 1, exp: "manifest.json eklentinin kimlik, sürüm, izin (permissions) ve script tanımlarını tutan zorunlu dosyadır. Content Script aktif web sayfasının DOM'una doğrudan erişebilir; Background/Service Worker ise arka plan olaylarını yönetir." }
+    ],
     oop1: [
       { id: "oop-cn1", week: "H10", isFinal: true, fromClass: true, q: "Urun u = new FizikselUrun(...); satırından sonra u = new DijitalUrun(...); ataması yapılırsa hangisi değişir?", opts: ["Hem derleme zamanı hem çalışma zamanı türü değişir", "Yalnız çalışma zamanı türü değişir; derleme zamanı türü (Urun) program boyunca değişmez", "Yalnız derleme zamanı türü değişir", "İkisi de değişmez"], ans: 1, exp: "Murat Hoca'nın 'kesin sınavda çıkar' vurgusu: Derleme zamanı türü (static type) değişken bildirimindeki türdür ve hiç değişmez; yeni nesne atanınca yalnız çalışma zamanı türü (runtime type) değişir." },
       { id: "oop-cn2", week: "H10", isFinal: true, fromClass: true, q: "FizikselUrun f = (FizikselUrun) u; (downcasting) işlemi aşağıdakilerden hangisini yapar?", opts: ["Bellekte yeni bir FizikselUrun nesnesi kopyalar", "u değişkeninin derleme türünü değiştirir", "Yeni nesne üretmez; aynı nesneye f üzerinden alt sınıf metotlarına erişim açar", "Hangi ezilmiş metodun çalışacağını değiştirir"], ans: 2, exp: "Defter notu (26.11): Dönüşüm yeni nesne üretmez; nesneyi, u'nun türünü veya çalışacak ezilmiş metodu değiştirmez — yalnız f üzerinden çağırabileceğimiz metotlar artar." },
@@ -114,8 +142,15 @@ window.STUDY_CLASS_NOTES = {
     ]
   },
 
-  // Defter notlarından doğan ek tuzaklar (+10 D/Y tuzağı)
+  // Defter notlarından doğan ek tuzaklar
   traps: {
+    ip2: [
+      { id: "ip2-25t1", week: "H8", isFinal: true, fromClass: true, statement: "Blade layout şablonunda alt sayfanın dolduracağı alan @section ile açılır, alt sayfada ise @yield ile doldurulur.", isTrue: false, reason: "Yanlış, tam tersi! Ana layout şablonunda @yield('content') yer tutucusu konur; alt sayfada @extends('layouts.app') ve @section('content') ... @endsection yazılır." },
+      { id: "ip2-25t2", week: "H8", isFinal: true, fromClass: true, statement: "php artisan migrate:fresh komutu veritabanındaki tüm tabloları siler ve migration dosyalarını baştan çalıştırır.", isTrue: true, reason: "Doğru! migrate:fresh tüm tabloları sıfırdan kurar; yanına --seed eklenirse Seeder'ları da çalıştırır." },
+      { id: "ip2-25t3", week: "H13", isFinal: true, fromClass: true, statement: "JavaScript'te document.getElementById('#baslik') ile document.querySelector('#baslik') aynı sonucu verir.", isTrue: false, reason: "Yanlış! querySelector CSS seçicisi aldığı için '#baslik' doğru; ama getElementById sadece ID adını alır ('baslik'), başına '#' koyarsan null döner!" },
+      { id: "ip2-25t4", week: "H14", isFinal: true, fromClass: true, statement: "Tarayıcı eklentisinde Background (Service Worker) scripti, kullanıcının açık olan web sayfasının DOM elemanlarına doğrudan erişip değiştirebilir.", isTrue: false, reason: "Yanlış! Sayfanın DOM'una doğrudan erişen parça Content Script'tir. Background/Service Worker arka plan olaylarını ve tarayıcı API'lerini (tabs, storage) yönetir; DOM için Content Script ile mesajlaşır." },
+      { id: "ip2-25t5", week: "H9", isFinal: true, fromClass: true, statement: "1:1 (User ↔ Profile) ilişkide yabancı anahtarı (user_id) taşıyan Profile modelinde hasOne değil belongsTo(User::class) yazılır.", isTrue: true, reason: "Doğru! Yabancı anahtarı (FK) hangi tablo taşıyorsa o model her zaman belongsTo kullanır." }
+    ],
     oop1: [
       { id: "oop-ct1", week: "H10", isFinal: true, fromClass: true, statement: "FizikselUrun nesnesi Urun u değişkenine atandığında nesne Urun sınıfına dönüşür.", isTrue: false, reason: "Yanlış! (Kesin sınav vurgusu) Nesne değişmez, hâlâ FizikselUrun'dür; değişen yalnız ona baktığımız derleme zamanı referans türüdür." },
       { id: "oop-ct2", week: "H10", isFinal: true, fromClass: true, statement: "Alt türe dönüşüm (FizikselUrun f = (FizikselUrun) u;) bellekte yeni bir nesne oluşturur ve çalışacak ezilmiş metodu değiştirir.", isTrue: false, reason: "Yanlış! Dönüşüm yeni nesne üretmez ve hangi ezilmiş metodun çalışacağını değiştirmez; yalnız f üzerinden erişilebilen metotları artırır." },
@@ -141,8 +176,16 @@ window.STUDY_CLASS_NOTES = {
     ]
   },
 
-  // Defter notlarından doğan ek flashcard'lar (+10 kart)
+  // Defter notlarından doğan ek flashcard'lar
   flashcards: {
+    ip2: [
+      { id: "ip2-25f1", week: "H8", isFinal: true, fromClass: true, front: "En kritik 6 Laravel / Artisan komutu nedir?", back: "1) composer create-project laravel/laravel ad · 2) php artisan serve · 3) php artisan make:model Ad -mcr · 4) php artisan make:controller AdController · 5) php artisan make:migration ... · 6) php artisan migrate / migrate:rollback / migrate:fresh" },
+      { id: "ip2-25f2", week: "H8", isFinal: true, fromClass: true, front: "Blade Layout'ta <head> ve <body> miras kalıbı (@extends / @yield / @section)?", back: "Ana layout: <head><title>@yield('title')</title></head><body>@yield('content')</body>. Alt sayfa: @extends('layouts.app') + @section('title', '...') + @section('content') ... @endsection." },
+      { id: "ip2-25f3", week: "H9", isFinal: true, fromClass: true, front: "Eloquent: hasOne, hasMany, belongsTo farkı?", back: "hasOne = 1:1 (ana taraf) · hasMany = 1:N (ana taraf) · belongsTo = FK sütununu (user_id vb.) taşıyan ters taraf!" },
+      { id: "ip2-25f4", week: "H12", isFinal: true, fromClass: true, front: "Laravel'den JSON dönme ve JS tarafında işleme kalıbı?", back: "Laravel: return response()->json(['data' => $items], 200); · JS: const res = await fetch('/api/...'); const data = await res.json(); (JSON.parse / JSON.stringify)." },
+      { id: "ip2-25f5", week: "H13", isFinal: true, fromClass: true, front: "querySelector içinde '#' (diyez) ile '.' (nokta) farkı ve DOM nedir?", back: "DOM: HTML'in bellekteki ağaç nesne modelidir. '#' benzersiz id seçer (#baslik), '.' class seçer (.kart). Tüm .kart'lar için querySelectorAll('.kart') kullanılır." },
+      { id: "ip2-25f6", week: "H14", isFinal: true, fromClass: true, front: "Tarayıcı Eklentisi (Browser Extension) nedir ve 4 temel bileşeni nelerdir?", back: "Tarayıcıya yeni özellik katan HTML/CSS/JS modülüdür. 4 parça: 1) manifest.json (kimlik & permissions), 2) Popup (ikon arayüzü), 3) Content Script (sayfa DOM'una erişir), 4) Background/Service Worker (arka plan olayları & API)." }
+    ],
     oop1: [
       { id: "oop-cf1", week: "H10", isFinal: true, fromClass: true, front: "Derleme zamanı türü vs Çalışma zamanı türü (hangisi değişir)?", back: "Derleme türü (değişken bildirimi) ASLA değişmez; değişkene yeni nesne atanınca yalnız çalışma zamanı türü değişir." },
       { id: "oop-cf2", week: "H10", isFinal: true, fromClass: true, front: "Downcasting (FizikselUrun f = (FizikselUrun) u;) neleri DEĞİŞTİRMEZ?", back: "Yeni nesne üretmez; nesneyi, u'nun türünü ve çalışacak ezilmiş metodu DEĞİŞTİRMEZ. Yalnız f'nin çağırabileceği metotları artırır." },
