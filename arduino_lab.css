@@ -310,7 +310,7 @@ html, body {
 .ide-gutter {
   background: #0a1020;
   border-right: 1px solid rgba(148, 163, 184, 0.16);
-  padding: 14px 0;
+  padding: 14px 0 64px 0;
   overflow: hidden;
   user-select: none;
   font-family: var(--mono);
@@ -344,6 +344,11 @@ html, body {
   font-family: var(--mono);
   font-size: 13.5px;
   line-height: 22px;
+  font-weight: 400;
+  font-style: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  font-kerning: none;
   letter-spacing: 0;
   tab-size: 2;
   white-space: pre;
@@ -354,6 +359,7 @@ html, body {
 .ide-highlight {
   pointer-events: none;
   overflow: hidden;
+  padding: 14px 64px 64px 16px;
   color: #e2e8f0;
   background: transparent;
   z-index: 1;
@@ -370,19 +376,19 @@ html, body {
 }
 .code-textarea::selection { background: rgba(56, 189, 248, 0.28); color: transparent; }
 
-.code-line { display: block; min-height: 22px; }
+.code-line { display: block; height: 22px; line-height: 22px; min-width: max-content; width: 100%; }
 .code-line.active-line { background: rgba(56, 189, 248, 0.06); }
 .code-line.err-line { background: rgba(244, 63, 94, 0.2); border-left: 3px solid #f43f5e; margin-left: -16px; padding-left: 13px; }
 .code-line.warn-line { background: rgba(251, 191, 36, 0.14); border-left: 3px solid #fbbf24; margin-left: -16px; padding-left: 13px; }
 
 /* Authentic Arduino IDE Syntax Colors */
-.tok-com { color: #64748b; font-style: italic; }
+.tok-com { color: #64748b; }
 .tok-str { color: #86efac; }
-.tok-pre { color: #c084fc; font-weight: 700; }
-.tok-type { color: #38bdf8; font-weight: 700; }
-.tok-kw { color: #f472b6; font-weight: 700; }
-.tok-fn { color: #fb923c; font-weight: 700; }
-.tok-const { color: #2dd4bf; font-weight: 700; }
+.tok-pre { color: #c084fc; }
+.tok-type { color: #38bdf8; }
+.tok-kw { color: #f472b6; }
+.tok-fn { color: #fb923c; }
+.tok-const { color: #2dd4bf; }
 .tok-num { color: #fde047; }
 
 /* Arduino IDE Bottom Compiler Console */

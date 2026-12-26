@@ -1109,6 +1109,14 @@
     const before = code.slice(0, pos);
     const col = before.length - before.lastIndexOf("\n");
     elCursorPos.textContent = `Satır ${activeLn}, Sütun ${col}`;
+    syncScroll();
+    requestAnimationFrame(syncScroll);
+  }
+
+  function syncScroll() {
+    elGutter.scrollTop = elEditor.scrollTop;
+    elHighlight.scrollTop = elEditor.scrollTop;
+    elHighlight.scrollLeft = elEditor.scrollLeft;
   }
 
   function jumpToLine(lineNum) {
@@ -1119,8 +1127,7 @@
     elEditor.focus();
     elEditor.setSelectionRange(idx, idx + (lines[target - 1]?.length || 0));
     elEditor.scrollTop = Math.max(0, (target - 5) * 22);
-    elGutter.scrollTop = elEditor.scrollTop;
-    elHighlight.scrollTop = elEditor.scrollTop;
+    syncScroll();
     syncIdeHighlight();
   }
 
@@ -1413,11 +1420,8 @@
   });
   elEditor.addEventListener("click", syncIdeHighlight);
   elEditor.addEventListener("keyup", syncIdeHighlight);
-  elEditor.addEventListener("scroll", () => {
-    elGutter.scrollTop = elEditor.scrollTop;
-    elHighlight.scrollTop = elEditor.scrollTop;
-    elHighlight.scrollLeft = elEditor.scrollLeft;
-  });
+  elEditor.addEventListener("select", syncIdeHighlight);
+  elEditor.addEventListener("scroll", syncScroll);
   elEditor.addEventListener("keydown", (ev) => {
     if (ev.key === "Tab") {
       ev.preventDefault();

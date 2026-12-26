@@ -397,6 +397,7 @@
         .join("") + "\n";
 
     syncEditorScroll();
+    requestAnimationFrame(syncEditorScroll);
   }
 
   function renderConsole(diag, successMsg = null) {
@@ -1458,6 +1459,7 @@
   el.codeEditor.addEventListener("scroll", syncEditorScroll);
   el.codeEditor.addEventListener("click", renderIdeView);
   el.codeEditor.addEventListener("keyup", renderIdeView);
+  el.codeEditor.addEventListener("select", renderIdeView);
 
   el.codeEditor.addEventListener("keydown", (e) => {
     if (e.key === "Tab") {

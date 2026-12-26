@@ -179,30 +179,30 @@ html, body {
 
 /* Synced Editor */
 .ide-editor-wrap { display: grid; grid-template-columns: 48px minmax(0, 1fr); height: 350px; background: #07060e; position: relative; overflow: hidden; }
-.ide-gutter { background: #0c0a18; border-right: 1px solid rgba(148, 163, 184, 0.16); padding: 14px 0; overflow: hidden; user-select: none; font-family: var(--mono); font-size: 13.5px; line-height: 22px; color: #64748b; text-align: right; }
+.ide-gutter { background: #0c0a18; border-right: 1px solid rgba(148, 163, 184, 0.16); padding: 14px 0 64px 0; overflow: hidden; user-select: none; font-family: var(--mono); font-size: 13.5px; line-height: 22px; color: #64748b; text-align: right; }
 .ide-ln { height: 22px; padding-right: 10px; display: block; }
 .ide-ln.active-ln { color: #e2e8f0; font-weight: 700; background: rgba(249, 115, 22, 0.1); }
 .ide-ln.err-ln { color: #fecdd3; font-weight: 800; background: rgba(244, 63, 94, 0.34); }
 .ide-ln.warn-ln { color: #fde68a; font-weight: 800; background: rgba(251, 191, 36, 0.25); }
 
 .ide-code-area { position: relative; overflow: hidden; height: 100%; }
-.ide-highlight, .code-textarea { position: absolute; inset: 0; margin: 0; padding: 14px 16px; border: 0; outline: none; font-family: var(--mono); font-size: 13.5px; line-height: 22px; letter-spacing: 0; tab-size: 2; white-space: pre; overflow-wrap: normal; word-break: normal; box-sizing: border-box; }
-.ide-highlight { pointer-events: none; overflow: hidden; color: #e2e8f0; background: transparent; z-index: 1; }
+.ide-highlight, .code-textarea { position: absolute; inset: 0; margin: 0; padding: 14px 16px; border: 0; outline: none; font-family: var(--mono); font-size: 13.5px; line-height: 22px; font-weight: 400; font-style: normal; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; font-kerning: none; letter-spacing: 0; tab-size: 2; white-space: pre; overflow-wrap: normal; word-break: normal; box-sizing: border-box; }
+.ide-highlight { pointer-events: none; overflow: hidden; padding: 14px 64px 64px 16px; color: #e2e8f0; background: transparent; z-index: 1; }
 .code-textarea { width: 100%; height: 100%; resize: none; overflow: auto; background: transparent; color: transparent; caret-color: #fb923c; z-index: 2; }
 .code-textarea::selection { background: rgba(249, 115, 22, 0.3); color: transparent; }
 
-.code-line { display: block; min-height: 22px; }
+.code-line { display: block; height: 22px; line-height: 22px; min-width: max-content; width: 100%; }
 .code-line.active-line { background: rgba(249, 115, 22, 0.06); }
 .code-line.err-line { background: rgba(244, 63, 94, 0.2); border-left: 3px solid #f43f5e; margin-left: -16px; padding-left: 13px; }
 .code-line.warn-line { background: rgba(251, 191, 36, 0.14); border-left: 3px solid #fbbf24; margin-left: -16px; padding-left: 13px; }
 
 /* Syntax Colors */
-.tok-com { color: #64748b; font-style: italic; }
+.tok-com { color: #64748b; }
 .tok-str { color: #86efac; }
-.tok-kw { color: #c084fc; font-weight: 700; }
+.tok-kw { color: #c084fc; }
 .tok-var { color: #38bdf8; }
-.tok-fn { color: #fb923c; font-weight: 700; }
-.tok-dir { color: #f472b6; font-weight: 800; }
+.tok-fn { color: #fb923c; }
+.tok-dir { color: #f472b6; }
 .tok-num { color: #fde047; }
 
 /* Console */
