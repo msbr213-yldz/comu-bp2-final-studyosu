@@ -855,6 +855,207 @@ window.STUDY_CRITICAL_DRILL = {
         opts: ["False, False", "False, True", "True, True", "True, False"],
         ans: 1,
         exp: "Boş liste falsy (False); boş olmayan '0' string'i truthy (True) değerdedir."
+      },
+      {
+        id: "cd-py-np-q1", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "np.array([10, 20, 30]) * 2 ile Python listesi [10, 20, 30] * 2 sonuçları sırasıyla nedir?",
+        opts: [
+          "[10, 20, 30, 10, 20, 30] ve [20, 40, 60]",
+          "[20 40 60] ve [10, 20, 30, 10, 20, 30]",
+          "İkisi de [20, 40, 60]",
+          "İkisi de hata verir"
+        ],
+        ans: 1,
+        exp: "NumPy çarpımı vektöreldir (eleman bazlı); Python listesinde * 2 listeyi 2 kez tekrarlar."
+      },
+      {
+        id: "cd-py-np-q2", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "np.array([1, 2]) + np.array([3, 4]) ile [1, 2] + [3, 4] farkı hangisidir?",
+        opts: [
+          "NumPy: [4 6] · Liste: [1, 2, 3, 4]",
+          "NumPy: [1 2 3 4] · Liste: [4, 6]",
+          "İkisi de [4, 6]",
+          "NumPy hata verir"
+        ],
+        ans: 0,
+        exp: "NumPy dizileri karşılıklı elemanları toplar; Python listelerinde + birleştirme (concat) yapar."
+      },
+      {
+        id: "cd-py-np-q3", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "np.arange(12).reshape(3, 5) satırı çalıştırıldığında ne olur?",
+        opts: [
+          "Eksik yerleri 0 ile doldurur",
+          "3×5 = 15 ≠ 12 olduğu için ValueError hatası verir",
+          "İlk 2 sütunu siler",
+          "3×4 matris oluşturur"
+        ],
+        ans: 1,
+        exp: "reshape(satır, sütun) çarpımı dizinin toplam eleman sayısına (size) birebir eşit olmalıdır."
+      },
+      {
+        id: "cd-py-np-q4", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "a = np.array([[1, 2, 3], [4, 5, 6]]) için (a.ndim, a.shape, a.size) üçlüsü nedir?",
+        opts: [
+          "(2, (2, 3), 6)",
+          "(2, (3, 2), 6)",
+          "(1, (6,), 6)",
+          "(3, (2, 3), 5)"
+        ],
+        ans: 0,
+        exp: "2 boyut (ndim=2), 2 satır 3 sütun (shape=(2, 3)), toplam 6 eleman (size=6)."
+      },
+      {
+        id: "cd-py-np-q5", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "np.zeros((2, 3)) dizisinin varsayılan veri tipi (dtype) ve şekli nedir?",
+        opts: [
+          "int64 ve (3, 2)",
+          "float64 ve (2, 3)",
+          "bool ve (2, 3)",
+          "str ve (6,)"
+        ],
+        ans: 1,
+        exp: "np.zeros ve np.ones varsayılan olarak float64 türünde (0. ve 1.) elemanlar üretir."
+      },
+      {
+        id: "cd-py-np-q6", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "np.linspace(0, 10, 5) çıktısı hangisidir?",
+        opts: [
+          "[0. 2. 4. 6. 8.]",
+          "[0. 2.5 5. 7.5 10.]",
+          "[0 5 10]",
+          "[0 2 4 6 8 10]"
+        ],
+        ans: 1,
+        exp: "linspace(bas, bit, adet) bitiş değerini (10) DAHİL eder ve eşit aralıklı 5 sayı üretir."
+      },
+      {
+        id: "cd-py-np-q7", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "7 gün × 2 ölçüm (sabah, akşam) tutan sicaklik (7, 2) matrisinde tüm sabah sıcaklıkları nasıl seçilir?",
+        opts: [
+          "sicaklik[0, :]",
+          "sicaklik[:, 0]",
+          "sicaklik[1, :]",
+          "sicaklik[:0]"
+        ],
+        ans: 1,
+        exp: "2B dizide [satır, sütun] sırası geçerlidir: [:, 0] tüm satırların 0. sütununu (sabahlar) seçer."
+      },
+      {
+        id: "cd-py-np-q8", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "sicaklik[2, 1] ifadesi matristeki hangi elemanı döndürür?",
+        opts: [
+          "2. satır, 1. sütun",
+          "3. satır, 2. sütun (indisler 0'dan başlar)",
+          "1. satır, 2. sütun",
+          "Son satır, ilk sütun"
+        ],
+        ans: 1,
+        exp: "0-tabanlı indekslemede satır indisi 2 → 3. satır, sütun indisi 1 → 2. sütundur."
+      },
+      {
+        id: "cd-py-np-q9", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "notlar = np.array([40, 55, 80, 30, 95]) iken notlar[notlar >= 50] sonucu nedir?",
+        opts: [
+          "[False, True, True, False, True]",
+          "[55 80 95]",
+          "3",
+          "230"
+        ],
+        ans: 1,
+        exp: "Boolean maske köşeli parantez içinde verildiğinde koşulu sağlayan elemanların yeni dizisini döndürür."
+      },
+      {
+        id: "cd-py-np-q10", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "notlar = np.array([40, 55, 80, 30, 95]) için np.sum(notlar >= 50) neden 3 döndürür?",
+        opts: [
+          "İlk 3 notu topladığı için",
+          "True=1, False=0 sayıldığı için koşulu sağlayan elemanların ADEDİNİ verir",
+          "Ortalamayı aşağı yuvarladığı için",
+          "Hatalı kullanımdır"
+        ],
+        ans: 1,
+        exp: "50+ olanların toplamını istemek için np.sum(notlar[notlar >= 50]) yazılmalıdır."
+      },
+      {
+        id: "cd-py-np-q11", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "NumPy'da 50 ile 80 arasındaki notları filtrelemek için hangi boolean bağlaç kullanılır?",
+        opts: [
+          "notlar[(notlar >= 50) and (notlar <= 80)]",
+          "notlar[(notlar >= 50) & (notlar <= 80)]",
+          "notlar[50 <= notlar <= 80]",
+          "notlar[(notlar >= 50) && (notlar <= 80)]"
+        ],
+        ans: 1,
+        exp: "NumPy dizilerinde eleman bazlı mantıksal operatörler '&' (ve) ile '|' (veya)'dır; parantez şarttır."
+      },
+      {
+        id: "cd-py-np-q12", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "s = np.array([22, 19, 31, 27]) dizisinde np.argmin(s) ve np.argmax(s) çıktıları sırasıyla nedir?",
+        opts: [
+          "19 ve 31",
+          "1 ve 2 (indis değerleri)",
+          "0 ve 3",
+          "2 ve 3"
+        ],
+        ans: 1,
+        exp: "argmin/argmax en küçük ve en büyük elemanın değerini değil İNDİSİNİ döndürür (19→indis 1, 31→indis 2)."
+      },
+      {
+        id: "cd-py-np-q13", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "d = np.array([10, 20, 90]) için np.mean(d) ve np.median(d) değerleri sırasıyla nedir?",
+        opts: [
+          "20.0 ve 40.0",
+          "40.0 ve 20.0",
+          "30.0 ve 20.0",
+          "40.0 ve 30.0"
+        ],
+        ans: 1,
+        exp: "Ortalama (mean) = (10+20+90)/3 = 40.0; sıralı ortanca değer (median) = 20.0."
+      },
+      {
+        id: "cd-py-np-q14", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "np.std(np.array([5, 5, 5, 5])) sonucu kaçtır?",
+        opts: ["5.0", "2.5", "0.0", "1.0"],
+        ans: 2,
+        exp: "Tüm elemanlar eşit olduğunda ortalamadan sapma yoktur → standart sapma 0.0."
+      },
+      {
+        id: "cd-py-np-q15", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "m = np.array([[1, 2], [3, 4]]) için np.sum(m, axis=0) ve np.sum(m, axis=1) sonuçları nedir?",
+        opts: [
+          "axis=0 → [3 7] · axis=1 → [4 6]",
+          "axis=0 → [4 6] (sütun toplamı) · axis=1 → [3 7] (satır toplamı)",
+          "İkisi de 10",
+          "axis=0 → [1 3] · axis=1 → [2 4]"
+        ],
+        ans: 1,
+        exp: "axis=0 satırlar boyunca (her sütunu toplar → [1+3, 2+4]), axis=1 sütunlar boyunca (her satırı toplar → [1+2, 3+4])."
+      },
+      {
+        id: "cd-py-np-q16", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "d = np.array([10, 20, 30, 40, 50]) için d[::2] sonucu hangisidir?",
+        opts: ["[10 30 50]", "[20 40]", "[10 20]", "[50 30 10]"],
+        ans: 0,
+        exp: "Adım 2 olduğunda 0, 2 ve 4. indisli elemanlar seçilir: [10 30 50]."
+      },
+      {
+        id: "cd-py-np-q17", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "d = np.array([1, 2, 3.5]) tanımlandığında d.dtype ne olur?",
+        opts: ["int64", "float64 (tüm elemanlar ortak tipe çevrilir)", "object", "Hata verir"],
+        ans: 1,
+        exp: "NumPy dizisi homojendir (tek tip); bir tane float varsa tüm tam sayılar da float64'e yükseltilir."
+      },
+      {
+        id: "cd-py-np-q18", week: "Modül 5 · NumPy", isFinal: true, isCritical: true,
+        q: "np.arange(5, 15, 3) dizisi hangi elemanları içerir?",
+        opts: [
+          "[5 8 11 14]",
+          "[5 8 11 14 15]",
+          "[5 6 7 8 9 10 11 12 13 14]",
+          "[3 6 9 12]"
+        ],
+        ans: 0,
+        exp: "5'ten başlar, 3'er artar ve bitiş değeri (15) dahil değildir → [5 8 11 14]."
       }
     ]
   },
@@ -903,6 +1104,17 @@ window.STUDY_CRITICAL_DRILL = {
       { id: "cd-ip2-t4", week: "H9 · Eloquent", isFinal: true, isCritical: true, statement: "Student ve Course M:N ilişkisinde Laravel'in beklediği varsayılan pivot tablo adı 'student_course'tur.", isTrue: false, reason: "Yanlış! Alfabetik tekil kural gereği 'course_student' olmalıdır." },
       { id: "cd-ip2-t5", week: "H9 · Eloquent", isFinal: true, isCritical: true, statement: "Eloquent ters ilişki metodunun doğru yazımı belongTo() (s harfi olmadan) şeklindedir.", isTrue: false, reason: "Yanlış! Doğru yazım belongsTo() ve belongsToMany() ('s' harfi var!)." },
       { id: "cd-ip2-t6", week: "H14 · Eklenti", isFinal: true, isCritical: true, statement: "Tarayıcı eklentileri manifest.json dosyası olmadan tarayıcıya yüklenemez.", isTrue: true, reason: "Doğru! Manifest dosyası eklentinin giriş yapılandırmasıdır." }
+    ],
+
+    py: [
+      { id: "cd-py-np-t1", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "np.argmax(d) fonksiyonu dizideki en büyük elemanın değerini döndürür.", isTrue: false, reason: "Yanlış! En büyük değeri değil, onun İNDİSİNİ döndürür (değer için np.max(d))." },
+      { id: "cd-py-np-t2", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "2B bir NumPy matrisinde sicaklik[:, 0] ifadesi 0. satırın tamamını seçer.", isTrue: false, reason: "Yanlış! Sıra [satır, sütun] şeklindedir: [:, 0] 0. sütunu, [0, :] 0. satırı seçer." },
+      { id: "cd-py-np-t3", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "Python listesinde [1, 2] * 2 sonucu [2, 4] verirken NumPy'da [1 2 1 2] verir.", isTrue: false, reason: "Yanlış! Tam tersidir: NumPy [2 4], Python listesi [1, 2, 1, 2] üretir." },
+      { id: "cd-py-np-t4", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "np.arange(10) dizisinin .shape değeri (10,) biçiminde tek elemanlı tuple'dır.", isTrue: true, reason: "Doğru! 1 boyutlu 10 elemanlı dizinin şekli (10,) olarak gösterilir." },
+      { id: "cd-py-np-t5", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "np.linspace(0, 10, 5) bitiş değeri olan 10'u diziye dahil eder.", isTrue: true, reason: "Doğru! arange bitişi hariç tutar, linspace varsayılan olarak dahil eder." },
+      { id: "cd-py-np-t6", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "np.arange(10).reshape(3, 4) komutu hatasız çalışır.", isTrue: false, reason: "Yanlış! 3 × 4 = 12 ≠ 10 olduğu için ValueError fırlatır." },
+      { id: "cd-py-np-t7", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "np.sum(notlar >= 50) ifadesi 50 ve üzeri notların toplam puanını verir.", isTrue: false, reason: "Yanlış! True=1 saydığı için ADEDİNİ verir; toplam için np.sum(notlar[notlar >= 50]) gerekir." },
+      { id: "cd-py-np-t8", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, statement: "Bir NumPy dizisindeki tüm elemanlar aynı veri tipine (dtype) sahip olur.", isTrue: true, reason: "Doğru! NumPy dizileri homojen bellek yapısındadır; hız avantajını buradan alır." }
     ]
   },
 
@@ -938,6 +1150,15 @@ window.STUDY_CRITICAL_DRILL = {
       { id: "cd-ip2-cl2", week: "H8 · Artisan", isFinal: true, isCritical: true, type: "Boşluk Doldurma", prompt: "Post modeli ve migration dosyasını birlikte oluşturma:", code: "php artisan ___ Post -m", placeholder: "Komut", answers: ["make:model"], hint: "make:...", explain: "make:model <Ad> -m hem model hem migration üretir." },
       { id: "cd-ip2-cl3", week: "H14 · JSON", isFinal: true, isCritical: true, type: "Boşluk Doldurma", prompt: "Laravel controller'da JSON yanıtı döndürme:", code: "return ___()->json($dersler);", placeholder: "Yardımcı fonksiyon", answers: ["response"], hint: "İngilizce 'yanıt'.", explain: "response()->json(...) doğru başlıkla JSON döndürür." },
       { id: "cd-ip2-cl4", week: "H13 · JS DOM", isFinal: true, isCritical: true, type: "Boşluk Doldurma", prompt: "id='baslik' elemanını querySelector ile seç:", code: "const el = document.querySelector('___');", placeholder: "Seçici", answers: ["#baslik"], hint: "ID için '#' öneki gerekir!", explain: "querySelector CSS seçicisi kullanır: '#baslik'." }
+    ],
+
+    py: [
+      { id: "cd-py-np-cl1", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, type: "Boşluk Doldurma", prompt: "12 elemanlı diziyi 3 satır 4 sütun matrise çeviren metot:", code: "m = np.arange(12).___(3, 4)", placeholder: "Metot adı", answers: ["reshape"], hint: "İngilizce 'yeniden şekillendir'.", explain: "reshape(3, 4) eleman sayısını (12) koruyarak 2B matris oluşturur." },
+      { id: "cd-py-np-cl2", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, type: "Boşluk Doldurma", prompt: "2B sicaklik matrisinde tüm satırların 1. sütununu (akşam) seç:", code: "aksam = sicaklik[___]", placeholder: "dilim", answers: [":, 1", ":,1"], hint: "Tüm satırlar için ':', ardından virgül ve sütun indisi.", explain: "[:, 1] tüm satırları ve 1. indeksli sütunu seçer." },
+      { id: "cd-py-np-cl3", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, type: "Boşluk Doldurma", prompt: "En yüksek notun İNDİSİNİ döndüren NumPy fonksiyonu:", code: "indis = np.___(notlar)", placeholder: "Fonksiyon", answers: ["argmax"], hint: "max değil, arg + max!", explain: "np.argmax en büyük değerin konumunu (indisini) döndürür." },
+      { id: "cd-py-np-cl4", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, type: "Çıktı Tahmini", prompt: "Vektörel toplamanın çıktısını yaz:", code: "d = np.array([10, 20, 30])\nprint(d + 5)", placeholder: "[...]", answers: ["[15 25 35]", "[15, 25, 35]"], hint: "Her elemana 5 eklenir.", explain: "NumPy tüm elemanlara +5 uygular: [15 25 35]." },
+      { id: "cd-py-np-cl5", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, type: "Çıktı Tahmini", prompt: "Bu satır ekrana kaç yazar?", code: "print(np.sum(np.array([40, 60, 80]) >= 50))", placeholder: "Sayı", answers: ["2"], hint: "True=1 olarak sayılır.", explain: "60 ve 80 >= 50 (2 adet True) → sonuç 2." },
+      { id: "cd-py-np-cl6", week: "Modül 5 · NumPy", isFinal: true, isCritical: true, type: "Çıktı Tahmini", prompt: "Matrisin .shape çıktısını yaz:", code: "a = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.shape)", placeholder: "(..., ...)", answers: ["(2, 3)", "(2,3)"], hint: "Önce satır sayısı, sonra sütun sayısı.", explain: "2 satır ve 3 sütun olduğu için (2, 3) döner." }
     ]
   },
 
