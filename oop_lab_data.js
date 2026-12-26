@@ -669,7 +669,7 @@ public class Main {
       "u'ya sırasıyla Klavye (800g), Monitör (3500g) ve E-Kitap (DijitalUrun) nesnelerini ata.",
       "Her atamadan sonra AYNI u.kargoKurus() çağrısını yapıp 3000, 5000 ve 0 çıktısını al."
     ],
-    trap: "Hoca Tuzağı (26.11.2026 Ders Notu): Nesne Urun değişkenine konunca Urun'a DÖNÜŞMEZ! Değişkene başka nesne atanırsa Çalışma Zamanı Türü (Runtime Type) değişir, Derleme Zamanı Türü (Static Type) değişmez. Derleyici yalnız Urun'daki metotlara izin verir; hangi gövdenin çalışacağını JVM seçer.",
+    trap: "Hoca Tuzağı (26.11.2026 Defterin): Nesne Urun değişkenine konunca Urun'a DÖNÜŞMEZ! Değişkene başka nesne atanırsa Çalışma Zamanı Türü (Runtime Type) değişir, Derleme Zamanı Türü (Static Type) değişmez. Derleyici yalnız Urun'daki metotlara izin verir; hangi gövdenin çalışacağını JVM seçer.",
     starterCode: `// Deney 6: Derleme Turu vs Calisma Turu (Dinamik Baglama)
 class Urun {
   protected String ad;
@@ -1010,7 +1010,7 @@ public class Main {
       "if (u instanceof FizikselUrun) içinde FizikselUrun f = (FizikselUrun) u; downcasting yapıp f.getGram() yazdır.",
       "Alt tür değişkeninin yeni bir nesne üretmediğini, sadece görünen metotları artırdığını sağdaki Stack/Heap şemasında izle."
     ],
-    trap: "Hoca Tuzağı (26.11.2026 Ders Notu): Dönüşüm yeni nesne üretmez ve nesneyi değiştirmez! Yanlış alt türe dönüşüm derlenir ama çalışırken ClassCastException verir. Kardeş türler arası dönüşüm ((DijitalUrun) klavye) ise derleme zamanında reddedilir!",
+    trap: "Hoca Tuzağı (26.11.2026 Defterin): Dönüşüm yeni nesne üretmez ve nesneyi değiştirmez! Yanlış alt türe dönüşüm derlenir ama çalışırken ClassCastException verir. Kardeş türler arası dönüşüm ((DijitalUrun) klavye) ise derleme zamanında reddedilir!",
     starterCode: `// Deney 8: Upcasting, Downcasting ve instanceof
 class Urun {
   protected String ad;
@@ -1155,13 +1155,13 @@ public class Main {
     weekTag: "H9 · Interface",
     examWeight: "Çok Yüksek",
     isFinalCore: true,
-    goal: "03.12.2026 ders notundaki Odeme arayüzü + KartOdeme / NakitOdeme + Kasa.tahsilEt(Odeme) mimarisini kur ve List<Odeme> üzerinden toplu tahsilat yap.",
+    goal: "03.12.2026 defterindeki Odeme arayüzü + KartOdeme / NakitOdeme + Kasa.tahsilEt(Odeme) mimarisini kur ve List<Odeme> üzerinden toplu tahsilat yap.",
     steps: [
       "interface Odeme { void ode(int tutar); } tanımla (new Odeme() yapılamaz!).",
       "KartOdeme implements Odeme ve NakitOdeme implements Odeme sınıflarında @Override public void ode(int tutar) yaz.",
       "Kasa.tahsilEt(Odeme odeme, int tutar) ve hepsindenTahsilEt(Kasa, List<Odeme>, int) ile 100 TL tahsil et."
     ],
-    trap: "Hoca Tuzağı (03.12.2026 Ders Notu): Interface metotları belirtilmese bile otomatik public'tir! Onu implements eden sınıfta metodu 'public' yazmazsan (package-private bırakırsan) sınıf DERLENMEZ! Ayrıca interface ortak alan/durum taşımaz, UML'de kesik çizgiyle gösterilir.",
+    trap: "Hoca Tuzağı (03.12.2026 Defterin): Interface metotları belirtilmese bile otomatik public'tir! Onu implements eden sınıfta metodu 'public' yazmazsan (package-private bırakırsan) sınıf DERLENMEZ! Ayrıca interface ortak alan/durum taşımaz, UML'de kesik çizgiyle gösterilir.",
     starterCode: `// Deney 9: Interface Odeme ve Kasa (03.12.2026 Defter Ornegi)
 interface Odeme {
   void ode(int tutar);
@@ -1492,7 +1492,7 @@ interface Oncelikli {
 
 public class Main {
   public static void main(String[] args) {
-    // Bildirim b = new EpostaBildirim("ogrenci@comu.edu.tr"); olustur ve 2 overloaded yolla() cagir
+    // Bildirim b = new EpostaBildirim("sabri@comu.edu.tr"); olustur ve 2 overloaded yolla() cagir
   }
 }`,
     basicCode: `abstract class Bildirim {
@@ -1535,7 +1535,7 @@ class BildirimServisi {
 public class Main {
   public static void main(String[] args) {
     BildirimServisi servis = new BildirimServisi();
-    Bildirim b = new EpostaBildirim("ogrenci@comu.edu.tr");
+    Bildirim b = new EpostaBildirim("sabri@comu.edu.tr");
     servis.yolla(b, "Final Takvimi");
     servis.yolla(b, "Hatirlatma", 2);
   }
@@ -1601,7 +1601,7 @@ class BildirimServisi {
 public class Main {
   public static void main(String[] args) {
     BildirimServisi servis = new BildirimServisi();
-    Bildirim b = new EpostaBildirim("ogrenci@comu.edu.tr");
+    Bildirim b = new EpostaBildirim("sabri@comu.edu.tr");
     servis.yolla(b, "Final Takvimi");
     servis.yolla(b, "Hatirlatma", 2);
 
@@ -1635,6 +1635,662 @@ public class Main {
         title: "Ek Görev 2: Soyut Sınıf Kurucusunda Doğrulama + Somut Metot",
         desc: "Abstract Bildirim kurucusunda boş alıcı için IllegalArgumentException fırlat ve try/catch ile yakala (abstract class'ın kurucusu olabileceğini kanıtla).",
         test: (code, res) => /throw\s+new\s+IllegalArgumentException/.test(code) && /catch\s*\(\s*IllegalArgumentException/.test(code) && /Alici|dogrulamasi/i.test(res.stdout)
+      }
+    ]
+  },
+
+  {
+    id: "oop-exp-12",
+    num: 12,
+    fileName: "Deney12_CalisanBordro.java",
+    title: "🔥 Paralel (Deney 6–7): Çalışan Bordro & Dinamik Bağlama",
+    shortTitle: "🔥 Bordro & Polymorphism",
+    weekTag: "Paralel · Polymorphism",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    goal: "List<Calisan> içinde TamZamanli ve Stajyer nesnelerini tek döngüde dolaşıp maasHesapla() çağrısıyla dinamik bağlamayı ve instanceof ile güvenli downcasting'i uygula.",
+    steps: [
+      "Calisan üst sınıfı (ad, tabanMaas, maasHesapla()) yaz.",
+      "TamZamanli (tabanMaas + 5000) ve Stajyer (tabanMaas / 2) alt sınıflarını @Override ile yaz.",
+      "List<Calisan> listesi üzerinden döngüyle maaşları yazdır."
+    ],
+    trap: "Hoca Tuzağı: List<Calisan> döngüsündeki 'c' değişkeni derleme zamanında Calisan türündedir; Yonetici'ye özel getPrim() metodunu doğrudan c.getPrim() diye çağıramazsın!",
+    starterCode: `// Deney 12 (Paralel): Calisan Bordro Sistemi & Dinamik Baglama
+class Calisan {
+  protected String ad;
+  protected int tabanMaas;
+  public Calisan(String ad, int tabanMaas) {
+    this.ad = ad;
+    this.tabanMaas = tabanMaas;
+  }
+  public int maasHesapla() {
+    return this.tabanMaas;
+  }
+}
+
+// TamZamanli ve Stajyer alt siniflarini yaz
+
+public class Main {
+  public static void main(String[] args) {
+    // List<Calisan> olustur ve maasHesapla() cagir
+  }
+}`,
+    basicCode: `class Calisan {
+  protected String ad;
+  protected int tabanMaas;
+  public Calisan(String ad, int tabanMaas) {
+    this.ad = ad;
+    this.tabanMaas = tabanMaas;
+  }
+  public int maasHesapla() {
+    return this.tabanMaas;
+  }
+}
+
+class TamZamanli extends Calisan {
+  public TamZamanli(String ad, int tabanMaas) {
+    super(ad, tabanMaas);
+  }
+  @Override
+  public int maasHesapla() {
+    return this.tabanMaas + 5000;
+  }
+}
+
+class Stajyer extends Calisan {
+  public Stajyer(String ad, int tabanMaas) {
+    super(ad, tabanMaas);
+  }
+  @Override
+  public int maasHesapla() {
+    return this.tabanMaas / 2;
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    List<Calisan> ekip = new ArrayList<>();
+    ekip.add(new TamZamanli("Ali", 30000));
+    ekip.add(new Stajyer("Ece", 20000));
+    for (Calisan c : ekip) {
+      System.out.println(c.ad + ": " + c.maasHesapla());
+    }
+  }
+}`,
+    fullSolution: `class Calisan {
+  protected String ad;
+  protected int tabanMaas;
+  public Calisan(String ad, int tabanMaas) {
+    this.ad = ad;
+    this.tabanMaas = tabanMaas;
+  }
+  public int maasHesapla() {
+    return this.tabanMaas;
+  }
+}
+
+class TamZamanli extends Calisan {
+  public TamZamanli(String ad, int tabanMaas) {
+    super(ad, tabanMaas);
+  }
+  @Override
+  public int maasHesapla() {
+    return this.tabanMaas + 5000;
+  }
+}
+
+class Stajyer extends Calisan {
+  public Stajyer(String ad, int tabanMaas) {
+    super(ad, tabanMaas);
+  }
+  @Override
+  public int maasHesapla() {
+    return this.tabanMaas / 2;
+  }
+}
+
+class Yonetici extends Calisan {
+  private int prim;
+  public Yonetici(String ad, int tabanMaas, int prim) {
+    super(ad, tabanMaas);
+    this.prim = prim;
+  }
+  public int getPrim() {
+    return this.prim;
+  }
+  @Override
+  public int maasHesapla() {
+    return this.tabanMaas + this.prim;
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    List<Calisan> ekip = new ArrayList<>();
+    ekip.add(new TamZamanli("Ali", 30000));
+    ekip.add(new Stajyer("Ece", 20000));
+    ekip.add(new Yonetici("Deniz", 40000, 12000));
+    for (Calisan c : ekip) {
+      System.out.println(c.ad + ": " + c.maasHesapla());
+      if (c instanceof Yonetici) {
+        Yonetici y = (Yonetici) c;
+        System.out.println("Prim: " + y.getPrim());
+      }
+    }
+  }
+}`,
+    hint: "if (c instanceof Yonetici) { Yonetici y = (Yonetici) c; System.out.println(\"Prim: \" + y.getPrim()); }",
+    basicChecks: [
+      { label: "TamZamanli ve Stajyer, Calisan sınıfını extends etmeli", test: (code) => /class\s+TamZamanli\s+extends\s+Calisan/.test(code) && /class\s+Stajyer\s+extends\s+Calisan/.test(code) },
+      { label: "List<Calisan> üzerinden for-each döngüsü", test: (code) => /List<\s*Calisan\s*>/.test(code) && /for\s*\(\s*Calisan\s+\w+\s*:/.test(code) },
+      { label: "Çıktıda 35000 ve 10000 görünmeli", test: (code, res) => /35000/.test(res.stdout) && /10000/.test(res.stdout) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: Yonetici Alt Sınıfı (super + prim)",
+        desc: "Yonetici extends Calisan ekle (40000 taban + 12000 prim = 52000).",
+        test: (code, res) => /class\s+Yonetici\s+extends\s+Calisan/.test(code) && /52000/.test(res.stdout)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: instanceof + Downcasting ile getPrim()",
+        desc: "if (c instanceof Yonetici) kontrolüyle güvenli cast yapıp 'Prim: 12000' yazdır.",
+        test: (code, res) => /instanceof\s+Yonetici/.test(code) && /\(\s*Yonetici\s*\)/.test(code) && /Prim:\s*12000/.test(res.stdout)
+      }
+    ]
+  },
+
+  {
+    id: "oop-exp-13",
+    num: 13,
+    fileName: "Deney13_SekilAbstractInterface.java",
+    title: "🔥 Paralel (Deney 9+11): abstract class Sekil + interface Cizilebilir",
+    shortTitle: "🔥 Sekil Abstract+IF",
+    weekTag: "Paralel · Abstract",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    goal: "Ortak 'ad' alanını ve kurucusunu taşıyan abstract class Sekil ile interface Cizilebilir sözleşmesini Dikdortgen ve Daire sınıflarında birleştirip toplam alanı hesapla.",
+    steps: [
+      "abstract class Sekil (protected String ad, kurucu, abstract double alan()) tanımla.",
+      "interface Cizilebilir { void ciz(); } tanımla.",
+      "Dikdortgen extends Sekil implements Cizilebilir sınıfını yaz ve alan() + ciz() çağır."
+    ],
+    trap: "Hoca Tuzağı: abstract class Sekil'in doğrudan 'new Sekil(\"x\")' nesnesi oluşturulamaz ama alt sınıflar super(ad) ile kurucusunu çağırır!",
+    starterCode: `// Deney 13 (Paralel): abstract Sekil + interface Cizilebilir
+abstract class Sekil {
+  protected String ad;
+  public Sekil(String ad) {
+    this.ad = ad;
+  }
+  public abstract double alan();
+}
+
+interface Cizilebilir {
+  void ciz();
+}
+
+// Dikdortgen sinifini yaz
+
+public class Main {
+  public static void main(String[] args) {
+    // Dikdortgen olustur, ciz() ve alan() cagir
+  }
+}`,
+    basicCode: `abstract class Sekil {
+  protected String ad;
+  public Sekil(String ad) {
+    this.ad = ad;
+  }
+  public abstract double alan();
+}
+
+interface Cizilebilir {
+  void ciz();
+}
+
+class Dikdortgen extends Sekil implements Cizilebilir {
+  private double en;
+  private double boy;
+  public Dikdortgen(String ad, double en, double boy) {
+    super(ad);
+    this.en = en;
+    this.boy = boy;
+  }
+  @Override
+  public double alan() {
+    return this.en * this.boy;
+  }
+  @Override
+  public void ciz() {
+    System.out.println("Ciziliyor: " + this.ad + " alan=" + this.alan());
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    Dikdortgen d = new Dikdortgen("Pano", 4, 5);
+    d.ciz();
+  }
+}`,
+    fullSolution: `abstract class Sekil {
+  protected String ad;
+  public Sekil(String ad) {
+    this.ad = ad;
+  }
+  public abstract double alan();
+}
+
+interface Cizilebilir {
+  void ciz();
+}
+
+class Dikdortgen extends Sekil implements Cizilebilir {
+  private double en;
+  private double boy;
+  public Dikdortgen(String ad, double en, double boy) {
+    super(ad);
+    this.en = en;
+    this.boy = boy;
+  }
+  @Override
+  public double alan() {
+    return this.en * this.boy;
+  }
+  @Override
+  public void ciz() {
+    System.out.println("Ciziliyor: " + this.ad + " alan=" + this.alan());
+  }
+}
+
+class Daire extends Sekil implements Cizilebilir {
+  private double r;
+  public Daire(String ad, double r) {
+    super(ad);
+    this.r = r;
+  }
+  @Override
+  public double alan() {
+    return 3 * this.r * this.r;
+  }
+  @Override
+  public void ciz() {
+    System.out.println("Ciziliyor: " + this.ad + " alan=" + this.alan());
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    List<Sekil> sekiller = new ArrayList<>();
+    sekiller.add(new Dikdortgen("Pano", 4, 5));
+    sekiller.add(new Daire("Simit", 2));
+    double toplam = 0;
+    for (Sekil s : sekiller) {
+      System.out.println(s.ad + " -> " + s.alan());
+      toplam += s.alan();
+    }
+    System.out.println("Toplam alan: " + toplam);
+  }
+}`,
+    hint: "Daire.alan() için sade test adına 3 * this.r * this.r kullan (r=2 → 12), List<Sekil> toplamı 20 + 12 = 32 olur!",
+    basicChecks: [
+      { label: "abstract class Sekil ve interface Cizilebilir tanımlanmalı", test: (code) => /abstract\s+class\s+Sekil/.test(code) && /interface\s+Cizilebilir/.test(code) },
+      { label: "Dikdortgen extends Sekil implements Cizilebilir", test: (code) => /class\s+Dikdortgen\s+extends\s+Sekil\s+implements\s+Cizilebilir/.test(code) },
+      { label: "Dikdortgen (4x5 = 20) çıktıda görünmeli", test: (code, res) => /\b20(\.0)?\b/.test(res.stdout) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: Daire Sınıfı (pi=3, r=2 → alan=12)",
+        desc: "Daire extends Sekil implements Cizilebilir ekle.",
+        test: (code, res) => /class\s+Daire\s+extends\s+Sekil/.test(code) && /\b12(\.0)?\b/.test(res.stdout)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: List<Sekil> ile Toplam Alan (32)",
+        desc: "Tüm şekilleri List<Sekil> içinde toplayıp 'Toplam alan: 32' yazdır.",
+        test: (code, res) => /List<\s*Sekil\s*>/.test(code) && /Toplam.*32/.test(res.stdout)
+      }
+    ]
+  },
+
+  {
+    id: "oop-exp-14",
+    num: 14,
+    fileName: "Deney14_IndirimStratejisi.java",
+    title: "🔥 Paralel (Deney 9): interface Indirim & Sepet Stratejisi",
+    shortTitle: "🔥 Indirim Interface",
+    weekTag: "Paralel · Interface",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    goal: "Odeme/Kasa örneğinin birebir sınav paraleli! interface Indirim tanımlayıp YuzdeIndirim ve SabitIndirim stratejilerini Sepet.uygula(Indirim, int) üzerinden çalıştır.",
+    steps: [
+      "interface Indirim { int uygula(int tutar); } yaz.",
+      "YuzdeIndirim (yüzde 20 → tutar * 80 / 100) ve SabitIndirim (tutar - 50) sınıflarını yaz.",
+      "Sepet sınıfında int hesapla(Indirim ind, int tutar) çağır."
+    ],
+    trap: "Hoca Tuzağı: Sepet sınıfı if/else ile indirim türü kontrol etmemelidir! Sadece Indirim arayüzüne bağlı kalırsan yeni kampanya eklerken Sepet kodu hiç değişmez.",
+    starterCode: `// Deney 14 (Paralel): interface Indirim & Sepet Stratejisi
+interface Indirim {
+  int uygula(int tutar);
+}
+
+// YuzdeIndirim ve SabitIndirim siniflarini yaz
+
+class Sepet {
+  public int hesapla(Indirim ind, int tutar) {
+    return ind.uygula(tutar);
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    // 500 TL uzerinde iki indirimi test et
+  }
+}`,
+    basicCode: `interface Indirim {
+  int uygula(int tutar);
+}
+
+class YuzdeIndirim implements Indirim {
+  @Override
+  public int uygula(int tutar) {
+    return tutar * 80 / 100;
+  }
+}
+
+class SabitIndirim implements Indirim {
+  @Override
+  public int uygula(int tutar) {
+    return tutar - 50;
+  }
+}
+
+class Sepet {
+  public int hesapla(Indirim ind, int tutar) {
+    return ind.uygula(tutar);
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    Sepet s = new Sepet();
+    System.out.println("Yuzde: " + s.hesapla(new YuzdeIndirim(), 500));
+    System.out.println("Sabit: " + s.hesapla(new SabitIndirim(), 500));
+  }
+}`,
+    fullSolution: `interface Indirim {
+  int uygula(int tutar);
+}
+
+class YuzdeIndirim implements Indirim {
+  @Override
+  public int uygula(int tutar) {
+    return tutar * 80 / 100;
+  }
+}
+
+class SabitIndirim implements Indirim {
+  @Override
+  public int uygula(int tutar) {
+    return tutar - 50;
+  }
+}
+
+class OgrenciIndirim implements Indirim {
+  @Override
+  public int uygula(int tutar) {
+    return tutar * 70 / 100;
+  }
+}
+
+class Sepet {
+  public int hesapla(Indirim ind, int tutar) {
+    return ind.uygula(tutar);
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    Sepet s = new Sepet();
+    List<Indirim> kampanyalar = new ArrayList<>();
+    kampanyalar.add(new YuzdeIndirim());
+    kampanyalar.add(new SabitIndirim());
+    kampanyalar.add(new OgrenciIndirim());
+    int enDusuk = 999999;
+    for (Indirim i : kampanyalar) {
+      int fiyat = s.hesapla(i, 500);
+      System.out.println("Fiyat: " + fiyat);
+      if (fiyat < enDusuk) {
+        enDusuk = fiyat;
+      }
+    }
+    System.out.println("En dusuk: " + enDusuk);
+  }
+}`,
+    hint: "OgrenciIndirim tutar * 70 / 100 döndürür (500 → 350). List<Indirim> döngüsünde minimum fiyatı bulup yazdır.",
+    basicChecks: [
+      { label: "interface Indirim ve 2 implements sınıfı tanımlanmalı", test: (code) => /interface\s+Indirim/.test(code) && /YuzdeIndirim\s+implements\s+Indirim/.test(code) && /SabitIndirim\s+implements\s+Indirim/.test(code) },
+      { label: "Sepet.hesapla(Indirim, int) çağrılmalı", test: (code) => /hesapla\s*\(\s*Indirim/.test(code) },
+      { label: "500 TL için 400 ve 450 çıktısı alınmalı", test: (code, res) => /400/.test(res.stdout) && /450/.test(res.stdout) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: OgrenciIndirim (%30 → 350 TL)",
+        desc: "OgrenciIndirim implements Indirim ekle ve Sepet'i değiştirmeden 350 çıktısını al.",
+        test: (code, res) => /OgrenciIndirim\s+implements\s+Indirim/.test(code) && /350/.test(res.stdout)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: List<Indirim> İçinde En Düşük Fiyatı Bul",
+        desc: "Tüm stratejileri döngüyle deneyip 'En dusuk: 350' yazdır.",
+        test: (code, res) => /List<\s*Indirim\s*>/.test(code) && /En dusuk:\s*350/i.test(res.stdout)
+      }
+    ]
+  },
+
+  {
+    id: "oop-exp-15",
+    num: 15,
+    fileName: "Deney15_ThrowsStok.java",
+    title: "🔥 Paralel (Deney 10–11): throw new vs throws (Stok Güvenliği)",
+    shortTitle: "🔥 throw vs throws",
+    weekTag: "Paralel · Exception",
+    examWeight: "Hoca Vurguladı!",
+    isFinalCore: true,
+    goal: "Murat Hoca'nın 'throw new ile throws farkını bilin' vurgusunu doğrudan kodla: stokDus(int adet) throws IllegalArgumentException içinde geçersiz ve yetersiz stok durumlarında throw new fırlatıp try/catch/finally ile yakala.",
+    steps: [
+      "stokDus(int adet) metodunun imzasına throws IllegalArgumentException ekle.",
+      "adet <= 0 durumunda throw new IllegalArgumentException(\"Adet pozitif olmali!\"); fırlat.",
+      "main içinde try/catch ile yakalayıp mesajı yazdır."
+    ],
+    trap: "Hoca Tuzağı: 'throws' metot İMZASINDA olası hatayı bildirir, 'throw new' ise metot GÖVDESİNDE hatayı bizzat fırlatır!",
+    starterCode: `// Deney 15 (Paralel): throw new vs throws (Stok Guvenligi)
+public class Main {
+  static int stokDus(int stok, int adet) throws IllegalArgumentException {
+    // TODO: adet <= 0 ve adet > stok kontrolleri (throw new ...)
+    return stok - adet;
+  }
+
+  public static void main(String[] args) {
+    // TODO: try / catch ile test et
+  }
+}`,
+    basicCode: `public class Main {
+  static int stokDus(int stok, int adet) throws IllegalArgumentException {
+    if (adet <= 0) {
+      throw new IllegalArgumentException("Adet pozitif olmali");
+    }
+    int kalan = stok - adet;
+    System.out.println("Kalan stok: " + kalan);
+    return kalan;
+  }
+
+  public static void main(String[] args) {
+    try {
+      stokDus(10, 3);
+      stokDus(10, -2);
+    } catch (IllegalArgumentException e) {
+      System.out.println("Yakalandi: " + e.getMessage());
+    }
+  }
+}`,
+    fullSolution: `public class Main {
+  static int stokDus(int stok, int adet) throws IllegalArgumentException {
+    if (adet <= 0) {
+      throw new IllegalArgumentException("Adet pozitif olmali");
+    }
+    if (adet > stok) {
+      throw new IllegalArgumentException("Yetersiz stok");
+    }
+    int kalan = stok - adet;
+    System.out.println("Kalan stok: " + kalan);
+    return kalan;
+  }
+
+  public static void main(String[] args) {
+    try {
+      int kalan = stokDus(10, 3);
+      stokDus(kalan, 50);
+    } catch (IllegalArgumentException e) {
+      System.out.println("Yakalandi: " + e.getMessage());
+    } finally {
+      System.out.println("Islem tamamlandi");
+    }
+  }
+}`,
+    hint: "if (adet > stok) { throw new IllegalArgumentException(\"Yetersiz stok\"); } ve try/catch sonuna finally { System.out.println(\"Islem tamamlandi\"); } ekle.",
+    basicChecks: [
+      { label: "Metot imzasında throws IllegalArgumentException", test: (code) => /throws\s+IllegalArgumentException/.test(code) },
+      { label: "Metot gövdesinde throw new IllegalArgumentException(...)", test: (code) => /throw\s+new\s+IllegalArgumentException\s*\(/.test(code) },
+      { label: "try/catch ile hata yakalama çıktısı", test: (code, res) => /Kalan stok:\s*7/.test(res.stdout) && /Yakalandi/i.test(res.stdout) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: Yetersiz Stok Kontrolü (adet > stok)",
+        desc: "adet > stok durumunda 'Yetersiz stok' fırlatıp yakala.",
+        test: (code, res) => /adet\s*>\s*stok/.test(code) && /Yetersiz stok/i.test(res.stdout)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: finally Bloğu Garantisi",
+        desc: "try/catch sonuna finally ekleyip 'Islem tamamlandi' yazdır.",
+        test: (code, res) => /\bfinally\s*\{/.test(code) && /Islem tamamlandi/i.test(res.stdout)
+      }
+    ]
+  },
+
+  {
+    id: "oop-exp-16",
+    num: 16,
+    fileName: "Deney16_OverloadVsOverride.java",
+    title: "🔥 Paralel (Deney 11): Overloading vs Overriding (KargoHesaplayici)",
+    shortTitle: "🔥 Overload vs Override",
+    weekTag: "Paralel · Overload",
+    examWeight: "Hoca Bugün Sordu!",
+    isFinalCore: true,
+    goal: "Aynı örnekte iki kavramı yan yana kanıtla: Kargo sınıfında aynı adlı overloaded ucret(...) metotları (derleme zamanı), EkspresKargo alt sınıfında @Override edilmiş ucret(int kg) (çalışma zamanı)!",
+    steps: [
+      "Kargo sınıfında ucret(int kg) (kg * 20) ve ucret(int kg, boolean hizli) (hizli ise +50) tanımla.",
+      "EkspresKargo extends Kargo içinde @Override public int ucret(int kg) (kg * 35) yaz.",
+      "main'de hem overload çağrılarını hem Kargo referansıyla EkspresKargo nesnesini test et."
+    ],
+    trap: "Overloading AYNI sınıfta farklı parametre listesiyle derleme zamanında seçilir; Overriding ALT sınıfta aynı imzayla çalışma zamanında (dinamik bağlama) seçilir!",
+    starterCode: `// Deney 16 (Paralel): Overloading vs Overriding (Kargo)
+class Kargo {
+  public int ucret(int kg) {
+    return kg * 20;
+  }
+  // TODO: overloaded ucret(int kg, boolean hizli)
+}
+
+// TODO: EkspresKargo extends Kargo (@Override ucret(int kg))
+
+public class Main {
+  public static void main(String[] args) {
+    // Test et
+  }
+}`,
+    basicCode: `class Kargo {
+  public int ucret(int kg) {
+    return kg * 20;
+  }
+  public int ucret(int kg, boolean hizli) {
+    if (hizli) {
+      return kg * 20 + 50;
+    }
+    return kg * 20;
+  }
+}
+
+class EkspresKargo extends Kargo {
+  @Override
+  public int ucret(int kg) {
+    return kg * 35;
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    Kargo k1 = new Kargo();
+    System.out.println("Normal 3kg: " + k1.ucret(3));
+    System.out.println("Hizli 3kg: " + k1.ucret(3, true));
+    EkspresKargo ek = new EkspresKargo();
+    System.out.println("Ekspres 3kg: " + ek.ucret(3));
+  }
+}`,
+    fullSolution: `class Kargo {
+  public int ucret(int kg) {
+    return kg * 20;
+  }
+  public int ucret(int kg, boolean hizli) {
+    if (hizli) {
+      return kg * 20 + 50;
+    }
+    return kg * 20;
+  }
+  public int ucret(int kg, boolean hizli, int indirim) {
+    return this.ucret(kg, hizli) - indirim;
+  }
+}
+
+class EkspresKargo extends Kargo {
+  @Override
+  public int ucret(int kg) {
+    return kg * 35;
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    Kargo k1 = new Kargo();
+    System.out.println("Normal 3kg: " + k1.ucret(3));
+    System.out.println("Hizli 3kg: " + k1.ucret(3, true));
+    System.out.println("Indirimli 3kg: " + k1.ucret(3, true, 20));
+    Kargo kPoly = new EkspresKargo();
+    System.out.println("Poly Ekspres 3kg: " + kPoly.ucret(3));
+  }
+}`,
+    hint: "3. overload ucret(int kg, boolean hizli, int indirim) için 'return this.ucret(kg, hizli) - indirim;' yaz (3, true, 20 → 90).",
+    basicChecks: [
+      { label: "Kargo içinde en az 2 overloaded ucret(...) metodu", test: (code) => (code.match(/int\s+ucret\s*\(/g) || []).length >= 3 },
+      { label: "EkspresKargo extends Kargo ve @Override", test: (code) => /class\s+EkspresKargo\s+extends\s+Kargo/.test(code) && /@Override/.test(code) },
+      { label: "Normal (60), Hizli (110) ve Ekspres (105) çıktıları", test: (code, res) => /60/.test(res.stdout) && /110/.test(res.stdout) && /105/.test(res.stdout) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: 3. Overload ucret(kg, hizli, indirim)",
+        desc: "3 parametreli overload yazıp (3, true, 20) → 90 çıktısını al.",
+        test: (code, res) => /int\s+ucret\s*\(\s*int\s+\w+\s*,\s*boolean\s+\w+\s*,\s*int\s+\w+\s*\)/.test(code) && /\b90\b/.test(res.stdout)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: Polimorfik Referans (Kargo k = new EkspresKargo())",
+        desc: "Üst tür referansıyla EkspresKargo.ucret(3) = 105 çağrısını kanıtla.",
+        test: (code, res) => /Kargo\s+\w+\s*=\s*new\s+EkspresKargo\s*\(/.test(code) && /Poly.*105/i.test(res.stdout)
       }
     ]
   }

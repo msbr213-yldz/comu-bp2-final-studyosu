@@ -112,13 +112,13 @@ window.VT_LAB_EXPERIMENTS = [
     examWeight: "Defter Vurgusu",
     isFinalCore: true,
     tablesHint: ["(Yeni tablo oluşturacaksın: urun_yeni, siparis_yeni)"],
-    goal: "04.12.2026 ders notundaki utf8mb4 veritabanı kalıbını ve para için DECIMAL(10,2) kullanan, PK ve NOT NULL kısıtlı tabloyu oluştur.",
+    goal: "04.12.2026 defterindeki utf8mb4 veritabanı kalıbını ve para için DECIMAL(10,2) kullanan, PK ve NOT NULL kısıtlı tabloyu oluştur.",
     steps: [
       "CREATE DATABASE kutuphane_kendi CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci; ve USE kutuphane_kendi; yaz.",
       "CREATE TABLE kitap_fiyat (...) ile kitap_id INT PRIMARY KEY, baslik VARCHAR(120) NOT NULL, fiyat DECIMAL(10,2) NOT NULL sütunlarını tanımla.",
       "Sağdaki Şema Görünümünde PK anahtarını ve DECIMAL türünü doğrula."
     ],
-    trap: "Hoca Tuzağı (04.12.2026 Ders Notu): Yeni MySQL sürümlerinde para ve kesin ondalık değerlerde ASLA FLOAT kullanma (yuvarlama hatası yapar); mutlaka DECIMAL(10,2) kullan! Sabit uzunluklu kodlarda CHAR(n), değişken metinlerde VARCHAR(n) kullanılır.",
+    trap: "Hoca Tuzağı (04.12.2026 Defterin): Yeni MySQL sürümlerinde para ve kesin ondalık değerlerde ASLA FLOAT kullanma (yuvarlama hatası yapar); mutlaka DECIMAL(10,2) kullan! Sabit uzunluklu kodlarda CHAR(n), değişken metinlerde VARCHAR(n) kullanılır.",
     starterCode: `-- Deney 1: CREATE DATABASE (utf8mb4) ve CREATE TABLE (DECIMAL)
 -- 1) CREATE DATABASE kutuphane_kendi CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 -- 2) USE kutuphane_kendi;
@@ -182,7 +182,7 @@ CREATE TABLE kitap_satis (
     examWeight: "Temel SQL",
     isFinalCore: false,
     tablesHint: ["urun (urun_id, ad, kategori, fiyat, stok)"],
-    goal: "27.11.2026 ders notundaki DML (Veri Değiştirme) komutlarını canlı urun tablosunda uygula: tek/çoklu INSERT ekle, koşullu UPDATE ile zam yap, stoğu biteni DELETE ile temizle.",
+    goal: "27.11.2026 defterindeki DML (Veri Değiştirme) komutlarını canlı urun tablosunda uygula: tek/çoklu INSERT ekle, koşullu UPDATE ile zam yap, stoğu biteni DELETE ile temizle.",
     steps: [
       "INSERT INTO urun (urun_id, ad, kategori, fiyat, stok) VALUES (...) ile 2 yeni ürün (ör. 4 Monitör, 5 Kalem) ekle.",
       "SELECT * FROM urun; ile tabloya eklenen yeni satırları sağda canlı gör."
@@ -250,7 +250,7 @@ SELECT * FROM urun ORDER BY urun_id;`,
       "WHERE akts * 25 >= 125 (takma ad DEĞİL, gerçek ifade!) koşulunu yaz.",
       "ORDER BY en_az_saat DESC ile sırala (ORDER BY, SELECT'ten sonra çalıştığı için takma adı tanır!)."
     ],
-    trap: "Hoca Tuzağı (Hafta 6 Ders Notu): Mantıksal yürütme sırası 1.FROM → 2.WHERE → 3.SELECT → 4.ORDER BY şeklindedir. WHERE çalışırken en_az_saat takma adı henüz oluşmadığı için HATA verir! Ayrıca NULL kontrolünde = NULL değil IS NULL kullanılır.",
+    trap: "Hoca Tuzağı (Hafta 6 Defterin): Mantıksal yürütme sırası 1.FROM → 2.WHERE → 3.SELECT → 4.ORDER BY şeklindedir. WHERE çalışırken en_az_saat takma adı henüz oluşmadığı için HATA verir! Ayrıca NULL kontrolünde = NULL değil IS NULL kullanılır.",
     starterCode: `-- Deney 3: Mantiksal Yurutme Sirasi (FROM -> WHERE -> SELECT -> ORDER BY)
 -- Hazir tablo: ders (ders_kodu, ders_adi, akts, bolum_id)
 -- 1) ders_kodu, ders_adi, akts * 25 AS en_az_saat sec
@@ -312,7 +312,7 @@ WHERE eposta IS NULL;`,
       "CASE WHEN maas >= 100000 THEN 'Yüksek Segment' ELSE 'Standart Segment' END AS Maas_Kategorisi ifadesini yaz.",
       "ORDER BY maas DESC ile büyükten küçüğe sırala."
     ],
-    trap: "Hoca Tuzağı (Hafta 7 Ders Notu): CASE dalları yukarıdan aşağı sınanır ve ilk doğru dal seçilir. Hiçbir dal tutmazsa ve ELSE yazılmamışsa hata vermez ama sonuç NULL döner! END AS ... kapatmasını asla unutma.",
+    trap: "Hoca Tuzağı (Hafta 7 Defterin): CASE dalları yukarıdan aşağı sınanır ve ilk doğru dal seçilir. Hiçbir dal tutmazsa ve ELSE yazılmamışsa hata vermez ama sonuç NULL döner! END AS ... kapatmasını asla unutma.",
     starterCode: `-- Deney 4: Final Provasi Soru 3 (20 Puan) — CASE WHEN
 -- Hazir tablo: personel (personel_id, ad_soyad, bolum, maas)
 -- maas >= 100000 -> 'Yüksek Segment', degilse 'Standart Segment'
@@ -427,7 +427,7 @@ ORDER BY toplam_satis DESC;`,
     examWeight: "Çok Yüksek",
     isFinalCore: true,
     tablesHint: ["ogrenci (ogrenci_id, ad_soyad, bolum_id)", "bolum (bolum_id, bolum_adi)", "kayit (ogrenci_id, ders_kodu, basari_notu)", "ders (ders_kodu, ders_adi)"],
-    goal: "18.12.2026 ders notundaki Birleştirme (JOIN) konusuyla üniversite tablolarını eşleştir: öğrencilerin bölüm adlarını, aldıkları dersleri ve bölüm bazlı öğrenci sayılarını çıkar.",
+    goal: "18.12.2026 defterindeki Birleştirme (JOIN) konusuyla üniversite tablolarını eşleştir: öğrencilerin bölüm adlarını, aldıkları dersleri ve bölüm bazlı öğrenci sayılarını çıkar.",
     steps: [
       "ogrenci o INNER JOIN bolum b ON o.bolum_id = b.bolum_id yaz.",
       "o.ad_soyad ve b.bolum_adi sütunlarını ORDER BY o.ogrenci_id ile listele."
@@ -791,6 +791,338 @@ ORDER BY satir_tutar DESC;`,
         title: "Ek Görev 2: Kayıpsız Birleşim Kanıtı (INSERT + 4'lü JOIN Fatura)",
         desc: "4 tabloya örnek veri ekleyip 4'lü INNER JOIN ile Klavye (2 × 1200 = 2400) ve Fare (450) fatura satırlarını kayıpsız geri getir!",
         test: (code, res) => Boolean(res.lastResult) && res.lastResult.rows.length >= 2 && res.lastResult.rows.some((r) => Number(r.satir_tutar) === 2400)
+      }
+    ]
+  },
+
+  {
+    id: "vt-exp-11",
+    num: 11,
+    fileName: "deney11_case_harf_notu.sql",
+    title: "🔥 Paralel (Deney 4): CASE WHEN ile Öğrenci Harf & Geçme Durumu",
+    shortTitle: "🔥 CASE Harf Notu",
+    weekTag: "Paralel · CASE",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    tablesHint: ["ogrenci(ogrenci_id, ad_soyad)", "kayit(kayit_id, ogrenci_id, ders_kodu, basari_notu)"],
+    goal: "ogrenci ve kayit tablolarını INNER JOIN ile birleştir; CASE WHEN ile basari_notu sütunundan harf notunu ('AA', 'BB', 'CC', 'FF') ve geçme durumunu hesapla!",
+    steps: [
+      "FROM kayit k INNER JOIN ogrenci o ON k.ogrenci_id = o.ogrenci_id yaz.",
+      "CASE WHEN k.basari_notu >= 85 THEN 'AA' WHEN k.basari_notu >= 70 THEN 'BB' WHEN k.basari_notu >= 50 THEN 'CC' ELSE 'FF' END AS harf ekle."
+    ],
+    trap: "Hoca Tuzağı: CASE dalları yukarıdan aşağı test edilir! Önce >= 50 yazarsan 90 alan öğrenci 'CC' çıkar!",
+    starterCode: `-- Deney 11 (Paralel): CASE WHEN Harf Notu ve Gecme Durumu
+SELECT o.ad_soyad, k.ders_kodu, k.basari_notu
+FROM kayit k
+INNER JOIN ogrenci o ON k.ogrenci_id = o.ogrenci_id;
+`,
+    basicCode: `SELECT o.ad_soyad, k.ders_kodu, k.basari_notu,
+  CASE
+    WHEN k.basari_notu >= 85 THEN 'AA'
+    WHEN k.basari_notu >= 70 THEN 'BB'
+    WHEN k.basari_notu >= 50 THEN 'CC'
+    ELSE 'FF'
+  END AS harf
+FROM kayit k
+INNER JOIN ogrenci o ON k.ogrenci_id = o.ogrenci_id;`,
+    fullSolution: `SELECT o.ad_soyad, k.ders_kodu, k.basari_notu,
+  CASE
+    WHEN k.basari_notu >= 85 THEN 'AA'
+    WHEN k.basari_notu >= 70 THEN 'BB'
+    WHEN k.basari_notu >= 50 THEN 'CC'
+    ELSE 'FF'
+  END AS harf,
+  CASE
+    WHEN k.basari_notu >= 50 THEN 'Gecti'
+    ELSE 'Kaldi'
+  END AS durum
+FROM kayit k
+INNER JOIN ogrenci o ON k.ogrenci_id = o.ogrenci_id
+ORDER BY k.basari_notu DESC;`,
+    hint: "İkinci bir CASE WHEN k.basari_notu >= 50 THEN 'Gecti' ELSE 'Kaldi' END AS durum sütunu ve sonuna ORDER BY k.basari_notu DESC ekle.",
+    basicChecks: [
+      { label: "CASE WHEN ... THEN ... ELSE ... END AS harf tanımlanmalı", test: (code, res) => /CASE/i.test(code) && /END\s+AS\s+harf/i.test(code) },
+      { label: "90 → AA ve 45 → FF satırları doğru hesaplanmalı", test: (code, res) => Boolean(res.lastResult) && res.lastResult.rows.some((r) => Number(r.basari_notu) === 90 && r.harf === "AA") && res.lastResult.rows.some((r) => Number(r.basari_notu) === 45 && r.harf === "FF") }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: ORDER BY k.basari_notu DESC",
+        desc: "En yüksek not (90) ilk satırda gelecek şekilde sırala.",
+        test: (code, res) => /ORDER\s+BY\s+.*DESC/i.test(code) && Boolean(res.lastResult) && Number(res.lastResult.rows[0]?.basari_notu) === 90
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: durum Sütunu (Gecti / Kaldi)",
+        desc: "İkinci CASE WHEN ile 50+ 'Gecti', altı 'Kaldi' döndür.",
+        test: (code, res) => /END\s+AS\s+durum/i.test(code) && Boolean(res.lastResult) && res.lastResult.rows.some((r) => r.durum === "Kaldi")
+      }
+    ]
+  },
+
+  {
+    id: "vt-exp-12",
+    num: 12,
+    fileName: "deney12_4lu_inner_join.sql",
+    title: "🔥 Paralel (Deney 6): 4'lü INNER JOIN Transkript Sorgusu",
+    shortTitle: "🔥 4'lü INNER JOIN",
+    weekTag: "Paralel · JOIN",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    tablesHint: ["ogrenci", "kayit", "ders", "bolum"],
+    goal: "Dört tabloyu (kayit + ogrenci + ders + bolum) tek sorguda INNER JOIN ile birleştirip öğrenci adı, bölüm adı, ders adı ve başarı notunu listele!",
+    steps: [
+      "FROM kayit k ile başla, ogrenci o, ders d ve bolum b tablolarını ON şartlarıyla bağla.",
+      "ad_soyad, bolum_adi, ders_adi, basari_notu sütunlarını seç."
+    ],
+    trap: "Hoca Tuzağı: Tablolar arası ON koşulunu unutursan Kartezyen çarpım (satır patlaması) oluşur!",
+    starterCode: `-- Deney 12 (Paralel): 4'lu INNER JOIN Transkript
+SELECT o.ad_soyad, b.bolum_adi, d.ders_adi, k.basari_notu
+FROM kayit k
+-- TODO: ogrenci, ders ve bolum INNER JOIN
+`,
+    basicCode: `SELECT o.ad_soyad, b.bolum_adi, d.ders_adi, k.basari_notu
+FROM kayit k
+INNER JOIN ogrenci o ON k.ogrenci_id = o.ogrenci_id
+INNER JOIN ders d ON k.ders_kodu = d.ders_kodu
+INNER JOIN bolum b ON o.bolum_id = b.bolum_id;`,
+    fullSolution: `SELECT o.ad_soyad, b.bolum_adi, d.ders_adi, k.basari_notu
+FROM kayit k
+INNER JOIN ogrenci o ON k.ogrenci_id = o.ogrenci_id
+INNER JOIN ders d ON k.ders_kodu = d.ders_kodu
+INNER JOIN bolum b ON o.bolum_id = b.bolum_id
+WHERE k.basari_notu >= 70
+ORDER BY k.basari_notu DESC;`,
+    hint: "WHERE k.basari_notu >= 70 ORDER BY k.basari_notu DESC ekleyerek yalnız 70+ notları büyükten küçüğe sırala.",
+    basicChecks: [
+      { label: "3 adet INNER JOIN (4 tablo birleşimi)", test: (code) => (code.match(/INNER\s+JOIN/gi) || []).length >= 3 },
+      { label: "bolum_adi ve ders_adi çıktıda bulunmalı", test: (code, res) => Boolean(res.lastResult) && res.lastResult.rows.length >= 3 && res.lastResult.columns.includes("bolum_adi") && res.lastResult.columns.includes("ders_adi") }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: WHERE k.basari_notu >= 70 Filtresi",
+        desc: "Yalnızca 70 ve üzeri not alan 3 kaydı getir.",
+        test: (code, res) => /WHERE/i.test(code) && Boolean(res.lastResult) && res.lastResult.rows.length === 3 && res.lastResult.rows.every((r) => Number(r.basari_notu) >= 70)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: ORDER BY k.basari_notu DESC",
+        desc: "En yüksek not ilk satırda (Elif Arslan: 90) olsun.",
+        test: (code, res) => /ORDER\s+BY\s+.*DESC/i.test(code) && Boolean(res.lastResult) && Number(res.lastResult.rows[0]?.basari_notu) === 90
+      }
+    ]
+  },
+
+  {
+    id: "vt-exp-13",
+    num: 13,
+    fileName: "deney13_left_join_kayitsiz.sql",
+    title: "🔥 Paralel (Deney 7): Hiç Derse Kayıt Olmayan Öğrenci (LEFT JOIN)",
+    shortTitle: "🔥 LEFT JOIN Kayıtsız",
+    weekTag: "Paralel · LEFT JOIN",
+    examWeight: "SINAVDA ÇOK SIK!",
+    isFinalCore: true,
+    tablesHint: ["ogrenci(ogrenci_id, ad_soyad, bolum_id)", "kayit(kayit_id, ogrenci_id, ders_kodu)", "bolum(bolum_id, bolum_adi)"],
+    goal: "Deney 7'nin birebir sınav paraleli! Hiç derse kayıt yaptırmamış öğrencileri (Can Kaya) LEFT JOIN + WHERE k.kayit_id IS NULL ile bul!",
+    steps: [
+      "FROM ogrenci o LEFT JOIN kayit k ON o.ogrenci_id = k.ogrenci_id yaz.",
+      "WHERE k.kayit_id IS NULL şartını ekle ('= NULL' DEĞİL!)."
+    ],
+    trap: "Hoca Tuzağı: WHERE k.kayit_id = NULL her zaman 0 satır döndürür! Mutlaka IS NULL kullanılmalıdır.",
+    starterCode: `-- Deney 13 (Paralel): Hic derse kayit olmayan ogrenciler
+SELECT o.ogrenci_id, o.ad_soyad
+FROM ogrenci o
+-- TODO: LEFT JOIN kayit + WHERE ... IS NULL
+`,
+    basicCode: `SELECT o.ogrenci_id, o.ad_soyad
+FROM ogrenci o
+LEFT JOIN kayit k ON o.ogrenci_id = k.ogrenci_id
+WHERE k.kayit_id IS NULL;`,
+    fullSolution: `SELECT o.ogrenci_id, o.ad_soyad, b.bolum_adi
+FROM ogrenci o
+INNER JOIN bolum b ON o.bolum_id = b.bolum_id
+LEFT JOIN kayit k ON o.ogrenci_id = k.ogrenci_id
+WHERE k.kayit_id IS NULL
+  AND NOT EXISTS (
+    SELECT 1 FROM kayit k2 WHERE k2.ogrenci_id = o.ogrenci_id
+  );`,
+    hint: "INNER JOIN bolum b ON o.bolum_id = b.bolum_id ile bölüm adını ekle; NOT EXISTS alt sorgusuyla NULL güvenli çift doğrulama yap.",
+    basicChecks: [
+      { label: "LEFT JOIN kayit ve IS NULL kullanımı", test: (code) => /LEFT\s+JOIN\s+kayit/i.test(code) && /IS\s+NULL/i.test(code) },
+      { label: "Sonuçta yalnız 1 satır (Can Kaya) dönmeli", test: (code, res) => Boolean(res.lastResult) && res.lastResult.rows.length === 1 && /Can Kaya/i.test(res.lastResult.rows[0]?.ad_soyad || "") }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: bolum_adi Sütununu INNER JOIN ile Ekle",
+        desc: "Can Kaya'nın bölümünü (Bilişim Güvenliği) aynı sonuçta göster.",
+        test: (code, res) => /INNER\s+JOIN\s+bolum/i.test(code) && Boolean(res.lastResult) && res.lastResult.columns.includes("bolum_adi")
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: NULL Güvenli NOT EXISTS Ekle",
+        desc: "Aynı sorguda NOT EXISTS alt sorgusu kullanarak NULL güvenliğini pekiştir.",
+        test: (code, res) => /NOT\s+EXISTS/i.test(code) && Boolean(res.lastResult) && res.lastResult.rows.length === 1
+      }
+    ]
+  },
+
+  {
+    id: "vt-exp-14",
+    num: 14,
+    fileName: "deney14_alt_sorgu_avg.sql",
+    title: "🔥 Paralel (Deney 8): Ortalama Üstü Maaş Alanlar (Alt Sorgu)",
+    shortTitle: "🔥 Alt Sorgu AVG",
+    weekTag: "Paralel · Subquery",
+    examWeight: "Yüksek",
+    isFinalCore: true,
+    tablesHint: ["personel(personel_id, ad_soyad, bolum, maas)"],
+    goal: "Şirket genel ortalama maaşından yüksek maaş alan personelleri (SELECT AVG(maas) FROM personel) skaler alt sorgusuyla listele!",
+    steps: [
+      "SELECT ad_soyad, bolum, maas FROM personel yaz.",
+      "WHERE maas > (SELECT AVG(maas) FROM personel) şartını ekle."
+    ],
+    trap: "Hoca Tuzağı: WHERE maas > AVG(maas) doğrudan yazılamaz (toplam fonksiyonlar WHERE içinde yasaktır!). Bunun için parantezli alt sorgu gerekir.",
+    starterCode: `-- Deney 14 (Paralel): Ortalama ustu maas (skaler alt sorgu)
+SELECT ad_soyad, bolum, maas
+FROM personel
+-- TODO: WHERE maas > (SELECT AVG(maas) FROM personel)
+`,
+    basicCode: `SELECT ad_soyad, bolum, maas
+FROM personel
+WHERE maas > (SELECT AVG(maas) FROM personel);`,
+    fullSolution: `SELECT ad_soyad, bolum, maas,
+  CASE
+    WHEN maas >= 110000 THEN 'Ust Segment'
+    ELSE 'Orta-Ust'
+  END AS segment
+FROM personel
+WHERE maas > (SELECT AVG(maas) FROM personel)
+ORDER BY maas DESC;`,
+    hint: "CASE WHEN maas >= 110000 THEN 'Ust Segment' ELSE 'Orta-Ust' END AS segment ve ORDER BY maas DESC ekle.",
+    basicChecks: [
+      { label: "Alt sorguda SELECT AVG(maas) FROM personel", test: (code) => /WHERE\s+maas\s*>\s*\(\s*SELECT\s+AVG\s*\(\s*maas\s*\)\s+FROM\s+personel\s*\)/i.test(code) },
+      { label: "Ortalama (90400) üstü 3 personel dönmeli", test: (code, res) => Boolean(res.lastResult) && res.lastResult.rows.length === 3 && res.lastResult.rows.every((r) => Number(r.maas) > 90400) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: ORDER BY maas DESC",
+        desc: "En yüksek maaş (Selin Aydın: 125000) ilk satırda gelsin.",
+        test: (code, res) => /ORDER\s+BY\s+maas\s+DESC/i.test(code) && Boolean(res.lastResult) && Number(res.lastResult.rows[0]?.maas) === 125000
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: CASE WHEN segment Etiketi",
+        desc: "110000+ için 'Ust Segment', diğerleri için 'Orta-Ust' sütunu ekle.",
+        test: (code, res) => /END\s+AS\s+segment/i.test(code) && Boolean(res.lastResult) && res.lastResult.rows.some((r) => r.segment === "Ust Segment")
+      }
+    ]
+  },
+
+  {
+    id: "vt-exp-15",
+    num: 15,
+    fileName: "deney15_3nf_hastane.sql",
+    title: "🔥 Paralel (Deney 10): 30p 3NF Normalizasyon — Hastane Randevu",
+    shortTitle: "🔥 3NF Hastane (30p)",
+    weekTag: "Paralel · 3NF 30p",
+    examWeight: "30 PUAN GARANTİ!",
+    isFinalCore: true,
+    tablesHint: ["RandevuHam(randevu_no, tarih, hasta_no, hasta_ad, hasta_tel, doktor_no, doktor_ad, klinik_no, klinik_ad)"],
+    goal: "Deney 10'un birebir 30 puanlık sınav paraleli! Geçişli bağımlılıkları (doktor_no → klinik_no → klinik_ad) temizleyip 4 adet 3NF tablo oluştur: Klinik, Doktor, Hasta, Randevu!",
+    steps: [
+      "Klinik(klinik_no PK, klinik_ad) ve Hasta(hasta_no PK, hasta_ad, hasta_tel) tablolarını kur.",
+      "Doktor(doktor_no PK, doktor_ad, klinik_no FK → Klinik) tablosunu ayır.",
+      "Randevu(randevu_no PK, tarih, hasta_no FK → Hasta, doktor_no FK → Doktor) tablosunu kur."
+    ],
+    trap: "Hoca Tuzağı: Doktor tablosunun içinde klinik_ad bırakırsan doktor_no → klinik_no → klinik_ad geçişli bağımlılığı yüzünden şema 3NF OLMAZ!",
+    starterCode: `-- Deney 15 (Paralel): 3NF Hastane Randevu Semasi
+-- 4 tablo kur: Klinik, Doktor, Hasta, Randevu
+
+`,
+    basicCode: `CREATE TABLE Klinik (
+  klinik_no INT PRIMARY KEY,
+  klinik_ad VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE Doktor (
+  doktor_no INT PRIMARY KEY,
+  doktor_ad VARCHAR(100) NOT NULL,
+  klinik_no INT NOT NULL,
+  FOREIGN KEY (klinik_no) REFERENCES Klinik(klinik_no)
+);
+
+CREATE TABLE Hasta (
+  hasta_no INT PRIMARY KEY,
+  hasta_ad VARCHAR(100) NOT NULL,
+  hasta_tel VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE Randevu (
+  randevu_no INT PRIMARY KEY,
+  tarih VARCHAR(20) NOT NULL,
+  hasta_no INT NOT NULL,
+  doktor_no INT NOT NULL,
+  FOREIGN KEY (hasta_no) REFERENCES Hasta(hasta_no),
+  FOREIGN KEY (doktor_no) REFERENCES Doktor(doktor_no)
+);`,
+    fullSolution: `CREATE TABLE Klinik (
+  klinik_no INT PRIMARY KEY,
+  klinik_ad VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE Doktor (
+  doktor_no INT PRIMARY KEY,
+  doktor_ad VARCHAR(100) NOT NULL,
+  klinik_no INT NOT NULL,
+  FOREIGN KEY (klinik_no) REFERENCES Klinik(klinik_no) ON DELETE CASCADE
+);
+
+CREATE TABLE Hasta (
+  hasta_no INT PRIMARY KEY,
+  hasta_ad VARCHAR(100) NOT NULL,
+  hasta_tel VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE Randevu (
+  randevu_no INT PRIMARY KEY,
+  tarih VARCHAR(20) NOT NULL,
+  hasta_no INT NOT NULL,
+  doktor_no INT NOT NULL,
+  FOREIGN KEY (hasta_no) REFERENCES Hasta(hasta_no) ON DELETE CASCADE,
+  FOREIGN KEY (doktor_no) REFERENCES Doktor(doktor_no) ON DELETE CASCADE
+);
+
+INSERT INTO Klinik VALUES (1, 'Kardiyoloji');
+INSERT INTO Doktor VALUES (10, 'Dr. Selin', 1);
+INSERT INTO Hasta VALUES (500, 'Murat Can', '0555-111');
+INSERT INTO Randevu VALUES (900, '2026-12-31', 500, 10);
+
+SELECT r.randevu_no, r.tarih, h.hasta_ad, d.doktor_ad, k.klinik_ad
+FROM Randevu r
+INNER JOIN Hasta h ON r.hasta_no = h.hasta_no
+INNER JOIN Doktor d ON r.doktor_no = d.doktor_no
+INNER JOIN Klinik k ON d.klinik_no = k.klinik_no;`,
+    hint: "3 yabancı anahtara da ON DELETE CASCADE ekleyip 1'er örnek satır INSERT et ve 4'lü INNER JOIN ile geri oku.",
+    basicChecks: [
+      { label: "Klinik ve Hasta ayrı 3NF tabloları olarak kurulmalı", test: (code, res) => Boolean(res.createdTables.Klinik) && Boolean(res.createdTables.Hasta) },
+      { label: "Doktor tablosu klinik_no ile Klinik'e FK bağlanmalı", test: (code, res) => Boolean(res.createdTables.Doktor) && res.createdTables.Doktor.fks.some((f) => f.refTable === "Klinik") },
+      { label: "Randevu tablosu Hasta ve Doktor'a 2 FK içermeli", test: (code, res) => Boolean(res.createdTables.Randevu) && res.createdTables.Randevu.fks.some((f) => f.refTable === "Hasta") && res.createdTables.Randevu.fks.some((f) => f.refTable === "Doktor") }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: NOT NULL + ON DELETE CASCADE (3 FK)",
+        desc: "Tüm yabancı anahtarlara ON DELETE CASCADE ekle.",
+        test: (code) => (code.match(/ON\s+DELETE\s+CASCADE/gi) || []).length >= 3
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: Kayıpsız Birleşim Kanıtı (INSERT + 4'lü JOIN)",
+        desc: "Örnek randevuyu 4'lü INNER JOIN ile Kardiyoloji dahil kayıpsız geri getir.",
+        test: (code, res) => Boolean(res.lastResult) && res.lastResult.rows.length >= 1 && res.lastResult.rows[0]?.klinik_ad === "Kardiyoloji"
       }
     ]
   }

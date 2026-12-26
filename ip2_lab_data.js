@@ -511,7 +511,7 @@ public function logout(Request $request) {
     htmlPreview: `<div class="demo-box">
   <label for="adInput" class="demo-label">Adınız:</label>
   <div class="demo-row">
-    <input id="adInput" type="text" placeholder="Örn. Ahmet" value="Ahmet" />
+    <input id="adInput" type="text" placeholder="Örn. Sabri" value="Sabri" />
     <button id="selamlaBtn" type="button">Selamla</button>
   </div>
   <div class="demo-meta">Karakter sayısı: <strong id="karakterSayisi">5</strong></div>
@@ -556,7 +556,7 @@ adInput.addEventListener("input", () => {
     hint: "Canlı karakter sayacı için adInput.addEventListener('input', () => { karakterSayisi.textContent = adInput.value.length; }); ekle.",
     basicChecks: [
       { label: "getElementById ve addEventListener('click', ...) kullanılmalı", test: (code) => /getElementById\s*\(\s*['"]selamlaBtn['"]\s*\)|querySelector\s*\(\s*['"]#selamlaBtn['"]\s*\)/.test(code) && /addEventListener\s*\(\s*['"]click['"]/.test(code) },
-      { label: "Canlı Test: 'Ahmet' yazılıp tıklanınca #cikti 'Merhaba Ahmet!' olmalı", test: (code, res) => Boolean(res.domReport && res.domReport.greetOk) }
+      { label: "Canlı Test: 'Sabri' yazılıp tıklanınca #cikti 'Merhaba Sabri!' olmalı", test: (code, res) => Boolean(res.domReport && res.domReport.greetOk) }
     ],
     extraTasks: [
       {
@@ -579,9 +579,9 @@ adInput.addEventListener("input", () => {
       const cnt = doc.getElementById("karakterSayisi");
       const rep = { greetOk: false, emptyWarnOk: false, charCountOk: false };
       if (!inp || !btn || !out) return rep;
-      inp.value = "Ahmet";
+      inp.value = "Sabri";
       btn.click();
-      rep.greetOk = /Merhaba\s+Ahmet/i.test(out.textContent || "");
+      rep.greetOk = /Merhaba\s+Sabri/i.test(out.textContent || "");
       inp.value = "   ";
       btn.click();
       rep.emptyWarnOk = /girin|boş|bos|uyarı|hata/i.test(out.textContent || "") && (out.style.color === "red" || /rgb\(255,\s*0,\s*0\)/.test(out.style.color));
@@ -589,7 +589,7 @@ adInput.addEventListener("input", () => {
       inp.dispatchEvent(new doc.defaultView.Event("input", { bubbles: true }));
       rep.charCountOk = cnt && String(cnt.textContent).trim() === "9";
       // Reset nice display state
-      inp.value = "Ahmet";
+      inp.value = "Sabri";
       inp.dispatchEvent(new doc.defaultView.Event("input", { bubbles: true }));
       btn.click();
       return rep;
@@ -1120,5 +1120,511 @@ public function store(Request $request) {
         test: (code) => /return\s+response\s*\(\s*\)->json\s*\(/.test(code)
       }
     ]
+  },
+
+  {
+    id: "ip2-exp-12",
+    num: 12,
+    kind: "laravel",
+    langLabel: "Eloquent M:N Pivot",
+    fileName: "deney12_post_tag_pivot.php",
+    title: "🔥 Paralel (Deney 4): M:N Pivot post_tag + belongsToMany",
+    shortTitle: "🔥 M:N Post-Tag",
+    weekTag: "Paralel · M:N",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    goal: "Deney 4 (course_student) paraleli! Blog yazısı (Post) ve Etiket (Tag) arasında alfabetik 'post_tag' pivot tablosunu CASCADE korumasıyla ve iki modeldeki belongsToMany() metotlarıyla kur!",
+    steps: [
+      "Schema::create('post_tag', ...) içinde post_id ve tag_id foreignId + constrained() + onDelete('cascade') tanımla.",
+      "Post modelinde tags(), Tag modelinde posts() metodunu belongsToMany ile yaz."
+    ],
+    trap: "Hoca Tuzağı: Pivot tablo adı alfabetik tekil birleşimle 'post_tag' olur ('tag_post' değil!). Silmede tutarsızlık için onDelete('cascade') şarttır.",
+    starterCode: `// Deney 12 (Paralel): Post <-> Tag M:N Pivot (post_tag)
+Schema::create('post_tag', function (Blueprint $table) {
+  $table->id();
+  // TODO: post_id ve tag_id foreignId + cascade
+  $table->timestamps();
+});
+
+// Post::tags() ve Tag::posts()
+`,
+    basicCode: `Schema::create('post_tag', function (Blueprint $table) {
+  $table->id();
+  $table->foreignId('post_id')->constrained()->onDelete('cascade');
+  $table->foreignId('tag_id')->constrained()->onDelete('cascade');
+  $table->timestamps();
+});
+
+class Post extends Model {
+  public function tags() {
+    return $this->belongsToMany(Tag::class);
+  }
+}
+
+class Tag extends Model {
+  public function posts() {
+    return $this->belongsToMany(Post::class);
+  }
+}`,
+    fullSolution: `Schema::create('post_tag', function (Blueprint $table) {
+  $table->id();
+  $table->foreignId('post_id')->constrained()->onDelete('cascade');
+  $table->foreignId('tag_id')->constrained()->onDelete('cascade');
+  $table->unique(['post_id', 'tag_id']);
+  $table->timestamps();
+});
+
+class Post extends Model {
+  public function tags() {
+    return $this->belongsToMany(Tag::class);
+  }
+}
+
+class Tag extends Model {
+  public function posts() {
+    return $this->belongsToMany(Post::class);
+  }
+}
+
+// Etiket baglama (sync):
+$post->tags()->sync([1, 2, 3]);`,
+    hint: "$table->unique(['post_id', 'tag_id']); ve etiket bağlamak için $post->tags()->sync([1, 2, 3]); ekle.",
+    basicChecks: [
+      { label: "Schema::create('post_tag', ...) pivot tablosu", test: (code) => /Schema::create\s*\(\s*['"]post_tag['"]/.test(code) },
+      { label: "post_id ve tag_id foreignId + cascade", test: (code) => /foreignId\s*\(\s*['"]post_id['"]/.test(code) && /foreignId\s*\(\s*['"]tag_id['"]/.test(code) && /(onDelete\s*\(\s*['"]cascade['"]|cascadeOnDelete)/.test(code) },
+      { label: "belongsToMany(Tag::class) ve belongsToMany(Post::class)", test: (code) => /belongsToMany\s*\(\s*Tag::class\s*\)/.test(code) && /belongsToMany\s*\(\s*Post::class\s*\)/.test(code) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: unique(['post_id', 'tag_id']) Çift Kayıt Koruması",
+        desc: "Aynı etiketin aynı yazıya 2 kez bağlanmasını engelle.",
+        test: (code) => /->unique\s*\(\s*\[\s*['"]post_id['"]\s*,\s*['"]tag_id['"]/.test(code)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: ->tags()->attach() veya ->sync()",
+        desc: "Eloquent pivot ilişki senkronizasyon çağrısı ekle.",
+        test: (code) => /->tags\s*\(\s*\)->(attach|sync)\s*\(/.test(code)
+      }
+    ]
+  },
+
+  {
+    id: "ip2-exp-13",
+    num: 13,
+    kind: "laravel",
+    langLabel: "1:N + CSRF + unique",
+    fileName: "deney13_author_book_csrf.php",
+    title: "🔥 Paralel (Deney 2+3): 1:N Author-Book + unique + @csrf",
+    shortTitle: "🔥 1:N + unique + @csrf",
+    weekTag: "Paralel · 1:N",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    goal: "1:N Author → Book migration & Eloquent ilişkisini, unique ISBN validasyonu ve POST formunda @csrf korumasıyla tek yerde uygula!",
+    steps: [
+      "books migration'ında foreignId('author_id')->constrained()->onDelete('cascade') tanımla.",
+      "Author::books() -> hasMany(Book::class) ve Book::author() -> belongsTo(Author::class) yaz."
+    ],
+    trap: "Hoca Tuzağı: Foreign key ('author_id') hangi tablodaysa belongsTo O modelde (Book) tanımlanır! POST formunda @csrf unutulursa 419 hatası çıkar.",
+    starterCode: `// Deney 13 (Paralel): Author -> Book (1:N) + unique + @csrf
+Schema::create('books', function (Blueprint $table) {
+  $table->id();
+  $table->string('title');
+  $table->string('isbn')->unique();
+  // TODO: author_id foreignId + cascade
+  $table->timestamps();
+});
+`,
+    basicCode: `Schema::create('books', function (Blueprint $table) {
+  $table->id();
+  $table->string('title');
+  $table->string('isbn')->unique();
+  $table->foreignId('author_id')->constrained()->onDelete('cascade');
+  $table->timestamps();
+});
+
+class Author extends Model {
+  public function books() {
+    return $this->hasMany(Book::class);
+  }
+}
+
+class Book extends Model {
+  public function author() {
+    return $this->belongsTo(Author::class);
+  }
+}`,
+    fullSolution: `Schema::create('books', function (Blueprint $table) {
+  $table->id();
+  $table->string('title');
+  $table->string('isbn')->unique();
+  $table->foreignId('author_id')->constrained()->onDelete('cascade');
+  $table->timestamps();
+});
+
+class Author extends Model {
+  public function books() {
+    return $this->hasMany(Book::class);
+  }
+}
+
+class Book extends Model {
+  public function author() {
+    return $this->belongsTo(Author::class);
+  }
+}
+
+public function store(Request $request) {
+  $validated = $request->validate([
+    'title' => 'required|min:2',
+    'isbn' => 'required|unique:books,isbn'
+  ]);
+  Book::create($validated);
+  return redirect()->route('books.index');
+}
+
+// <form method="POST" action="/books">
+//   @csrf
+// </form>`,
+    hint: "$request->validate(['title' => 'required', 'isbn' => 'required|unique:books,isbn']); ve POST formunda @csrf kullan.",
+    basicChecks: [
+      { label: "books migration içinde author_id foreignId + cascade", test: (code) => /Schema::create\s*\(\s*['"]books['"]/.test(code) && /foreignId\s*\(\s*['"]author_id['"]/.test(code) && /(onDelete\s*\(\s*['"]cascade['"]|cascadeOnDelete)/.test(code) },
+      { label: "hasMany(Book::class) ve belongsTo(Author::class)", test: (code) => /hasMany\s*\(\s*Book::class\s*\)/.test(code) && /belongsTo\s*\(\s*Author::class\s*\)/.test(code) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: required|unique:books,isbn Validation",
+        desc: "Controller store() metodunda isbn için required|unique:books,isbn kuralını ekle.",
+        test: (code) => /\$request->validate\s*\(/.test(code) && /unique:books,isbn/.test(code)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: POST Formu + @csrf (419 Koruması)",
+        desc: "method=\"POST\" form bloğu içinde @csrf direktifini ekle.",
+        test: (code) => /<form[^>]*method\s*=\s*["']POST["']/i.test(code) && /@csrf/.test(code)
+      }
+    ]
+  },
+
+  {
+    id: "ip2-exp-14",
+    num: 14,
+    kind: "laravel",
+    langLabel: "Blade + JSON + Manifest",
+    fileName: "deney14_blade_json_eklenti.php",
+    title: "🔥 Paralel (Deney 11): Blade Layout + JSON API + Manifest V3",
+    shortTitle: "🔥 Blade + Manifest V3",
+    weekTag: "Paralel · 25.12 Vurgu",
+    examWeight: "Hoca Bugün Sordu!",
+    isFinalCore: true,
+    goal: "Murat Hoca'nın son derste vurguladığı 3 sınav konusunu tek deneyde pekiştir: Blade layout (<head>, @yield, @extends, @section), JSON API yanıtı ve Manifest V3 tarayıcı eklentisi anahtarları!",
+    steps: [
+      "Ana layout içinde <head> @yield('title') ve gövdede @yield('content') tanımla.",
+      "Alt sayfada @extends('layouts.app') ve @section('content')...@endsection kullan.",
+      "return response()->json([...]) döndür."
+    ],
+    trap: "Hoca Tuzağı: Tarayıcı eklentisinde (Manifest V3) background.scripts değil background.service_worker kullanılır ve manifest_version: 3 zorunludur!",
+    starterCode: `// Deney 14 (Paralel): Blade Layout + JSON API + manifest.json (V3)
+// 1) Ana layout (@yield) ve alt sayfa (@extends, @section)
+// 2) return response()->json(...)
+
+`,
+    basicCode: `<head>
+  <title>@yield('title')</title>
+</head>
+<body>
+  @yield('content')
+</body>
+
+@extends('layouts.app')
+@section('content')
+  <p>Icerik</p>
+@endsection
+
+public function api() {
+  return response()->json(['ok' => true]);
+}`,
+    fullSolution: `<head>
+  <title>@yield('title')</title>
+</head>
+<body>
+  @yield('content')
+  @stack('scripts')
+</body>
+
+@extends('layouts.app')
+@section('content')
+  <p>Icerik</p>
+@endsection
+
+public function api() {
+  return response()->json(['ok' => true]);
+}
+
+// manifest.json (Manifest V3)
+// "manifest_version": 3
+// "action": { "default_popup": "popup.html" }
+// "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"] }]`,
+    hint: "@stack('scripts') ve yorum içinde \"manifest_version\": 3, \"action\" ve \"content_scripts\" anahtarlarını ekle.",
+    basicChecks: [
+      { label: "Blade <head> @yield('title') + @yield('content') + @extends/@section", test: (code) => /<head>[\s\S]*@yield\s*\(\s*['"]title['"]/.test(code) && /@yield\s*\(\s*['"]content['"]/.test(code) && /@extends\s*\(\s*['"]layouts\.app['"]/.test(code) && /@section\s*\(\s*['"]content['"]/.test(code) && /@endsection/.test(code) },
+      { label: "return response()->json(...)", test: (code) => /return\s+response\s*\(\s*\)->json\s*\(/.test(code) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: @stack('scripts') Alanı",
+        desc: "Ana layout gövdesinin sonuna @stack('scripts') ekle.",
+        test: (code) => /@stack\s*\(\s*['"]scripts['"]\s*\)/.test(code)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: Manifest V3 Yapılandırması",
+        desc: "manifest_version: 3, action ve content_scripts alanlarını ekle.",
+        test: (code) => /manifest_version.*3/.test(code) && /content_scripts/.test(code) && /action/.test(code)
+      }
+    ]
+  },
+
+  {
+    id: "ip2-exp-15",
+    num: 15,
+    kind: "dom",
+    langLabel: "Canlı JS DOM",
+    fileName: "deney15_not_hesaplayici.js",
+    title: "🔥 Paralel (Deney 8): Canlı ÇOMÜ Not Hesaplayıcı (Sıfır HTML!)",
+    shortTitle: "🔥 JS Not Hesaplayıcı",
+    weekTag: "Paralel · Canlı JS",
+    examWeight: "60p JS Tarzı!",
+    isFinalCore: true,
+    goal: "Hazır HTML üzerine saf JavaScript yaz: #vize (%40) + #final (%60) ortalamasını hesapla. final < 50 veya ortalama < 50 ise kırmızı 'KALDI', değilse yeşil 'GEÇTİ' yazdır!",
+    steps: [
+      "#vize, #final, #hesaplaBtn, #sonuc ve #sifirlaBtn elemanlarını seç.",
+      "hesaplaBtn click olayında Number(vize.value) * 0.4 + Number(final.value) * 0.6 hesapla.",
+      "final < 50 || ort < 50 ise sonuc.style.color = 'red' + 'KALDI', else 'green' + 'GEÇTİ'."
+    ],
+    trap: "Hoca Tuzağı: input.value her zaman String döndürür! Toplama yaparken Number(...) ile sayıya çevirmezsen '40' + '60' = '4060' olur!",
+    htmlPreview: `<div class="demo-box">
+  <div class="demo-row">
+    <input id="vize" type="number" value="60" placeholder="Vize" style="width:78px" />
+    <input id="final" type="number" value="70" placeholder="Final" style="width:78px" />
+    <button id="hesaplaBtn" type="button">Hesapla</button>
+    <button id="sifirlaBtn" type="button">Sıfırla</button>
+  </div>
+  <h3 id="sonuc" style="margin:10px 0 0">Sonuç bekleniyor...</h3>
+</div>`,
+    starterCode: `// Deney 15 (Paralel): COMU Not Hesaplayici (Sifir HTML!)
+const vizeEl = document.getElementById("vize");
+const finalEl = document.getElementById("final");
+const hesaplaBtn = document.getElementById("hesaplaBtn");
+const sifirlaBtn = document.getElementById("sifirlaBtn");
+const sonucEl = document.getElementById("sonuc");
+
+hesaplaBtn.addEventListener("click", () => {
+  // TODO: vize*0.4 + final*0.6 -> final<50 || ort<50 KALDI (red) else GECTI (green)
+});
+`,
+    basicCode: `const vizeEl = document.getElementById("vize");
+const finalEl = document.getElementById("final");
+const hesaplaBtn = document.getElementById("hesaplaBtn");
+const sonucEl = document.getElementById("sonuc");
+
+hesaplaBtn.addEventListener("click", () => {
+  const v = Number(vizeEl.value);
+  const f = Number(finalEl.value);
+  const ort = v * 0.4 + f * 0.6;
+  if (f < 50 || ort < 50) {
+    sonucEl.textContent = "KALDI (" + ort.toFixed(1) + ")";
+    sonucEl.style.color = "red";
+  } else {
+    sonucEl.textContent = "GEÇTİ (" + ort.toFixed(1) + ")";
+    sonucEl.style.color = "green";
+  }
+});`,
+    fullSolution: `const vizeEl = document.getElementById("vize");
+const finalEl = document.getElementById("final");
+const hesaplaBtn = document.getElementById("hesaplaBtn");
+const sifirlaBtn = document.getElementById("sifirlaBtn");
+const sonucEl = document.getElementById("sonuc");
+
+hesaplaBtn.addEventListener("click", () => {
+  const v = Number(vizeEl.value);
+  const f = Number(finalEl.value);
+  if (v < 0 || v > 100 || f < 0 || f > 100) {
+    sonucEl.textContent = "Geçersiz not (0-100)";
+    sonucEl.style.color = "red";
+    return;
+  }
+  const ort = v * 0.4 + f * 0.6;
+  if (f < 50 || ort < 50) {
+    sonucEl.textContent = "KALDI (" + ort.toFixed(1) + ")";
+    sonucEl.style.color = "red";
+  } else {
+    sonucEl.textContent = "GEÇTİ (" + ort.toFixed(1) + ")";
+    sonucEl.style.color = "green";
+  }
+});
+
+sifirlaBtn.addEventListener("click", () => {
+  vizeEl.value = "";
+  finalEl.value = "";
+  sonucEl.textContent = "Sıfırlandı";
+  sonucEl.style.color = "black";
+});`,
+    hint: "if (v < 0 || v > 100 || f < 0 || f > 100) kontrolünü en başa koy; sifirlaBtn click olayında inputları temizle.",
+    basicChecks: [
+      { label: "addEventListener('click', ...) ve final < 50 baraj kontrolü", test: (code) => /addEventListener\s*\(\s*['"]click['"]/.test(code) && /<\s*50/.test(code) },
+      { label: "Canlı Test: (60, 70) → yeşil GEÇTİ ve (100, 40) → kırmızı KALDI", test: (code, res) => Boolean(res.domReport && res.domReport.passOk && res.domReport.failOk) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: #sifirlaBtn ile Temizleme",
+        desc: "Sıfırla butonuna basınca inputları boşalt ve #sonuc metnini sıfırla.",
+        test: (code, res) => Boolean(res.domReport && res.domReport.resetOk)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: 0–100 Sınır Doğrulaması",
+        desc: "100 üstü veya negatif not girildiğinde uyarı göster.",
+        test: (code, res) => Boolean(res.domReport && res.domReport.boundsOk)
+      }
+    ],
+    async domTest(doc) {
+      const v = doc.getElementById("vize");
+      const f = doc.getElementById("final");
+      const btn = doc.getElementById("hesaplaBtn");
+      const rst = doc.getElementById("sifirlaBtn");
+      const out = doc.getElementById("sonuc");
+      const rep = { passOk: false, failOk: false, resetOk: false, boundsOk: false };
+      if (!v || !f || !btn || !out) return rep;
+      v.value = "60"; f.value = "70"; btn.click();
+      rep.passOk = /GEÇTİ|GECTI/i.test(out.textContent || "") && out.style.color === "green";
+      v.value = "100"; f.value = "40"; btn.click();
+      rep.failOk = /KALDI/i.test(out.textContent || "") && out.style.color === "red";
+      v.value = "120"; f.value = "70"; btn.click();
+      rep.boundsOk = /Geçersiz|Gecersiz|0-100/i.test(out.textContent || "");
+      if (rst) {
+        rst.click();
+        rep.resetOk = v.value === "" && f.value === "";
+      }
+      return rep;
+    }
+  },
+
+  {
+    id: "ip2-exp-16",
+    num: 16,
+    kind: "dom",
+    langLabel: "DOM #/. + fetch",
+    fileName: "deney16_query_selector_fetch.js",
+    title: "🔥 Paralel (Deney 7+10): # ve . Seçicileri + fetch() Arama",
+    shortTitle: "🔥 #/. + fetch Arama",
+    weekTag: "Paralel · DOM+API",
+    examWeight: "25.12 Vurgu!",
+    isFinalCore: true,
+    goal: "querySelector('#araInput') ile querySelector('.yukle-btn') farkını canlı uygula! Mock /api/dersler JSON listesini çek, canlı filtrele ve .sayac alanına toplam ders sayısını yaz.",
+    steps: [
+      "querySelector('#araInput'), querySelector('.yukle-btn'), querySelector('#sonucListe') ve querySelector('.sayac') kullan.",
+      ".yukle-btn tıklandığında await fetch('/api/dersler') ve await res.json() ile dersleri listele."
+    ],
+    trap: "Hoca Tuzağı: querySelector içinde id için '#', class için '.' ZORUNLUDUR! getElementById içine ise '#' KONMAZ!",
+    htmlPreview: `<div class="demo-box">
+  <div class="demo-row">
+    <input id="araInput" type="text" placeholder="Ara (ör: OOP)" />
+    <button class="yukle-btn" type="button">Dersleri Çek</button>
+    <span class="sayac demo-meta">0 ders</span>
+  </div>
+  <ul id="sonucListe" class="demo-list"></ul>
+</div>`,
+    starterCode: `// Deney 16 (Paralel): querySelector('#id' vs '.class') + fetch()
+const araInput = document.querySelector("#araInput");
+const yukleBtn = document.querySelector(".yukle-btn");
+const sonucListe = document.querySelector("#sonucListe");
+const sayacEl = document.querySelector(".sayac");
+
+// TODO: click -> fetch("/api/dersler") -> listele + sayac + araInput filtre
+`,
+    basicCode: `const araInput = document.querySelector("#araInput");
+const yukleBtn = document.querySelector(".yukle-btn");
+const sonucListe = document.querySelector("#sonucListe");
+const sayacEl = document.querySelector(".sayac");
+
+yukleBtn.addEventListener("click", async () => {
+  const res = await fetch("/api/dersler");
+  const dersler = await res.json();
+  sonucListe.innerHTML = "";
+  for (const d of dersler) {
+    const li = document.createElement("li");
+    li.textContent = d.kod + " - " + d.ad;
+    sonucListe.appendChild(li);
+  }
+});`,
+    fullSolution: `const araInput = document.querySelector("#araInput");
+const yukleBtn = document.querySelector(".yukle-btn");
+const sonucListe = document.querySelector("#sonucListe");
+const sayacEl = document.querySelector(".sayac");
+let tumDersler = [];
+
+function ciz(liste) {
+  sonucListe.innerHTML = "";
+  for (const d of liste) {
+    const li = document.createElement("li");
+    li.textContent = d.kod + " - " + d.ad;
+    sonucListe.appendChild(li);
+  }
+  sayacEl.textContent = liste.length + " ders";
+}
+
+yukleBtn.addEventListener("click", async () => {
+  const res = await fetch("/api/dersler");
+  tumDersler = await res.json();
+  ciz(tumDersler);
+});
+
+araInput.addEventListener("input", () => {
+  const q = araInput.value.toLowerCase();
+  const suzulen = tumDersler.filter((d) => d.ad.toLowerCase().includes(q));
+  ciz(suzulen);
+});`,
+    hint: "input olayında tumDersler.filter(d => d.ad.toLowerCase().includes(q)) ile süz ve ciz() içinde sayacEl.textContent = liste.length + ' ders' güncelle.",
+    basicChecks: [
+      { label: "querySelector('#araInput') ve querySelector('.yukle-btn')", test: (code) => /querySelector\s*\(\s*['"]#araInput['"]\s*\)/.test(code) && /querySelector\s*\(\s*['"]\.yukle-btn['"]\s*\)/.test(code) },
+      { label: "Canlı Test: Çek butonuna basınca dersler #sonucListe'ye eklenmeli", test: (code, res) => Boolean(res.domReport && res.domReport.fetchOk) }
+    ],
+    extraTasks: [
+      {
+        id: "e1",
+        title: "Ek Görev 1: #araInput ile Canlı Filtreleme",
+        desc: "'OOP' yazınca listede yalnız 1 ders (OOP I) kalsın.",
+        test: (code, res) => Boolean(res.domReport && res.domReport.filterOk)
+      },
+      {
+        id: "e2",
+        title: "Ek Görev 2: .sayac Metnini Güncelle ('3 ders')",
+        desc: "Listelenen ders sayısını .sayac içinde dinamik göster.",
+        test: (code, res) => Boolean(res.domReport && res.domReport.countOk)
+      }
+    ],
+    async domTest(doc) {
+      const inp = doc.querySelector("#araInput");
+      const btn = doc.querySelector(".yukle-btn");
+      const ul = doc.querySelector("#sonucListe");
+      const cnt = doc.querySelector(".sayac");
+      const rep = { fetchOk: false, filterOk: false, countOk: false };
+      if (!btn || !ul) return rep;
+      btn.click();
+      await new Promise((r) => setTimeout(r, 40));
+      rep.fetchOk = ul.children.length >= 3;
+      rep.countOk = Boolean(cnt && /3\s*ders/i.test(cnt.textContent || ""));
+      if (inp) {
+        inp.value = "OOP";
+        inp.dispatchEvent(new doc.defaultView.Event("input", { bubbles: true }));
+        rep.filterOk = ul.children.length === 1 && /OOP/i.test(ul.children[0]?.textContent || "");
+      }
+      return rep;
+    }
   }
 ];

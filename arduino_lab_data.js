@@ -999,9 +999,9 @@ void setup() {
   lcd.begin(16, 2);
   Serial.begin(9600);
   lcd.setCursor(0, 0);
-  lcd.print("COMU BP-2");
+  lcd.print("Muhammed Sabri");
   lcd.setCursor(0, 1);
-  lcd.print("dnyARDUINO v4");
+  lcd.print("Yildiz - COMU");
 }
 
 void loop() {
@@ -1020,6 +1020,541 @@ void loop() {
       { label: "lcd.begin(16, 2) başlatma", pattern: "lcd\\.begin\\s*\\(\\s*16\\s*,\\s*2\\s*\\)" },
       { label: "lcd.setCursor(0, 0) ve 2. satır için lcd.setCursor(0, 1)", pattern: "lcd\\.setCursor\\s*\\(\\s*0\\s*,\\s*0\\s*\\)[\\s\\S]*lcd\\.setCursor\\s*\\(\\s*0\\s*,\\s*1\\s*\\)" },
       { label: "Seri Monitör -> lcd.clear() -> lcd.print(...)", pattern: "Serial\\.available\\s*\\(\\s*\\)[\\s\\S]*Serial\\.readString\\s*\\(\\s*\\)[\\s\\S]*lcd\\.clear\\s*\\(\\s*\\)[\\s\\S]*lcd\\.print" }
+    ]
+  },
+
+  {
+    id: "exp13",
+    num: 13,
+    badge: "🔥 Paralel · Deney 7 (Çift PWM)",
+    isFinal: true,
+    title: "POT ile Çift PWM LED Ters Parlaklık (Dimmer)",
+    pins: [
+      "Pin A0 → Radyo POT (0–1023)",
+      "Pin ~10 → Mavi LED (parlaklik)",
+      "Pin ~9 → Turuncu LED (255 - parlaklik)"
+    ],
+    hardware: {
+      pot: { pin: 14, label: "Radyo POT (A0 · 0–1023)" },
+      leds: [
+        { pin: 10, label: "Mavi LED (~10)", color: "#38bdf8", pwm: true },
+        { pin: 9, label: "Turuncu LED (~9)", color: "#fb923c", pwm: true }
+      ],
+      serial: true
+    },
+    goal: "A0 potansiyometresini okuyup map() ile 0–255 aralığına çevir. Mavi LED (~10) parlaklıkla artarken Turuncu LED (~9) tam tersi (255 - parlaklik) kısılsın; iki değeri Seri Monitöre yazdır.",
+    steps: [
+      "Pin 10 ve Pin 9'u OUTPUT, Serial.begin(9600) başlat.",
+      "pot = analogRead(A0); parlaklik = map(pot, 0, 1023, 0, 255);",
+      "analogWrite(10, parlaklik); ve analogWrite(9, 255 - parlaklik); yaz.",
+      "Serial.print ile iki PWM değerini karşılaştır."
+    ],
+    bonusTasks: [
+      "Ek Görev: POT tam ortadayken (512) iki LED'in yaklaşık 127'de eşit yandığını gözlemle!"
+    ],
+    trap: "255 - parlaklik yerine 1023 - pot yazarsan ters PWM değeri taşar (mod 256) ve LED kırpışır!",
+    hint: "int ters = 255 - parlaklik; analogWrite(9, ters);",
+    starterCode: `// Deney 13 (Paralel): Çift PWM LED Ters Parlaklık
+const int potPin = A0;
+const int ledMavi = 10;
+const int ledTuruncu = 9;
+
+void setup() {
+  pinMode(ledMavi, OUTPUT);
+  pinMode(ledTuruncu, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // TODO: analogRead -> map(0,1023,0,255) -> analogWrite (normal & 255 - parlaklik)
+  delay(80);
+}`,
+    solutionCode: `// Deney 13 (Paralel): Çift PWM LED Ters Parlaklık
+const int potPin = A0;
+const int ledMavi = 10;
+const int ledTuruncu = 9;
+
+void setup() {
+  pinMode(ledMavi, OUTPUT);
+  pinMode(ledTuruncu, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int pot = analogRead(potPin);
+  int parlaklik = map(pot, 0, 1023, 0, 255);
+  int ters = 255 - parlaklik;
+
+  analogWrite(ledMavi, parlaklik);
+  analogWrite(ledTuruncu, ters);
+
+  Serial.print("Mavi=");
+  Serial.print(parlaklik);
+  Serial.print(" Turuncu=");
+  Serial.println(ters);
+  delay(80);
+}`,
+    checks: [
+      { label: "analogRead(...) ile POT okuma", pattern: "analogRead\\s*\\(" },
+      { label: "map(..., 0, 1023, 0, 255) dönüşümü", pattern: "map\\s*\\([^,]+,\\s*0\\s*,\\s*1023\\s*,\\s*0\\s*,\\s*255\\s*\\)" },
+      { label: "Ters PWM hesabı: 255 - ...", pattern: "255\\s*-\\s*\\w+" },
+      { label: "İki farklı analogWrite(...) çıkışı", pattern: "analogWrite\\s*\\([\\s\\S]*analogWrite\\s*\\(" }
+    ]
+  },
+
+  {
+    id: "exp14",
+    num: 14,
+    badge: "🔥 Paralel · Deney 8 (Bariyer)",
+    isFinal: true,
+    title: "Akıllı Otopark Bariyeri (POT + Servo 0°–90° + LED)",
+    pins: [
+      "Pin 2 → Bariyer Servo1 (0° Kapalı · 90° Açık)",
+      "Pin A0 → Kontrol POT (0–1023)",
+      "Pin 4 → Kırmızı LED (<60°) · Pin 6 → Yeşil LED (≥60°)"
+    ],
+    hardware: {
+      pot: { pin: 14, label: "Bariyer POT (A0 · 0–1023)" },
+      servo: { pin: 2, label: "Bariyer Servo (Pin 2)" },
+      leds: [
+        { pin: 4, label: "Kapalı (<60°)", color: "#ef4444" },
+        { pin: 6, label: "Açık (≥60°)", color: "#22c55e" }
+      ],
+      serial: true
+    },
+    goal: "Servo bariyerini POT ile 0°–90° aralığında sür. Açı 60° ve üstündeyse Yeşil LED (Pin 6), altındaysa Kırmızı LED (Pin 4) yansın ve durumu Seri Monitöre bas.",
+    steps: [
+      "#include <Servo.h> ve Servo bariyer; tanımla.",
+      "setup() içinde bariyer.attach(2), pinMode(4, OUTPUT), pinMode(6, OUTPUT) ve Serial.begin(9600) yaz.",
+      "aci = map(analogRead(A0), 0, 1023, 0, 90); bariyer.write(aci);",
+      "if (aci >= 60) Yeşil HIGH / Kırmızı LOW, else Kırmızı HIGH / Yeşil LOW."
+    ],
+    bonusTasks: [
+      "Ek Görev: Açı 85° üstündeyken Seri Monitöre 'TAM ACIK' yazdır!"
+    ],
+    trap: "Bariyer 0°–90° çalışacağı için map(..., 0, 1023, 0, 180) yazarsan motor mekanik sınırı zorlar; üst sınır 90 olmalı!",
+    hint: "int aci = map(analogRead(A0), 0, 1023, 0, 90); bariyer.write(aci);",
+    starterCode: `// Deney 14 (Paralel): Akıllı Otopark Bariyeri (0° - 90°)
+#include <Servo.h>
+Servo bariyer;
+const int ledKirmizi = 4;
+const int ledYesil = 6;
+
+void setup() {
+  // TODO: attach(2), pinMode, Serial.begin
+}
+
+void loop() {
+  // TODO: map(0,1023,0,90) -> write -> aci >= 60 LED kontrolü
+  delay(80);
+}`,
+    solutionCode: `// Deney 14 (Paralel): Akıllı Otopark Bariyeri (0° - 90°)
+#include <Servo.h>
+Servo bariyer;
+const int ledKirmizi = 4;
+const int ledYesil = 6;
+
+void setup() {
+  bariyer.attach(2);
+  pinMode(ledKirmizi, OUTPUT);
+  pinMode(ledYesil, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int aci = map(analogRead(A0), 0, 1023, 0, 90);
+  bariyer.write(aci);
+  Serial.print("Bariyer Aci=");
+  Serial.println(aci);
+
+  if (aci >= 60) {
+    digitalWrite(ledYesil, HIGH);
+    digitalWrite(ledKirmizi, LOW);
+  } else {
+    digitalWrite(ledYesil, LOW);
+    digitalWrite(ledKirmizi, HIGH);
+  }
+  delay(80);
+}`,
+    checks: [
+      { label: "#include <Servo.h> ve attach(2)", pattern: "#include\\s*<Servo\\.h>[\\s\\S]*\\.attach\\s*\\(\\s*2\\s*\\)" },
+      { label: "map(..., 0, 1023, 0, 90) ile 0°–90° sınırlama", pattern: "map\\s*\\([^,]+,\\s*0\\s*,\\s*1023\\s*,\\s*0\\s*,\\s*90\\s*\\)" },
+      { label: "write(...) ile servo açı komutu", pattern: "\\.write\\s*\\(" },
+      { label: "aci >= 60 koşuluyla Yeşil/Kırmızı LED kontrolü", pattern: "if\\s*\\([^)]*>=\\s*60" }
+    ]
+  },
+
+  {
+    id: "exp15",
+    num: 15,
+    badge: "🔥 Paralel · Deney 9 (Sera)",
+    isFinal: true,
+    title: "Akıllı Sera İklim Kontrolü (DHT11 + Fan/Sulama + Alarm)",
+    pins: [
+      "Pin 2 → DHT11 Sensörü",
+      "Pin 4 → Fan LED (Sıcaklık ≥28°C)",
+      "Pin 5 → Sulama LED (Nem < %40)",
+      "Pin 10 → Alarm Düdük"
+    ],
+    hardware: {
+      dht11: { pin: 2, label: "Sera DHT11 (Pin 2)" },
+      leds: [
+        { pin: 4, label: "Fan (≥28°C)", color: "#ef4444" },
+        { pin: 5, label: "Sulama (<%40)", color: "#38bdf8" }
+      ],
+      buzzer: { pin: 10, label: "Sera Alarm (Pin 10)" },
+      serial: true
+    },
+    goal: "Sera sıcaklığı ≥ 28°C ise Fan LED (Pin 4) yanıp Pin 10 düdüğü 700 Hz kısa ötsün; nem < %40 ise Sulama LED (Pin 5) yansın. Her 2 saniyede bir değerleri Seri Monitöre bas.",
+    steps: [
+      "DHT11.read(DHT11PIN); çağrısını loop() başında yap.",
+      "Sıcaklık >= 28 ise digitalWrite(4, HIGH) ve tone(10, 700, 300); else LOW.",
+      "Nem < 40 ise digitalWrite(5, HIGH); else LOW.",
+      "Seri Monitörde hem sıcaklık hem nemi bas ve delay(2000) ekle."
+    ],
+    bonusTasks: [
+      "Ek Görev: Hem Fan hem Sulama aynı anda aktifse Seri Monitöre 'KRITIK SERA!' yazdır."
+    ],
+    trap: "İki koşulu if / else if ile yazarsan aynı anda hem sıcak hem kuru olduğunda sulama devreye girmez! İki ayrı bağımsız if bloğu gerekir.",
+    hint: "if (sicaklik >= 28) { ... } ve ardından ayrı bir if (nem < 40) { ... } yaz.",
+    starterCode: `// Deney 15 (Paralel): Akıllı Sera İklim Kontrolü
+#include <dht11.h>
+#define DHT11PIN 2
+dht11 DHT11;
+const int fanLed = 4;
+const int sulamaLed = 5;
+const int dudukPin = 10;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(fanLed, OUTPUT);
+  pinMode(sulamaLed, OUTPUT);
+  pinMode(dudukPin, OUTPUT);
+}
+
+void loop() {
+  // TODO: DHT11.read -> bağımsız if (sicaklik >= 28) ve if (nem < 40) -> delay(2000)
+}`,
+    solutionCode: `// Deney 15 (Paralel): Akıllı Sera İklim Kontrolü
+#include <dht11.h>
+#define DHT11PIN 2
+dht11 DHT11;
+const int fanLed = 4;
+const int sulamaLed = 5;
+const int dudukPin = 10;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(fanLed, OUTPUT);
+  pinMode(sulamaLed, OUTPUT);
+  pinMode(dudukPin, OUTPUT);
+}
+
+void loop() {
+  int chk = DHT11.read(DHT11PIN);
+  float sicaklik = (float)DHT11.temperature;
+  float nem = (float)DHT11.humidity;
+
+  Serial.print("T=");
+  Serial.print(sicaklik);
+  Serial.print(" H=");
+  Serial.println(nem);
+
+  if (sicaklik >= 28) {
+    digitalWrite(fanLed, HIGH);
+    tone(dudukPin, 700, 300);
+  } else {
+    digitalWrite(fanLed, LOW);
+  }
+
+  if (nem < 40) {
+    digitalWrite(sulamaLed, HIGH);
+  } else {
+    digitalWrite(sulamaLed, LOW);
+  }
+  delay(2000);
+}`,
+    checks: [
+      { label: "DHT11.read(DHT11PIN) çağrısı", pattern: "DHT11\\.read\\s*\\(\\s*(DHT11PIN|2)\\s*\\)" },
+      { label: "Sıcaklık >= 28 fan + tone() alarmı", pattern: "if\\s*\\([^)]*>=\\s*28[\\s\\S]*tone\\s*\\(" },
+      { label: "Bağımsız nem < 40 sulama koşulu", pattern: "if\\s*\\([^)]*<\\s*40" },
+      { label: "delay(2000) okuma aralığı", pattern: "delay\\s*\\(\\s*2000\\s*\\)" }
+    ]
+  },
+
+  {
+    id: "exp16",
+    num: 16,
+    badge: "🔥 Paralel · Deney 8+10 (Kapı)",
+    isFinal: true,
+    title: "Otomatik Sensörlü Kapı (HC-SR04 + Servo Motor)",
+    pins: [
+      "Pin 11 → TRIG · Pin 12 → ECHO",
+      "Pin 2 → Kapı Servo (0° Kapalı · 90° Açık)",
+      "Pin 4 → Kırmızı LED · Pin 6 → Yeşil LED"
+    ],
+    hardware: {
+      hcsr04: { trigPin: 11, echoPin: 12, label: "Kapı HC-SR04 (TRIG:11 · ECHO:12)" },
+      servo: { pin: 2, label: "Kapı Servo (Pin 2)" },
+      leds: [
+        { pin: 4, label: "Kapalı (≥15 cm)", color: "#ef4444" },
+        { pin: 6, label: "Açık (<15 cm)", color: "#22c55e" }
+      ],
+      serial: true
+    },
+    goal: "Sınavda en sevilen birleşik senaryo! HC-SR04 ile mesafeyi ölç; biri 15 cm'den yakınsa kapı servosunu 90° açıp Yeşil LED'i yak, uzaklaşınca 0° kapatıp Kırmızı LED'i yak.",
+    steps: [
+      "#include <Servo.h> ekleyip setup() içinde kapi.attach(2), trigPin OUTPUT, echoPin INPUT tanımla.",
+      "2 µs LOW → 10 µs HIGH → LOW tetik darbesiyle pulseIn(echoPin, HIGH) ölç.",
+      "uzaklik = (sure / 2) / 29.2; hesaplayıp Seri Monitöre bas.",
+      "if (uzaklik < 15) ise kapi.write(90) + Yeşil HIGH, else kapi.write(0) + Kırmızı HIGH."
+    ],
+    bonusTasks: [
+      "Ek Görev: Sağdaki mesafe sürgüsünü 10 cm ve 40 cm'ye çekip kapı açılıp kapanmasını test et!"
+    ],
+    trap: "TRIG ve ECHO yönleri ters yazılır veya (sure / 2) unutulursa kapı ya hiç açılmaz ya da yanlış mesafede açılır!",
+    hint: "if (uzaklik > 0 && uzaklik < 15) { kapi.write(90); ... } else { kapi.write(0); ... }",
+    starterCode: `// Deney 16 (Paralel): Otomatik Sensörlü Kapı (HC-SR04 + Servo)
+#include <Servo.h>
+Servo kapi;
+const int trigPin = 11;
+const int echoPin = 12;
+const int ledKirmizi = 4;
+const int ledYesil = 6;
+
+void setup() {
+  // TODO: attach(2), pinMode, Serial.begin
+}
+
+void loop() {
+  // TODO: TRIG darbesi -> pulseIn -> (sure/2)/29.2 -> uzaklik < 15 kapıyı 90° aç
+  delay(200);
+}`,
+    solutionCode: `// Deney 16 (Paralel): Otomatik Sensörlü Kapı (HC-SR04 + Servo)
+#include <Servo.h>
+Servo kapi;
+const int trigPin = 11;
+const int echoPin = 12;
+const int ledKirmizi = 4;
+const int ledYesil = 6;
+
+void setup() {
+  kapi.attach(2);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(ledKirmizi, OUTPUT);
+  pinMode(ledYesil, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH); delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long sure = pulseIn(echoPin, HIGH);
+  long uzaklik = (sure / 2) / 29.2;
+  Serial.println(uzaklik);
+
+  if (uzaklik > 0 && uzaklik < 15) {
+    kapi.write(90);
+    digitalWrite(ledYesil, HIGH);
+    digitalWrite(ledKirmizi, LOW);
+  } else {
+    kapi.write(0);
+    digitalWrite(ledYesil, LOW);
+    digitalWrite(ledKirmizi, HIGH);
+  }
+  delay(200);
+}`,
+    checks: [
+      { label: "#include <Servo.h> ve attach(2)", pattern: "#include\\s*<Servo\\.h>[\\s\\S]*\\.attach\\s*\\(\\s*2\\s*\\)" },
+      { label: "TRIG 2µs/10µs + pulseIn(echoPin, HIGH)", pattern: "delayMicroseconds\\s*\\(\\s*10\\s*\\)[\\s\\S]*pulseIn\\s*\\(\\s*(echoPin|12)\\s*,\\s*HIGH\\s*\\)" },
+      { label: "(sure / 2) / 29.2 veya / 58.2 formülü", pattern: "/\\s*29\\.2|/\\s*58\\.2" },
+      { label: "< 15 koşulunda write(90) ve else write(0)", pattern: "write\\s*\\(\\s*90\\s*\\)[\\s\\S]*write\\s*\\(\\s*0\\s*\\)" }
+    ]
+  },
+
+  {
+    id: "exp17",
+    num: 17,
+    badge: "🔥 Paralel · Deney 11 (Modüler Park)",
+    isFinal: true,
+    title: "Modüler 3 Kademeli Park Sistemi (mesafeOlc() + uyar())",
+    pins: [
+      "Pin 3 → TRIG · Pin 4 → ECHO · Pin 5 → Düdük",
+      "Pin 6 → Kırmızı (<12cm) · Pin 7 → Sarı (12–25cm) · Pin 8 → Yeşil (>25cm)"
+    ],
+    hardware: {
+      hcsr04: { trigPin: 3, echoPin: 4, label: "Park HC-SR04 (TRIG:3 · ECHO:4)" },
+      buzzer: { pin: 5, label: "Uyarı Düdük (Pin 5)" },
+      leds: [
+        { pin: 6, label: "Kritik (<12 cm)", color: "#ef4444" },
+        { pin: 7, label: "Dikkat (12–25 cm)", color: "#facc15" },
+        { pin: 8, label: "Güvenli (>25 cm)", color: "#22c55e" }
+      ],
+      serial: true
+    },
+    goal: "Park sensörünü iki temiz fonksiyonla yaz: int mesafeOlc() cm döndürsün, void uyar(int cm) ise 3 kademede hem doğru LED'i yaksın hem uygun hızda bip/noTone kontrolü yapsın!",
+    steps: [
+      "int mesafeOlc() fonksiyonunda sure / 58.2 hesaplayıp return et.",
+      "void uyar(int cm) içinde <12 Kırmızı + tone(5, 900), <=25 Sarı + tone(5, 500), >25 Yeşil + noTone(5).",
+      "loop() yalnız int cm = mesafeOlc(); Serial.println(cm); uyar(cm); çağırsın."
+    ],
+    bonusTasks: [
+      "Ek Görev: 6 cm altında sürekli alarm için delay(100) yerine noTone() çağırmadan devam et."
+    ],
+    trap: "Önceki adımda yanan LED'i diğer kademelerde LOW yapmazsan 3 LED aynı anda yanık kalır!",
+    hint: "Her else if bloğunda 3 LED'in üçüne de HIGH/LOW değeri ata.",
+    starterCode: `// Deney 17 (Paralel): Modüler 3 Kademeli Park Sistemi
+const int trigPin = 3;
+const int echoPin = 4;
+const int dudukPin = 5;
+const int ledK = 6, ledS = 7, ledY = 8;
+
+void setup() {
+  pinMode(trigPin, OUTPUT); pinMode(echoPin, INPUT); pinMode(dudukPin, OUTPUT);
+  pinMode(ledK, OUTPUT); pinMode(ledS, OUTPUT); pinMode(ledY, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int cm = mesafeOlc();
+  Serial.println(cm);
+  uyar(cm);
+}
+
+int mesafeOlc() {
+  // TODO
+  return 0;
+}
+
+void uyar(int cm) {
+  // TODO
+}`,
+    solutionCode: `// Deney 17 (Paralel): Modüler 3 Kademeli Park Sistemi
+const int trigPin = 3;
+const int echoPin = 4;
+const int dudukPin = 5;
+const int ledK = 6, ledS = 7, ledY = 8;
+
+void setup() {
+  pinMode(trigPin, OUTPUT); pinMode(echoPin, INPUT); pinMode(dudukPin, OUTPUT);
+  pinMode(ledK, OUTPUT); pinMode(ledS, OUTPUT); pinMode(ledY, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int cm = mesafeOlc();
+  Serial.println(cm);
+  uyar(cm);
+}
+
+int mesafeOlc() {
+  digitalWrite(trigPin, LOW);  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH); delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  long sure = pulseIn(echoPin, HIGH);
+  return sure / 58.2;
+}
+
+void uyar(int cm) {
+  if (cm < 12) {
+    digitalWrite(ledK, HIGH); digitalWrite(ledS, LOW); digitalWrite(ledY, LOW);
+    tone(dudukPin, 900); delay(120); noTone(dudukPin); delay(120);
+  } else if (cm <= 25) {
+    digitalWrite(ledK, LOW); digitalWrite(ledS, HIGH); digitalWrite(ledY, LOW);
+    tone(dudukPin, 500); delay(300); noTone(dudukPin); delay(300);
+  } else {
+    digitalWrite(ledK, LOW); digitalWrite(ledS, LOW); digitalWrite(ledY, HIGH);
+    noTone(dudukPin); delay(200);
+  }
+}`,
+    checks: [
+      { label: "int mesafeOlc() fonksiyonu ve return", pattern: "int\\s+mesafeOlc\\s*\\(\\s*\\)[\\s\\S]*return\\s+" },
+      { label: "sure / 58.2 veya / 29.2 mesafe hesabı", pattern: "/\\s*58\\.2|/\\s*29\\.2" },
+      { label: "void uyar(int ...) + tone() + noTone()", pattern: "void\\s+uyar\\s*\\(\\s*int[\\s\\S]*tone\\s*\\([\\s\\S]*noTone\\s*\\(" },
+      { label: "loop() içinde mesafeOlc() ve uyar(cm) çağrısı", pattern: "mesafeOlc\\s*\\(\\s*\\)[\\s\\S]*uyar\\s*\\(" }
+    ]
+  },
+
+  {
+    id: "exp18",
+    num: 18,
+    badge: "🔥 Paralel · Deney 9+12 (LCD+DHT)",
+    isFinal: true,
+    title: "16×2 LCD Termometre & Eşik Alarm Ekranı",
+    pins: [
+      "Pin 2–7 → 16×2 LCD (RS=2, E=3, D4..D7=4..7)",
+      "Pin 8 → DHT11 Sıcaklık & Nem Sensörü"
+    ],
+    hardware: {
+      lcd: { pins: [2, 3, 4, 5, 6, 7], label: "16×2 LCD (RS=2, E=3, D4..D7=4..7)" },
+      dht11: { pin: 8, label: "DHT11 Sensörü (Pin 8)" },
+      serial: true
+    },
+    goal: "LCD ve DHT11 birleşik final senaryosu! 1. satıra sıcaklığı (0, 0), 2. satıra nemi (0, 1) yazdır; sıcaklık > 30°C ise 2. satıra 'YUKSEK SICAKLIK!' uyarısı bas.",
+    steps: [
+      "#include <LiquidCrystal.h> ve #include <dht11.h> dahil et (DHT11PIN 8 — LCD pinleriyle çakışmasın!).",
+      "setup() içinde lcd.begin(16, 2) ve Serial.begin(9600) çağır.",
+      "loop() içinde DHT11.read(DHT11PIN); ardından lcd.clear(); yap.",
+      "lcd.setCursor(0, 0) ile sıcaklık; lcd.setCursor(0, 1) ile nem veya >30°C ise uyarı yaz, delay(2000) bekle."
+    ],
+    bonusTasks: [
+      "Ek Görev: DHT11 sürgüsünü 33°C'ye çıkarıp LCD 2. satırında alarm yazısını gör!"
+    ],
+    trap: "DHT11'i Pin 2'ye bağlarsan LCD'nin RS (Pin 2) piniyle ÇAKIŞIR! Bu yüzden DHT11PIN 8 olarak seçildi.",
+    hint: "if (t > 30) lcd.print(\"YUKSEK SICAKLIK\"); else { lcd.print(\"Nem: %\"); lcd.print(h); }",
+    starterCode: `// Deney 18 (Paralel): 16×2 LCD + DHT11 Termometre Ekranı
+#include <LiquidCrystal.h>
+#include <dht11.h>
+#define DHT11PIN 8
+LiquidCrystal lcd(2, 3, 4, 5, 6, 7);
+dht11 DHT11;
+
+void setup() {
+  // TODO: lcd.begin(16, 2) ve Serial.begin(9600)
+}
+
+void loop() {
+  // TODO: DHT11.read -> lcd.clear -> (0,0) Sicaklik -> (0,1) Nem veya ALARM -> delay(2000)
+}`,
+    solutionCode: `// Deney 18 (Paralel): 16×2 LCD + DHT11 Termometre Ekranı
+#include <LiquidCrystal.h>
+#include <dht11.h>
+#define DHT11PIN 8
+LiquidCrystal lcd(2, 3, 4, 5, 6, 7);
+dht11 DHT11;
+
+void setup() {
+  lcd.begin(16, 2);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int chk = DHT11.read(DHT11PIN);
+  float t = (float)DHT11.temperature;
+  float h = (float)DHT11.humidity;
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Sicaklik: ");
+  lcd.print(t);
+
+  lcd.setCursor(0, 1);
+  if (t > 30) {
+    lcd.print("YUKSEK SICAKLIK!");
+  } else {
+    lcd.print("Nem: %");
+    lcd.print(h);
+  }
+  delay(2000);
+}`,
+    checks: [
+      { label: "LiquidCrystal(2, 3, 4, 5, 6, 7) ve DHT11PIN 8 (çakışmasız)", pattern: "LiquidCrystal\\s+lcd\\s*\\(\\s*2\\s*,\\s*3\\s*,\\s*4\\s*,\\s*5\\s*,\\s*6\\s*,\\s*7\\s*\\)[\\s\\S]*#define\\s+DHT11PIN\\s+8|#define\\s+DHT11PIN\\s+8[\\s\\S]*LiquidCrystal\\s+lcd\\s*\\(\\s*2\\s*,\\s*3\\s*,\\s*4\\s*,\\s*5\\s*,\\s*6\\s*,\\s*7\\s*\\)" },
+      { label: "DHT11.read(DHT11PIN) okuması", pattern: "DHT11\\.read\\s*\\(\\s*(DHT11PIN|8)\\s*\\)" },
+      { label: "lcd.clear() + (0, 0) + (0, 1)", pattern: "lcd\\.clear\\s*\\(\\s*\\)[\\s\\S]*setCursor\\s*\\(\\s*0\\s*,\\s*0\\s*\\)[\\s\\S]*setCursor\\s*\\(\\s*0\\s*,\\s*1\\s*\\)" },
+      { label: "Sıcaklık > 30 uyarı koşulu", pattern: "if\\s*\\([^)]*>\\s*30" }
     ]
   }
 ];

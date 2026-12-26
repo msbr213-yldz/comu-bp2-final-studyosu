@@ -721,19 +721,19 @@
         ${
           c.id === "gomulu"
             ? `<div class="arduino-lab-cta-row">
-                 <a href="arduino_lab.html" class="arduino-lab-cta">🔌 dnyARDUINO v4 Sanal Lab'ı Aç · Deney 1–12 Canlı Simülatör →</a>
+                 <a href="arduino_lab.html" class="arduino-lab-cta">🔌 dnyARDUINO v4 Sanal Lab'ı Aç · Deney 1–18 Canlı Simülatör →</a>
                </div>`
             : c.id === "ip2"
             ? `<div class="arduino-lab-cta-row">
-                 <a href="ip2_lab.html" class="arduino-lab-cta">🌐 IP2 (Laravel & Canlı JS) Sanal Lab'ı Aç · Deney 1–11 →</a>
+                 <a href="ip2_lab.html" class="arduino-lab-cta">🌐 IP2 (Laravel & Canlı JS) Sanal Lab'ı Aç · Deney 1–16 →</a>
                </div>`
             : c.id === "oop1"
             ? `<div class="arduino-lab-cta-row">
-                 <a href="oop_lab.html" class="arduino-lab-cta">☕ OOP I (Java) Sanal Deney Lab'ı Aç · Deney 1–11 Canlı JVM →</a>
+                 <a href="oop_lab.html" class="arduino-lab-cta">☕ OOP I (Java) Sanal Deney Lab'ı Aç · Deney 1–16 Canlı JVM →</a>
                </div>`
             : c.id === "vt1"
             ? `<div class="arduino-lab-cta-row">
-                 <a href="vt_lab.html" class="arduino-lab-cta">🗄️ VT I (MySQL & 3NF) Sanal Lab'ı Aç · Deney 1–10 Canlı SQL →</a>
+                 <a href="vt_lab.html" class="arduino-lab-cta">🗄️ VT I (MySQL & 3NF) Sanal Lab'ı Aç · Deney 1–15 Canlı SQL →</a>
                </div>`
             : ""
         }
