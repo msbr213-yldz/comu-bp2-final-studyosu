@@ -362,57 +362,61 @@ ORDER BY maas DESC;`,
   {
     id: "vt-exp-05",
     num: 5,
-    fileName: "deney05_group_having.sql",
-    title: "📘 Bonus (2. Dönem): GROUP BY & HAVING SUM > 500.000",
-    shortTitle: "📘 GROUP BY (2. Dönem)",
-    weekTag: "2. Dönem · Bonus",
-    examWeight: "BU FİNALDE MUAF",
-    isFinalCore: false,
-    tablesHint: ["satis (satis_id, personel_id, satis_tutari, durum)"],
-    goal: "Murat Sarı'nın kapsamlı 20 puanlık final provası sorusunu çöz: satışları personel_id'ye göre grupla ve toplam satış tutarı 500.000'den büyük personelleri getir.",
+    fileName: "deney05_like_aralik_distinct.sql",
+    title: "LIKE, Aralık (>= / <=), IN & DISTINCT ile Çoklu Filtreleme",
+    shortTitle: "LIKE, IN & DISTINCT",
+    weekTag: "H6 · Filtreleme",
+    examWeight: "Çok Yüksek",
+    isFinalCore: true,
+    tablesHint: ["ders (ders_kodu, ders_adi, akts, bolum_id)", "musteri (musteri_id, ad_soyad, sehir)"],
+    goal: "Bu dönemki VT I müfredatına birebir uygun filtreleme provası: LIKE kalıp araması, sayısal aralık (>= / <=), DISTINCT tekil değerler ve IN küme filtresini canlı çalıştır!",
     steps: [
-      "satis tablosundan personel_id ve SUM(satis_tutari) AS toplam_satis seç.",
-      "GROUP BY personel_id ile satırları personele göre grupla.",
-      "HAVING SUM(satis_tutari) > 500000 koşuluyla grupları süz ve ORDER BY toplam_satis DESC ile sırala."
+      "ders tablosundan ders_kodu, ders_adi, akts sütunlarını seç.",
+      "WHERE akts >= 3 AND akts <= 6 AND ders_adi LIKE '%Program%' ile süz.",
+      "ORDER BY akts DESC ile sırala (2 ders dönmeli: OOP I ve IP2)."
     ],
-    trap: "Hoca Tuzağı (Final Provası): SUM/COUNT/AVG gibi toplulaştırma fonksiyonları ASLA WHERE içinde yazılmaz! WHERE gruplamadan ÖNCE tekil satırları (örn. durum = 'tamamlandi'), HAVING ise gruplamadan SONRA grupları (SUM > 500000) süzer.",
-    starterCode: `-- Deney 5: Final Provasi Soru 2 (20 Puan) — GROUP BY & HAVING
--- Hazir tablo: satis (satis_id, personel_id, satis_tutari, durum)
--- Toplam satis tutari 500000'den buyuk personelleri bul
+    trap: "Hoca Tuzağı: LIKE içinde '%' sıfır veya daha fazla karakteri, '_' ise tam 1 karakteri temsil eder. Ayrıca DISTINCT yalnızca tekrarlanan satırları tekilleştirir ve ORDER BY ile birlikte kullanılabilir.",
+    starterCode: `-- Deney 5: LIKE, Sayisal Aralik (>= / <=), IN & DISTINCT
+-- Hazir tablolar: ders, musteri
+-- 1) akts >= 3 AND akts <= 6 AND ders_adi LIKE '%Program%'
 
 `,
-    basicCode: `SELECT personel_id, SUM(satis_tutari) AS toplam_satis
-FROM satis
-GROUP BY personel_id
-HAVING SUM(satis_tutari) > 500000
-ORDER BY toplam_satis DESC;`,
-    fullSolution: `SELECT personel_id,
-       COUNT(*) AS islem_sayisi,
-       SUM(satis_tutari) AS toplam_satis
-FROM satis
-WHERE durum = 'tamamlandi'
-GROUP BY personel_id
-HAVING SUM(satis_tutari) > 500000
-   AND COUNT(*) >= 2
-ORDER BY toplam_satis DESC;`,
-    hint: "Önce WHERE durum = 'tamamlandi' ile iptal edilmiş satışı ele (böylece personel 2'nin toplamı 410000'e düşüp elenir!), sonra HAVING içine AND COUNT(*) >= 2 ekle.",
+    basicCode: `SELECT ders_kodu, ders_adi, akts
+FROM ders
+WHERE akts >= 3 AND akts <= 6
+  AND ders_adi LIKE '%Program%'
+ORDER BY akts DESC;`,
+    fullSolution: `SELECT ders_kodu, ders_adi, akts
+FROM ders
+WHERE akts >= 3 AND akts <= 6
+  AND ders_adi LIKE '%Program%'
+ORDER BY akts DESC;
+
+SELECT DISTINCT sehir
+FROM musteri
+ORDER BY sehir;
+
+SELECT ad_soyad, sehir
+FROM musteri
+WHERE sehir IN ('Bursa', 'İzmir')
+ORDER BY musteri_id;`,
+    hint: "2. sorguda SELECT DISTINCT sehir FROM musteri ORDER BY sehir; kullan. 3. sorguda WHERE sehir IN ('Bursa', 'İzmir') yaz.",
     basicChecks: [
-      { label: "GROUP BY personel_id ve SUM(satis_tutari) yazılmalı", test: (code) => /GROUP\s+BY\s+personel_id/i.test(code) && /SUM\s*\(\s*satis_tutari\s*\)/i.test(code) },
-      { label: "HAVING SUM(satis_tutari) > 500000 kullanılmalı", test: (code) => /HAVING[\s\S]*SUM\s*\(\s*satis_tutari\s*\)\s*>\s*500000/i.test(code) },
-      { label: "Personel 1 (600000) sonuçta yer almalı", test: (code, res) => Boolean(res.lastResult) && res.lastResult.rows.some((r) => r.personel_id === 1 && Number(r.toplam_satis) === 600000) }
+      { label: "LIKE '%Program%' ve aralık (akts >= 3 AND akts <= 6) kullanılmalı", test: (code) => /LIKE\s+'%Program%'/i.test(code) && /akts\s*>=\s*3/i.test(code) && /akts\s*<=\s*6/i.test(code) },
+      { label: "2 ders (BLG-2107: 6 AKTS, BLG-2105: 5 AKTS) dönmeli", test: (code, res) => Boolean(res.results[0]) && res.results[0].rows.length === 2 && res.results[0].rows[0].ders_kodu === "BLG-2107" }
     ],
     extraTasks: [
       {
         id: "e1",
-        title: "Ek Görev 1: WHERE durum = 'tamamlandi' ile İptalleri Ele",
-        desc: "GROUP BY öncesine WHERE durum = 'tamamlandi' ekle — iptal edilen 200.000 TL düşünce Personel 2 elenmeli!",
-        test: (code, res) => /WHERE[\s\S]*durum\s*=\s*'tamamlandi'/i.test(code) && Boolean(res.lastResult) && !res.lastResult.rows.some((r) => r.personel_id === 2)
+        title: "Ek Görev 1: SELECT DISTINCT sehir (Tekil Şehirler)",
+        desc: "musteri tablosundaki 4 tekil şehri alfabetik listele.",
+        test: (code, res) => /SELECT\s+DISTINCT\s+sehir/i.test(code) && res.results.some((r) => r.rows.length === 4 && r.columns.includes("sehir"))
       },
       {
         id: "e2",
-        title: "Ek Görev 2: COUNT(*) AS islem_sayisi & HAVING COUNT(*) >= 2",
-        desc: "İşlem sayısını da seç ve en az 2 tamamlanmış satışı olanı getir (yalnız Personel 1 kalır!).",
-        test: (code, res) => /COUNT\s*\(\s*\*\s*\)/i.test(code) && /HAVING[\s\S]*COUNT\s*\(\s*\*\s*\)\s*>=\s*2/i.test(code) && Boolean(res.lastResult) && res.lastResult.rows.length === 1 && res.lastResult.rows[0].personel_id === 1
+        title: "Ek Görev 2: WHERE sehir IN ('Bursa', 'İzmir')",
+        desc: "IN küme filtresiyle Bursa ve İzmir'deki 3 müşteriyi (Ayşe, Mehmet, Fatma) getir.",
+        test: (code, res) => /sehir\s+IN\s*\(/i.test(code) && res.results.some((r) => r.rows.length === 3 && r.rows.some((x) => x.ad_soyad === "Fatma Kaya"))
       }
     ]
   },
@@ -427,7 +431,7 @@ ORDER BY toplam_satis DESC;`,
     examWeight: "Çok Yüksek",
     isFinalCore: true,
     tablesHint: ["ogrenci (ogrenci_id, ad_soyad, bolum_id)", "bolum (bolum_id, bolum_adi)", "kayit (ogrenci_id, ders_kodu, basari_notu)", "ders (ders_kodu, ders_adi)"],
-    goal: "18.12.2026 defterindeki Birleştirme (JOIN) konusuyla üniversite tablolarını eşleştir: öğrencilerin bölüm adlarını, aldıkları dersleri ve bölüm bazlı öğrenci sayılarını çıkar.",
+    goal: "18.12.2026 defterindeki Birleştirme (JOIN) konusuyla üniversite tablolarını eşleştir: öğrencilerin bölüm adlarını, aldıkları dersleri ve 4'lü bölüm filtreli JOIN raporunu çıkar.",
     steps: [
       "ogrenci o INNER JOIN bolum b ON o.bolum_id = b.bolum_id yaz.",
       "o.ad_soyad ve b.bolum_adi sütunlarını ORDER BY o.ogrenci_id ile listele."
@@ -449,12 +453,14 @@ INNER JOIN ders d ON k.ders_kodu = d.ders_kodu
 WHERE k.basari_notu >= 60
 ORDER BY k.basari_notu DESC;
 
-SELECT b.bolum_adi, COUNT(o.ogrenci_id) AS ogrenci_sayisi
-FROM bolum b
-INNER JOIN ogrenci o ON b.bolum_id = o.bolum_id
-GROUP BY b.bolum_adi
-ORDER BY ogrenci_sayisi DESC;`,
-    hint: "3 tabloyu zincirleme birleştirmek için arka arkaya iki INNER JOIN yaz: ogrenci → kayit → ders. Sonra ayrı bir SELECT ile bölüm başına öğrenci sayısını GROUP BY b.bolum_adi ile hesapla.",
+SELECT o.ad_soyad, b.bolum_adi, d.ders_adi, k.basari_notu
+FROM ogrenci o
+INNER JOIN bolum b ON o.bolum_id = b.bolum_id
+INNER JOIN kayit k ON o.ogrenci_id = k.ogrenci_id
+INNER JOIN ders d ON k.ders_kodu = d.ders_kodu
+WHERE b.bolum_adi = 'Bilgisayar Programcılığı'
+ORDER BY k.basari_notu DESC;`,
+    hint: "3 tabloyu zincirleme birleştirmek için arka arkaya iki INNER JOIN yaz: ogrenci → kayit → ders. Sonra ayrı bir SELECT ile 4 tabloyu birleştirip WHERE b.bolum_adi = 'Bilgisayar Programcılığı' ile filtrele.",
     basicChecks: [
       { label: "INNER JOIN ... ON eşleştirmesi kullanılmalı", test: (code) => /INNER\s+JOIN[\s\S]*\bON\b/i.test(code) },
       { label: "Birleşmiş sonuç satırları doğru dönmeli", test: (code, res) => Boolean(res.results[0]) && res.results[0].rows.length >= 4 }
@@ -468,9 +474,9 @@ ORDER BY ogrenci_sayisi DESC;`,
       },
       {
         id: "e2",
-        title: "Ek Görev 2: Bölüm Bazlı Öğrenci Sayısı (JOIN + GROUP BY)",
-        desc: "bolum + ogrenci birleştirip GROUP BY b.bolum_adi ile Bilgisayar Programcılığı = 3 sonucunu çıkar.",
-        test: (code, res) => /GROUP\s+BY\s+b\.bolum_adi/i.test(code) && res.results.some((r) => r.rows.some((x) => x.bolum_adi === "Bilgisayar Programcılığı" && Number(x.ogrenci_sayisi) === 3))
+        title: "Ek Görev 2: 4'lü JOIN (Bilgisayar Programcılığı Öğrencileri)",
+        desc: "ogrenci + bolum + kayit + ders birleştirip WHERE b.bolum_adi = 'Bilgisayar Programcılığı' ile 4 kaydı (ilk satır Elif Arslan 90) çıkar.",
+        test: (code, res) => (code.match(/INNER\s+JOIN/gi) || []).length >= 3 && res.results.some((r) => r.rows.length === 4 && r.columns.includes("bolum_adi") && r.rows[0].ad_soyad === "Elif Arslan" && Number(r.rows[0].basari_notu) === 90)
       }
     ]
   },
@@ -485,12 +491,12 @@ ORDER BY ogrenci_sayisi DESC;`,
     examWeight: "SINAVDA ÇOK SIK!",
     isFinalCore: true,
     tablesHint: ["musteri (musteri_id, ad_soyad, sehir)", "siparis (siparis_id, musteri_id, tutar, durum)"],
-    goal: "Murat Sarı'nın 20 puanlık klasik LEFT JOIN sorusunu ve VT2 0-siparişli müşteri raporunu canlı çalıştır: LEFT JOIN ... WHERE s.siparis_id IS NULL + COUNT(s.siparis_id)!",
+    goal: "Murat Sarı'nın 20 puanlık klasik LEFT JOIN sorusunu canlı çalıştır: LEFT JOIN ... WHERE s.siparis_id IS NULL + CASE WHEN sipariş durumu etiketi + NOT EXISTS!",
     steps: [
       "musteri m LEFT JOIN siparis s ON m.musteri_id = s.musteri_id yaz.",
       "WHERE s.siparis_id IS NULL ile hiç siparişi olmayan 2 müşteriyi (Fatma Kaya, Ozan Yıldız) yakala."
     ],
-    trap: "Hoca Tuzağı (Final Provası 20p): (1) INNER JOIN kullanırsan siparişi olmayan müşteriler baştan düşer! (2) Tüm müşterilerin sipariş sayısını sayarken COUNT(*) yazarsan 0 siparişli müşteriye bile '1' yazar — doğrusu COUNT(s.siparis_id) yazmaktır (NULL'ları saymaz, 0 verir)!",
+    trap: "Hoca Tuzağı (Final Provası 20p): (1) INNER JOIN kullanırsan siparişi olmayan müşteriler baştan düşer! (2) WHERE s.siparis_id = NULL ASLA çalışmaz; mutlaka IS NULL kullanmalısın!",
     starterCode: `-- Deney 7: Final Provasi (20 Puan) — Hic Siparis Vermeyen Musteriler
 -- Hazir tablolar: musteri (musteri_id, ad_soyad, sehir), siparis (siparis_id, musteri_id, tutar, durum)
 -- 1) LEFT JOIN + WHERE s.siparis_id IS NULL ile hic siparisi olmayanlari listele
@@ -505,18 +511,21 @@ FROM musteri m
 LEFT JOIN siparis s ON m.musteri_id = s.musteri_id
 WHERE s.siparis_id IS NULL;
 
-SELECT m.ad_soyad, COUNT(s.siparis_id) AS siparis_sayisi
+SELECT m.ad_soyad, m.sehir,
+  CASE
+    WHEN s.siparis_id IS NULL THEN 'Siparis Yok'
+    ELSE 'Siparis Var'
+  END AS siparis_durumu
 FROM musteri m
 LEFT JOIN siparis s ON m.musteri_id = s.musteri_id
-GROUP BY m.ad_soyad
-ORDER BY siparis_sayisi DESC;
+ORDER BY m.musteri_id;
 
 SELECT m.musteri_id, m.ad_soyad
 FROM musteri m
 WHERE NOT EXISTS (
   SELECT 1 FROM siparis s WHERE s.musteri_id = m.musteri_id
 );`,
-    hint: "2. sorguda COUNT(*) yerine COUNT(s.siparis_id) yaz ki Fatma Kaya ve Ozan Yıldız 0 çıksın! 3. sorguda WHERE NOT EXISTS (SELECT 1 FROM siparis s WHERE s.musteri_id = m.musteri_id) kullan.",
+    hint: "2. sorguda LEFT JOIN ile birlikte CASE WHEN s.siparis_id IS NULL THEN 'Siparis Yok' ELSE 'Siparis Var' END AS siparis_durumu yaz. 3. sorguda WHERE NOT EXISTS kullan.",
     basicChecks: [
       { label: "LEFT JOIN ve WHERE ... IS NULL kullanılmalı", test: (code) => /LEFT\s+JOIN/i.test(code) && /IS\s+NULL/i.test(code) },
       { label: "Hiç siparişi olmayan 2 müşteri (Fatma Kaya, Ozan Yıldız) dönmeli", test: (code, res) => res.results.some((r) => r.rows.length === 2 && r.rows.some((x) => x.ad_soyad === "Fatma Kaya") && r.rows.some((x) => x.ad_soyad === "Ozan Yıldız")) }
@@ -524,9 +533,9 @@ WHERE NOT EXISTS (
     extraTasks: [
       {
         id: "e1",
-        title: "Ek Görev 1: 0 Siparişlileri Kaybetmeyen COUNT(s.siparis_id)",
-        desc: "Tüm 5 müşteriyi sipariş sayısıyla listele; Ali Veli = 2, Fatma Kaya = 0, Ozan Yıldız = 0 olmalı (COUNT(*) tuzağına düşme!).",
-        test: (code, res) => /COUNT\s*\(\s*s\.siparis_id\s*\)/i.test(code) && res.results.some((r) => r.rows.length === 5 && r.rows.some((x) => x.ad_soyad === "Fatma Kaya" && Number(x.siparis_sayisi) === 0))
+        title: "Ek Görev 1: LEFT JOIN + CASE WHEN Sipariş Durumu",
+        desc: "Tüm müşterileri listele; Fatma Kaya ve Ozan Yıldız için 'Siparis Yok', diğerleri için 'Siparis Var' etiketi çıksın.",
+        test: (code, res) => /CASE/i.test(code) && /END\s+AS\s+siparis_durumu/i.test(code) && res.results.some((r) => r.rows.some((x) => x.ad_soyad === "Fatma Kaya" && x.siparis_durumu === "Siparis Yok") && r.rows.some((x) => x.ad_soyad === "Ali Veli" && x.siparis_durumu === "Siparis Var"))
       },
       {
         id: "e2",
@@ -547,7 +556,7 @@ WHERE NOT EXISTS (
     examWeight: "Yüksek",
     isFinalCore: true,
     tablesHint: ["personel (ad_soyad, maas)", "musteri (musteri_id, ad_soyad)", "siparis (musteri_id, tutar, durum)"],
-    goal: "Sorgu içinde sorgu (Subquery) ile şirket ortalaması üstündeki maaşları, tamamlanmış siparişi olan müşterileri ve yüksek cirolu müşteri raporunu yaz.",
+    goal: "Sorgu içinde sorgu (Subquery) ile şirket ortalaması üstündeki maaşları, tamamlanmış siparişi olan müşterileri ve ortalama üstü tamamlanan siparişleri listele.",
     steps: [
       "personel tablosundan maaşı şirket ortalamasından büyük olanları seç: WHERE maas > (SELECT AVG(maas) FROM personel).",
       "Sonucu ORDER BY maas DESC ile sırala (ortalama = 90.400; 3 personel gelmeli!)."
@@ -572,14 +581,13 @@ WHERE musteri_id IN (
   SELECT musteri_id FROM siparis WHERE durum = 'tamamlandi'
 );
 
-SELECT m.ad_soyad, SUM(s.tutar) AS toplam_tutar
-FROM musteri m
-INNER JOIN siparis s ON m.musteri_id = s.musteri_id
+SELECT m.ad_soyad, s.siparis_id, s.tutar
+FROM siparis s
+INNER JOIN musteri m ON s.musteri_id = m.musteri_id
 WHERE s.durum = 'tamamlandi'
-GROUP BY m.ad_soyad
-HAVING SUM(s.tutar) >= 5000
-ORDER BY toplam_tutar DESC;`,
-    hint: "2. sorguda IN (SELECT musteri_id FROM siparis WHERE durum = 'tamamlandi') kullan. 3. sorguda JOIN + WHERE durum='tamamlandi' + GROUP BY + HAVING SUM(s.tutar) >= 5000 yaz.",
+  AND s.tutar > (SELECT AVG(tutar) FROM siparis WHERE durum = 'tamamlandi')
+ORDER BY s.tutar DESC;`,
+    hint: "2. sorguda IN (SELECT musteri_id FROM siparis WHERE durum = 'tamamlandi') kullan. 3. sorguda JOIN + WHERE durum='tamamlandi' + s.tutar > (SELECT AVG(tutar) FROM siparis WHERE durum = 'tamamlandi') yaz.",
     basicChecks: [
       { label: "Alt sorgu (SELECT AVG(maas) FROM personel) kullanılmalı", test: (code) => /WHERE[\s\S]*maas\s*>\s*\(\s*SELECT\s+AVG\s*\(\s*maas\s*\)\s+FROM\s+personel\s*\)/i.test(code) },
       { label: "Ortalama (90.400) üstü 3 personel dönmeli (Selin, Derya, Burak)", test: (code, res) => Boolean(res.results[0]) && res.results[0].rows.length === 3 && res.results[0].rows[0].ad_soyad === "Selin Aydın" }
@@ -593,9 +601,9 @@ ORDER BY toplam_tutar DESC;`,
       },
       {
         id: "e2",
-        title: "Ek Görev 2: Müşteri Bazlı Ciro >= 5000 Raporu (Final Provası)",
-        desc: "Tamamlanmış siparişleri müşteri bazında topla; Ali Veli (7000) ve Ayşe Yılmaz (6500) azalan sıralı gelsin.",
-        test: (code, res) => /HAVING[\s\S]*SUM\s*\(\s*s\.tutar\s*\)\s*>=\s*5000/i.test(code) && res.results.some((r) => r.rows.length === 2 && Number(r.rows[0].toplam_tutar) === 7000)
+        title: "Ek Görev 2: Ortalama Üstü Tamamlanan Siparişler (JOIN + AVG Alt Sorgu)",
+        desc: "Tamamlanmış siparişlerin ortalamasından yüksek tutarlı siparişleri müşteri adıyla büyükten küçüğe sırala.",
+        test: (code, res) => /SELECT\s+AVG\s*\(\s*tutar\s*\)/i.test(code) && res.results.some((r) => r.columns.includes("tutar") && r.rows.length >= 1 && Number(r.rows[0].tutar) >= 4000)
       }
     ]
   },

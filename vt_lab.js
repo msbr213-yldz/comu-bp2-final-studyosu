@@ -926,7 +926,7 @@
     if (saved) state = Object.assign(state, saved);
   } catch { /* ignore */ }
   state.repeatCounts = state.repeatCounts || {};
-  const CRITICAL_NUMS = new Set([3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]); // Deney 5 (GROUP BY) muaf
+  const CRITICAL_NUMS = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
   const isCriticalExp = (e) => CRITICAL_NUMS.has(e.num);
   let criticalOnly = false;
   let activeDrillId = null;
