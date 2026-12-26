@@ -4,12 +4,16 @@
   const STORAGE_KEY = "comu_arduino_lab_v1";
   const experiments = window.ARDUINO_LAB_EXPERIMENTS || [];
 
-  // Persistent state (saved user code + completed experiments)
-  let saved = { activeId: "exp1", codeByExp: {}, doneByExp: {}, speed: 1, muted: false };
+  // Persistent state (saved user code + completed experiments + critical repeat counts)
+  let saved = { activeId: "exp1", codeByExp: {}, doneByExp: {}, repeatCounts: {}, speed: 1, muted: false };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) saved = Object.assign(saved, JSON.parse(raw));
   } catch (_) {}
+  saved.repeatCounts = saved.repeatCounts || {};
+  let criticalOnly = false;
+  let activeDrillId = null;
+  const isCriticalExp = (e) => e.num >= 7;
 
   function persist() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
@@ -989,22 +993,42 @@
   // =========================================================================
   function renderProgress() {
     const done = experiments.filter((e) => saved.doneByExp[e.id]).length;
+    const totalRepeats = Object.values(saved.repeatCounts || {}).reduce((s, n) => s + (Number(n) || 0), 0);
     el.labDoneCount.textContent = `${done} / ${experiments.length}`;
+    const repEl = document.getElementById("labRepeatCount");
+    if (repEl) repEl.textContent = String(totalRepeats);
     el.labProgressFill.style.width = `${Math.round((done / experiments.length) * 100)}%`;
+  }
+
+  function updateDrillBanner() {
+    const banner = document.getElementById("drillBanner");
+    if (!banner) return;
+    const active = getActiveExp();
+    if (activeDrillId === active.id) {
+      const cnt = saved.repeatCounts[active.id] || 0;
+      banner.textContent = `🔁 TEKRAR TURU AKTİF · Hedef: Şablondan sıfırdan yazıp tüm rubrik kontrollerini geç · Mevcut tekrar: ×${cnt}`;
+      banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
+    }
   }
 
   function renderRail() {
     const active = getActiveExp();
-    el.expList.innerHTML = experiments
+    const shown = criticalOnly ? experiments.filter(isCriticalExp) : experiments;
+    el.expList.innerHTML = shown
       .map((e) => {
         const isDone = Boolean(saved.doneByExp[e.id]);
         const isActive = e.id === active.id;
+        const crit = isCriticalExp(e);
+        const rc = saved.repeatCounts[e.id] || 0;
+        const repBadge = rc > 0 ? `<span class="repeat-chip">🔁×${rc}</span>` : "";
         return `
           <button type="button" class="exp-item ${isActive ? "active" : ""} ${isDone ? "done" : ""} ${e.isFinal ? "final" : ""}" data-exp-id="${e.id}">
             <span class="exp-num">${isDone ? "✓" : e.num}</span>
             <div class="exp-meta">
-              <div class="exp-name">Deney ${e.num}: ${esc(e.title)}</div>
-              <div class="exp-tag">${esc(e.badge)}</div>
+              <div class="exp-name">${crit ? "🔥 " : ""}Deney ${e.num}: ${esc(e.title)}</div>
+              <div class="exp-tag">${esc(e.badge)}${repBadge}</div>
             </div>
           </button>`;
       })
@@ -1013,11 +1037,14 @@
     el.expList.querySelectorAll(".exp-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         stopSimulation("● HAZIR", "idle");
+        activeDrillId = null;
         saved.activeId = btn.dataset.expId;
         persist();
         renderActiveExperiment();
+        updateDrillBanner();
       });
     });
+    updateDrillBanner();
   }
 
   function renderBrief(exp) {
@@ -1417,8 +1444,18 @@
     });
 
     const allOk = passed === exp.checks.length;
+    let drillMsg = "";
     if (allOk) {
       saved.doneByExp[exp.id] = true;
+      if (activeDrillId === exp.id) {
+        saved.repeatCounts[exp.id] = (saved.repeatCounts[exp.id] || 0) + 1;
+        const n = saved.repeatCounts[exp.id];
+        activeDrillId = null;
+        drillMsg = `<div class="rubric-row pass"><span>🏆</span><span><strong>Tekrar #${n} tamamlandı!</strong> İstersen '🎲 Sıradaki Kritik' ile diğer kritik deneye geç.</span></div>`;
+        el.consoleBadge.className = "console-badge ok";
+        el.consoleBadge.textContent = `Tekrar #${n} ✓`;
+        el.ideConsoleBody.innerHTML = `<div class="c-line ok">🏆 Tekrar #${n} tamamlandı! İstersen '🎲 Sıradaki Kritik' ile diğer kritik deneye geç.</div>`;
+      }
       persist();
       renderProgress();
       renderRail();
@@ -1429,6 +1466,7 @@
         <span>${allOk ? "🎉 Tebrikler! Deney " + exp.num + " sınav rubriğinden tam puan aldı!" : "📋 Sınav Rubriği Kontrolü"}</span>
         <span>${passed} / ${exp.checks.length}</span>
       </div>
+      ${drillMsg}
       ${rows.join("")}
     `;
     el.rubricBox.classList.remove("hidden");
@@ -1561,6 +1599,51 @@
     persist();
     updateMuteUI();
   });
+
+  // Critical Repeat Drill Camp Controls
+  const critBtn = document.getElementById("criticalFilterBtn");
+  if (critBtn) {
+    critBtn.addEventListener("click", () => {
+      criticalOnly = !criticalOnly;
+      critBtn.classList.toggle("active", criticalOnly);
+      critBtn.setAttribute("aria-pressed", String(criticalOnly));
+      renderRail();
+    });
+  }
+  const nextCritBtn = document.getElementById("nextCriticalBtn");
+  if (nextCritBtn) {
+    nextCritBtn.addEventListener("click", () => {
+      const active = getActiveExp();
+      const pool = experiments.filter((e) => isCriticalExp(e) && e.id !== active.id);
+      if (!pool.length) return;
+      pool.sort((a, b) => (saved.repeatCounts[a.id] || 0) - (saved.repeatCounts[b.id] || 0) || a.num - b.num);
+      stopSimulation("● HAZIR", "idle");
+      activeDrillId = null;
+      saved.activeId = pool[0].id;
+      persist();
+      renderActiveExperiment();
+      updateDrillBanner();
+    });
+  }
+  const repeatBtn = document.getElementById("repeatDrillBtn");
+  if (repeatBtn) {
+    repeatBtn.addEventListener("click", () => {
+      const exp = getActiveExp();
+      activeDrillId = exp.id;
+      stopSimulation("● HAZIR", "idle");
+      el.codeEditor.value = exp.starterCode;
+      saved.codeByExp[exp.id] = exp.starterCode;
+      persist();
+      currentDiag = { errors: [], warnings: [] };
+      renderIdeView();
+      el.rubricBox.classList.add("hidden");
+      el.consoleBadge.className = "console-badge warn";
+      el.consoleBadge.textContent = "Tekrar Turu";
+      el.ideConsoleBody.innerHTML = `<div class="c-line info">🔁 Tekrar Turu Başladı! Şablondan sıfırdan yazıp tüm rubrik kontrollerini geçerek tekrar sayacını artır.</div>`;
+      updateDrillBanner();
+      el.codeEditor.focus();
+    });
+  }
 
   // Boot!
   updateMuteUI();

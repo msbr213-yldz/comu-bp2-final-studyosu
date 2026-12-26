@@ -21,6 +21,8 @@
         <span>Temel: <strong id="labDoneCount">0 / 11</strong></span>
         <span class="pill-sep">·</span>
         <span>Ek Görev: <strong id="labBonusCount">0 / 22</strong></span>
+        <span class="pill-sep">·</span>
+        <span>Tekrar: <strong id="labRepeatCount">0</strong></span>
         <div class="mini-bar"><div class="mini-bar-fill" id="labProgressFill"></div></div>
       </div>
 
@@ -38,6 +40,10 @@
         <span>IP2 DENEY FÖYÜ (1–11)</span>
         <span class="rail-sub">7 Laravel · 4 JS</span>
       </div>
+      <div class="rail-tools">
+        <button type="button" id="criticalFilterBtn" class="rail-tool-btn" aria-pressed="false">🔥 Sadece Kritikler</button>
+        <button type="button" id="nextCriticalBtn" class="rail-tool-btn next">🎲 Sıradaki Kritik</button>
+      </div>
       <div id="expList" class="exp-list"></div>
     </aside>
 
@@ -46,6 +52,7 @@
       <section class="exp-brief" id="expBrief"></section>
 
       <section class="editor-card">
+        <div id="drillBanner" class="drill-banner hidden"></div>
         <div class="editor-bar">
           <div class="editor-dots">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -74,6 +81,7 @@
             <button type="button" id="loadBasicBtn" class="btn-ghost">📄 Temel Kodu Yükle</button>
             <button type="button" id="solutionBtn" class="btn-ghost">🏆 Ek Görevli Çözüm</button>
             <button type="button" id="resetCodeBtn" class="btn-ghost">↺ Şablona Sıfırla</button>
+            <button type="button" id="repeatDrillBtn" class="btn-repeat" title="Eski tikin silinmeden Kör Sınav modunda sıfırdan çöz">🔁 Tekrar Çöz (Kör Prova)</button>
           </div>
           <div class="footer-right">
             <span class="shortcut-hint">Ctrl+Enter: Çalıştır · Tab: Girinti</span>

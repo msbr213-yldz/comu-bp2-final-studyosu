@@ -127,6 +127,30 @@
         addUnique(c.quizzes, ck.quizzes?.[c.id]);
       });
     }
+    // Merge critical final drill bank (+151 high-yield questions)
+    const cd = window.STUDY_CRITICAL_DRILL;
+    if (cd) {
+      courses.forEach((c) => {
+        const addUnique = (targetArr, additions) => {
+          if (!Array.isArray(additions)) return;
+          const seen = new Set(targetArr.map((x) => x.id));
+          additions.forEach((item) => {
+            if (!seen.has(item.id)) {
+              targetArr.push(item);
+              seen.add(item.id);
+            }
+          });
+        };
+        c.quizzes = c.quizzes || [];
+        c.traps = c.traps || [];
+        c.codeLab = c.codeLab || [];
+        c.tryIt = c.tryIt || [];
+        addUnique(c.quizzes, cd.quizzes?.[c.id]);
+        addUnique(c.traps, cd.traps?.[c.id]);
+        addUnique(c.codeLab, cd.codeLab?.[c.id]);
+        addUnique(c.tryIt, cd.tryIt?.[c.id]);
+      });
+    }
   }
   mergeExtraData();
 
@@ -145,6 +169,7 @@
     activeMode: "notes",
     notesDepth: "deep",
     finalOnly: false,
+    criticalOnly: false,
     wrongOnly: false,
     xp: 0,
     streak: 0,
@@ -723,10 +748,21 @@
       </div>`;
   }
 
+  function isCriticalItem(item) {
+    if (!item) return false;
+    if (item.isCritical) return true;
+    const w = String(item.week || "");
+    if (w.includes("⭐") || w.includes("🔥") || w.includes("🏆")) return true;
+    if (/Deney\s*(7|8|9|10|11|12)\b/i.test(w)) return true;
+    return false;
+  }
+
   function filterItems(list, textFn) {
     const canFilterWrong = state.activeMode === "quiz" || state.activeMode === "traps" || state.activeMode === "codelab";
+    const canFilterCritical = canFilterWrong || state.activeMode === "tryit";
     return (list || []).filter((item) => {
       if (state.finalOnly && item.isFinal === false) return false;
+      if (state.criticalOnly && canFilterCritical && !isCriticalItem(item)) return false;
       if (state.wrongOnly && canFilterWrong && !state.wrongBank[item.id]) return false;
       if (selectedWeek !== "ALL" && item.week && !item.week.includes(selectedWeek)) return false;
       return matchesSearch(textFn(item));
@@ -761,7 +797,7 @@
       .join("");
   }
 
-  function renderWeekFilterBar(items, subtitle) {
+  function renderWeekFilterBar(items, subtitle, extraActionHtml = "") {
     const weeks = Array.from(new Set(items.map((x) => x.week).filter(Boolean)));
     const pills = [
       `<button type="button" class="week-pill ${selectedWeek === "ALL" ? "active" : ""}" data-week="ALL">Tümü (${items.length})</button>`,
@@ -773,7 +809,7 @@
     return `
       <div class="section-bar">
         <p>${subtitle}</p>
-        <div class="week-pills">${pills}</div>
+        <div class="week-pills">${pills}${extraActionHtml}</div>
       </div>`;
   }
 
@@ -994,7 +1030,8 @@
     const solved = list.filter((t) => state.trapAnswers[t.id] !== undefined).length;
     const correct = list.filter((t) => state.trapAnswers[t.id] === t.isTrue).length;
 
-    const header = renderWeekFilterBar(base, `Hocanın slaytlarındaki birebir "Doğru mu, yanlış mı?" tuzakları · <strong>${correct}/${solved}</strong> doğru (Toplam ${list.length}).`);
+    const retryBtn = solved > 0 ? `<button type="button" class="view-retry-btn" data-reset-view="traps">🔁 Bu Görünümü Tekrar Çöz (${solved})</button>` : "";
+    const header = renderWeekFilterBar(base, `Hocanın slaytlarındaki birebir "Doğru mu, yanlış mı?" tuzakları · <strong>${correct}/${solved}</strong> doğru (Toplam ${list.length}).`, retryBtn);
     if (!list.length) {
       ws.innerHTML = header + `<div class="empty-state">Bu filtrede tuzak sorusu yok.</div>`;
       return;
@@ -1012,6 +1049,7 @@
               <div class="badge-row">
                 <span class="badge ${t.isFinal ? "final" : "midterm"}">${esc(t.week)}</span>
                 <span class="badge">Tuzak #${idx + 1}</span>
+                ${isCriticalItem(t) ? '<span class="badge final">🔥 Kritik</span>' : ""}
                 ${t.fromClass ? '<span class="badge class-note">🎓 Ders Notu</span>' : ""}
                 ${answered ? `<span class="badge ${isOk ? "ok" : "warn"}">${isOk ? "✓ Doğru Bildin" : "✗ Tuzağa Düştün"}</span>` : ""}
               </div>
@@ -1037,9 +1075,10 @@
     const answeredCount = list.filter((q) => state.quizAnswers[q.id] !== undefined).length;
     const correctCount = list.filter((q) => state.quizAnswers[q.id] === q.ans).length;
 
-    const header = renderWeekFilterBar(base, `Bu derste filtrelenmiş <strong>${list.length}</strong> çoktan seçmeli soru · Çözülen: <strong>${answeredCount}</strong> · Doğru: <strong>${correctCount}</strong>`);
+    const retryBtn = answeredCount > 0 ? `<button type="button" class="view-retry-btn" data-reset-view="quiz">🔁 Bu Görünümü Tekrar Çöz (${answeredCount})</button>` : "";
+    const header = renderWeekFilterBar(base, `Bu derste filtrelenmiş <strong>${list.length}</strong> çoktan seçmeli soru · Çözülen: <strong>${answeredCount}</strong> · Doğru: <strong>${correctCount}</strong>`, retryBtn);
     if (!list.length) {
-      ws.innerHTML = header + `<div class="empty-state">Bu filtrede soru bulunamadı. Sol panelden "Sadece Final" veya "Sadece Yanlışlarım" filtresini kapatabilirsin.</div>`;
+      ws.innerHTML = header + `<div class="empty-state">Bu filtrede soru bulunamadı. Sol panelden "Sadece Final", "Sadece Kritik Final" veya "Sadece Yanlışlarım" filtresini kapatabilirsin.</div>`;
       return;
     }
 
@@ -1056,6 +1095,7 @@
               <div class="badge-row">
                 <span class="badge ${q.isFinal ? "final" : "midterm"}">${esc(q.week)}</span>
                 <span class="badge">Soru ${idx + 1} / ${list.length}</span>
+                ${isCriticalItem(q) ? '<span class="badge final">🔥 Kritik</span>' : ""}
                 ${q.fromClass ? '<span class="badge class-note">🎓 Ders Notu</span>' : ""}
                 ${state.wrongBank[q.id] ? '<span class="badge warn">⚠️ Yanlışlarım</span>' : ""}
               </div>
@@ -1091,9 +1131,12 @@
     const list = filterItems(c.codeLab || [], (l) => `${l.week} ${l.type} ${l.prompt} ${l.code} ${l.explain}`);
     const solvedCount = list.filter((l) => state.codeLabAnswers[l.id]?.correct).length;
 
+    const solvedAny = list.filter((l) => state.codeLabAnswers[l.id] !== undefined).length;
+    const retryBtn = solvedAny > 0 ? `<button type="button" class="view-retry-btn" data-reset-view="codelab">🔁 Bu Görünümü Tekrar Çöz (${solvedAny})</button>` : "";
     const header = `
       <div class="section-bar">
         <p>💻 <strong>Kod & Çıktı Labı:</strong> Boşluk doldur, çıktı tahmin et veya MySQL hata kodunu yaz! Çözülen: <strong>${solvedCount}/${list.length}</strong> (+25 XP/görev)</p>
+        ${retryBtn}
       </div>`;
 
     if (!list.length) {
@@ -1115,6 +1158,7 @@
                     <span class="badge final">${esc(l.week)}</span>
                     <span class="badge">${esc(l.type)}</span>
                     <span class="badge">Görev #${idx + 1}</span>
+                    ${isCriticalItem(l) ? '<span class="badge final">🔥 Kritik</span>' : ""}
                     ${isOk ? '<span class="badge ok">✓ Çözüldü (+25 XP)</span>' : ""}
                   </div>
                   <h3>${esc(l.prompt)}</h3>
@@ -1312,6 +1356,12 @@
       pool = shuffle(c.quizzes).slice(0, 15).map((q) => ({ ...q, courseName: c.shortName, courseId: c.id }));
       title = `${c.name} — Final Provası`;
       durationSec = 15 * 60;
+    } else if (kind === "critical") {
+      const crit = shuffle(c.quizzes.filter(isCriticalItem));
+      const extras = shuffle(c.quizzes.filter((q) => !isCriticalItem(q) && q.isFinal !== false));
+      pool = [...crit, ...extras].slice(0, 20).map((q) => ({ ...q, courseName: c.shortName, courseId: c.id }));
+      title = `${c.name} — Kritik Final Kampı`;
+      durationSec = 20 * 60;
     } else if (kind === "marathon") {
       const perCourse = Math.max(4, Math.floor(20 / courses.length));
       courses.forEach((cr) => {
@@ -1417,6 +1467,14 @@
               <p style="margin-top:6px">Seçili dersten rastgele <strong>15 soru</strong> · <strong>15 dakika</strong>. Sonunda vize notun (${c.midterm}) ile ÇOMÜ harf notunu hesaplar.</p>
             </div>
             <button type="button" class="btn-primary" data-exam-start="course">▶ Sınava Başla</button>
+          </div>
+          <div class="exam-mode-card">
+            <div>
+              <span class="badge final">🔥 KRİTİK KAMP</span>
+              <h3 style="margin-top:8px">${esc(c.shortName)} Kritik Final Kampı</h3>
+              <p style="margin-top:6px">En yüksek puanlı kritik havuzdan (${c.quizzes.filter(isCriticalItem).length} soru) <strong>20 soru</strong> · <strong>20 dakika</strong> yoğun tekrar!</p>
+            </div>
+            <button type="button" class="btn-primary" data-exam-start="critical">🔥 Kampı Başlat</button>
           </div>
           <div class="exam-mode-card">
             <div>
@@ -1676,6 +1734,12 @@
     fo.classList.toggle("active", state.finalOnly);
     fo.setAttribute("aria-pressed", String(state.finalOnly));
 
+    const co = document.getElementById("criticalOnlyToggle");
+    if (co) {
+      co.classList.toggle("active", state.criticalOnly);
+      co.setAttribute("aria-pressed", String(state.criticalOnly));
+    }
+
     const wo = document.getElementById("wrongOnlyToggle");
     wo.classList.toggle("active", state.wrongOnly);
     wo.setAttribute("aria-pressed", String(state.wrongOnly));
@@ -1763,6 +1827,13 @@
   // Scope filters
   document.getElementById("finalOnlyToggle").addEventListener("click", () => {
     state.finalOnly = !state.finalOnly;
+    selectedWeek = "ALL";
+    saveProgress();
+    renderAll();
+  });
+
+  document.getElementById("criticalOnlyToggle")?.addEventListener("click", () => {
+    state.criticalOnly = !state.criticalOnly;
     selectedWeek = "ALL";
     saveProgress();
     renderAll();
@@ -1961,6 +2032,38 @@
     if (weekBtn) {
       selectedWeek = weekBtn.dataset.week;
       renderWorkspace();
+      return;
+    }
+
+    // Reset current filtered view for clean retry without touching XP/notes
+    const resetViewBtn = e.target.closest("[data-reset-view]");
+    if (resetViewBtn) {
+      const kind = resetViewBtn.dataset.resetView;
+      const c = getActiveCourse();
+      let items = [];
+      let store = null;
+      if (kind === "quiz") {
+        items = filterItems(c.quizzes, (q) => `${q.week} ${q.q} ${q.opts.join(" ")} ${q.exp}`);
+        store = state.quizAnswers;
+      } else if (kind === "traps") {
+        items = filterItems(c.traps, (t) => `${t.week} ${t.statement} ${t.reason}`);
+        store = state.trapAnswers;
+      } else if (kind === "codelab") {
+        items = filterItems(c.codeLab || [], (l) => `${l.week} ${l.type} ${l.prompt} ${l.code} ${l.explain}`);
+        store = state.codeLabAnswers;
+      }
+      if (store && items.length) {
+        let cleared = 0;
+        items.forEach((it) => {
+          if (store[it.id] !== undefined) {
+            delete store[it.id];
+            cleared++;
+          }
+        });
+        saveProgress();
+        renderAll();
+        showToast(`🔁 ${cleared} soru tekrar çözüm için sıfırlandı!`);
+      }
       return;
     }
 
