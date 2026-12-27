@@ -11,14 +11,16 @@ window.ARDUINO_LAB_EXPERIMENTS = [
     pins: [
       "Pin 4 → LED1 (Kırmızı)",
       "Pin 5 → LED2 (Sarı)",
-      "Pin 6 → LED3 (Yeşil)"
+      "Pin 6 → LED3 (Yeşil)",
+      "Pin 3 → Mavi LED (Ek Görev Polis)"
     ],
     hardware: {
       leds: [
         { pin: 4, label: "LED1 · Kırmızı", color: "#ef4444" },
         { pin: 5, label: "LED2 · Sarı", color: "#facc15" },
         { pin: 6, label: "LED3 · Yeşil", color: "#22c55e" },
-        { pin: 2, label: "Bölüm 1 (Pin 2)", color: "#fb7185" }
+        { pin: 2, label: "Bölüm 1 (Pin 2)", color: "#fb7185" },
+        { pin: 3, label: "Mavi · Polis (Pin 3)", color: "#3b82f6" }
       ]
     },
     goal: "Trafik lambası sırasını kodla: Kırmızı 5 sn (5000 ms) → Sarı 1 sn (1000 ms) → Yeşil 5 sn (5000 ms). Her aşamada diğer 2 LED mutlaka LOW yapılmalı!",
@@ -29,8 +31,9 @@ window.ARDUINO_LAB_EXPERIMENTS = [
       "Son olarak Yeşil (6) HIGH, diğerleri LOW yapıp delay(5000) bekle. (Hızlı test için yukarıdan 5× Hız seçebilirsin!)"
     ],
     bonusTasks: [
-      "Ek Görev 1: Pin 2'deki tek LED'i 600 ms yakıp 300 ms söndür (Bölüm 1 Blink).",
-      "Ek Görev 2: Polis çakarı — Pin 4 ve Pin 6'yı 200 ms arayla sırayla yakıp söndür."
+      "Ek Görev 1 (Bölüm 1 · Madde 2): Işık yanma süresini 600 ms, ışık sönme süresini 300 ms yapınız (Pin 2).",
+      "Ek Görev 2 (Bölüm 1 · Madde 3): Mevcut duruma Mavi LED'i (Pin 3) de ekleyerek bir Polis Işığı yapınız.",
+      "Ek Görev 3 (Bölüm 2 · Madde 2): Süreleri değiştirerek trafik akış zamanlarını ayarlayınız."
     ],
     trap: "Sarı yanarken Kırmızı'yı LOW yapmayı unutursan iki LED aynı anda yanar! Ayrıca delay(5) 5 saniye değil 5 milisaniyedir (5 sn = 5000).",
     hint: "pinMode(4, OUTPUT); pinMode(5, OUTPUT); pinMode(6, OUTPUT); yazıp her aşamada 3 pine birden digitalWrite(...) gönder.",
@@ -109,8 +112,9 @@ void loop() {
       "if (anahtarDurumu == HIGH) ise LED1 HIGH, else ise LOW yap. Sağdaki A1 anahtarını açıp kapatarak test et!"
     ],
     bonusTasks: [
-      "Ek Görev 1 (Ters Mantık): Anahtar LOW iken LED1 yansın, HIGH iken sönsün.",
-      "Ek Görev 2 (Çift LED): Anahtar HIGH iken Pin 7 (Kırmızı), LOW iken Pin 8 (Mavi) yansın."
+      "Ek Görev 2a (Ters Mantık): Anahtar açık pozisyonda iken ışık sönük, kapalı pozisyonda iken ışığın yanması için gerekli değişikliği yapınız.",
+      "Ek Görev 2b (Çift LED): Anahtar açık ise kırmızı (Pin 7), kapalı ise mavi LED (Pin 8) yanmasını sağlayınız.",
+      "Ek Görev 3 (Seri Monitör): Anahtarın durumunu seri porttan 9600 Baud hızında Arduino platformunun seri monitörüne gönderiniz."
     ],
     trap: "if (anahtarDurumu = HIGH) tek eşittirle ATAMA yapar ve koşul her zaman doğru çalışır! Karşılaştırma mutlaka == ile yazılır.",
     hint: "digitalRead(Anahtar1) 1 (HIGH) veya 0 (LOW) döndürür. Serial.begin(9600) olmadan Seri Monitöre yazı gitmez.",
@@ -179,7 +183,8 @@ void loop() {
       "Canlı Çalıştır'a basıp sanal buzzer'dan gerçek kare dalga sesini dinle!"
     ],
     bonusTasks: [
-      "Ek Görev 3 (Anahtarlı 2 Melodi): Pin 2'deki A1 anahtarı HIGH ise yükselen (Do-Re-Mi-Fa), LOW ise inen (Sol-Fa-Mi-Re) melodi çalsın!"
+      "Ek Görev 2 (Özel Melodi): \"Do, Do, Re, Mi, Mi, Re, Do, Re, Mi, Do\" dizilimi şeklinde yeniden programlayınız.",
+      "Ek Görev 3 (Anahtarlı 2 Melodi): Deney 2'deki A1 anahtarı bağlantısını (Pin 2) yapınız. Anahtar açık ise 1. maddedeki notaları, kapalı ise 2. maddedeki notaların çalmasını sağlayınız."
     ],
     trap: "#define Do 131; şeklinde satır sonuna NOKTALI VİRGÜL (;) koymak derleme hatası verir! Ayrıca tone() kodu durdurmaz, ardına delay() gerekir.",
     hint: "#define satırlarında '=' ve ';' olmaz: #define Do 131. tone(DudukPin, Do, 500); delay(500);",
@@ -242,7 +247,8 @@ void loop() {
       "Pin 2 → dnyBOT RGB Gözler (0: Sol Göz, 1: Sağ Göz)"
     ],
     hardware: {
-      dnybot: { pin: 2, label: "dnyBOT 2× RGB NeoPixel (Pin 2)" }
+      dnybot: { pin: 2, label: "dnyBOT 2× RGB NeoPixel (Pin 2)" },
+      serial: true
     },
     goal: "Adafruit_NeoPixel kütüphanesiyle dnyBOT'un Sol (0) ve Sağ (1) gözlerini farklı RGB renklerde yakıp 500 ms arayla renk değiştir!",
     steps: [
@@ -252,7 +258,8 @@ void loop() {
       "ALTIN KURAL: Renklerin gerçekten yanması için mutlaka pixels.show(); çağır (unutursan simülatör uyaracak!)."
     ],
     bonusTasks: [
-      "Ek Görev: İki göz sırayla Kırmızı → Yeşil → Mavi → Mor (180, 0, 255) → Sarı (255, 180, 0) dönsün."
+      "Ek Görev 2 (Renk & Parlaklık): Sol ve Sağ gözleri farklı süre ve renklerde yakmaya çalışınız. Parlaklık değerini değiştiriniz.",
+      "Ek Görev 3 (Seri Monitörden RGB): Sol göz yeşil, Sağ göz kırmızı olacak şekilde seri monitörden girilen 0–255 arası renk değerinde yansın."
     ],
     trap: "pixels.setPixelColor(...) yalnızca belleğe yazar; pixels.show(); unutulursa kod derlenir ama dnyBOT gözleri HİÇ YANMAZ!",
     hint: "Sol göz indis 0, Sağ göz indis 1. Renk verdikten hemen sonra pixels.show(); delay(500); yaz.",
@@ -337,7 +344,8 @@ void loop() {
       "Sağdaki butonlarda 'Kilitle' seçeneğini kullanarak B1 ve B2'ye aynı anda basıp test et!"
     ],
     bonusTasks: [
-      "Ek Görev 3: Yeşil (B3) + Sarı (B4) birlikte basılırsa Sol Yeşil, Sağ Sarı yansın."
+      "Ek Görev 2 (Kırmızı + Mavi): Kırmızı (B1) ve Mavi (B2) butonlara beraber basıldığında sol göz kırmızı, sağ göz mavi yakacak kodu mevcut koda ekleyiniz.",
+      "Ek Görev 3 (Sarı + Yeşil): Sarı (B4) ve Yeşil (B3) butonlara beraber basıldığında sol göz yeşil, sağ göz sarı yakacak kodu mevcut koda ekleyiniz."
     ],
     trap: "Çift buton koşulu (b1 == LOW && b2 == LOW) tekli if (b1 == LOW) bloğunun ALTINA yazılırsa asla çalışmaz! Ayrıca tekli if'lerin sonuna else koymak titreme yapar — doğrusu if / else if / else!",
     hint: "Normalde butonlar HIGH döner; basıldığında LOW! İlk if: (kirmizi == LOW && mavi == LOW), sonra else if tekli butonlar, en son else söndür.",
@@ -450,8 +458,8 @@ void loop() {
       "if (isikDeger < esik) ise LED1 HIGH, else ise LOW yap. Sağdaki LDR sürgüsünü karanlığa çekip lambanın yandığını gör!"
     ],
     bonusTasks: [
-      "Ek Görev 2: Aydınlıkta Pin 9'daki Sarı LED yansın, karanlıkta sönsün.",
-      "Ek Görev 3: Seri Monitör kutusuna 700 yazıp 'Gönder' diyerek eşiği canlı değiştir!"
+      "Ek Görev 2 (Çift LED): Yapacağınız ek bir bağlantı ile Sarı LED'in (Pin 9) aydınlıkta yanmasını sağlayınız (Kırmızı LED Pin 8 karanlıkta yanmaya devam edecek).",
+      "Ek Görev 3 (Seri Monitör Eşik): Seri monitörü kullanarak Eşik değerin (500) bilgisayardan kullanıcı tarafından girişini sağlayınız."
     ],
     trap: "LDR analog bir sensördür; digitalRead(A0) sadece 0 veya 1 verir! Mutlaka 0–1023 dönen analogRead(A0) kullanılır.",
     hint: "if (Serial.available() > 0) { int g = Serial.parseInt(); if (g > 0) esik = g; }",
@@ -539,7 +547,8 @@ void loop() {
       "DENEY: İstersen map() satırını geçici silip POT'u çevir — simülatör 255 üstü mod-256 taşmasını anında gösterecek!"
     ],
     bonusTasks: [
-      "Ek Görev 3: Eşik değeri (100) Seri Monitörden Serial.parseInt() ile değiştirilebilsin."
+      "Ek Görev 2 (Eşik Altı Flaş): Eğer parlaklık 100 Eşik değerinden az ise LED 100 ms aralıkla yanıp sönsün.",
+      "Ek Görev 3 (Seri Monitör Eşik): Seri monitörü kullanarak 2. maddedeki Eşik değerin (100) bilgisayardan kullanıcı tarafından girişini sağlayınız."
     ],
     trap: "map() yapmadan analogWrite(10, analogRead(A0)) yazarsan 255'i geçince değer başa sarar (mod 256) — LED 4 kez kararıp parlar! PWM yalnız ~3, ~5, ~6, ~9, ~10, ~11 pinlerindedir.",
     hint: "parlaklik = map(potdeger, 0, 1023, 0, 255); sonra analogWrite(LED1, parlaklik);",
@@ -617,7 +626,9 @@ void loop() {
       "myservo.write(deger); Serial.println(deger); delay(50); yaz ve sağdaki POT'u çevirip servo kolunun dönmesini izle!"
     ],
     bonusTasks: [
-      "Ek Görev 4: Seri Monitörden 0–180 arası bir açı girildiğinde (Serial.parseInt) servoyu o açıya götür!"
+      "Ek Görev 2 (Seri Monitör): Servo'nun açı değerini seri monitörden görelim.",
+      "Ek Görev 3 (30°–120° Sınır): Yapacağınız kodlama ile servo'nun açısı 30 derecenin altına inemesin, 120 derecenin üstüne çıkamasın.",
+      "Ek Görev 4 (Seri Monitörden Açı): Seri monitörden kullanıcının gireceği açı değerine göre servo'nun konumlandığı yeni bir program yazınız."
     ],
     trap: "Servo için pinMode(2, OUTPUT) + analogWrite(2, aci) YANLIŞTIR! Mutlaka #include <Servo.h>, myservo.attach(2) ve myservo.write(aci) kullanılır.",
     hint: "myservo.attach(2); → deger = map(analogRead(A0), 0, 1023, 30, 120); → myservo.write(deger);",
@@ -685,7 +696,8 @@ void loop() {
       "Sıcaklık ve nemi Serial.println(deger, 2) ile bas, if (sicaklik > 30 || nem > 70) ise tone(dudukPin, 600, 500) çal ve delay(2000) bekle."
     ],
     bonusTasks: [
-      "Ek Görev: Sağdaki DHT11 sürgülerinden sıcaklığı 34°C'ye veya nemi %78'e çekip alarmın çaldığını test et!"
+      "Ek Görev 2 (Sıcaklık Alarmı): Yapacağınız bağlantı ve kodlama ile Isı 30 dereceyi geçince düdük (Pin 10) ötsün.",
+      "Ek Görev 3 (Nem Alarmı): Yapacağınız bağlantı ve kodlama ile Nem %70'i geçince düdük (Pin 10) ötsün."
     ],
     trap: "DHT11.read(DHT11PIN); satırını unutursan DHT11.temperature hep 0.00 kalır! Ayrıca DHT11 yavaş sensördür, delay(2000) gerekir.",
     hint: "int chk = DHT11.read(DHT11PIN); ardından float nem = (float)DHT11.humidity; float sicaklik = (float)DHT11.temperature;",
@@ -770,7 +782,9 @@ void loop() {
       "if / else if / else ile mesafe bölgesine göre tek bir LED'i yak, sağdaki engel sürgüsünü hareket ettir!"
     ],
     bonusTasks: [
-      "DENEY: Formülden '/ 2' kısmını silip dene — engel 15 cm'deyken ekranda 30 cm yazdığını kendi gözünle gör!"
+      "Ek Görev 2 (<10 cm): Yapacağınız bağlantı ve kodlama ile ölçülen mesafe 10 cm'den küçük ise kırmızı LED (Pin 4) yansın.",
+      "Ek Görev 3 (10–20 cm): Yapacağınız bağlantı ve kodlama ile ölçülen mesafe 10–20 cm arası sarı LED (Pin 5) yansın.",
+      "Ek Görev 4 (≥21 cm): Yapacağınız bağlantı ve kodlama ile ölçülen mesafe 21 cm ve üstü ise yeşil LED (Pin 6) yansın."
     ],
     trap: "(sure / 2) yapmadan sadece sure / 29.2 yazarsan ses gidip döndüğü için TAM 2 KAT fazla mesafe çıkar! Ayrıca tetikleme delay() değil delayMicroseconds(10) iledir!",
     hint: "uzaklik = (sure / 2) / 29.2; sonra if (uzaklik < 10) ... else if (uzaklik <= 20) ... else ...",
@@ -853,11 +867,17 @@ void loop() {
     pins: [
       "Pin 3 → TRIG (OUTPUT)",
       "Pin 4 → ECHO (INPUT)",
-      "Pin 5 → Düdük / Buzzer (OUTPUT)"
+      "Pin 5 → Düdük / Buzzer (OUTPUT)",
+      "Pin 6/7/8 → Kırmızı / Sarı / Yeşil LED (Ek Görev 3)"
     ],
     hardware: {
       hcsr04: { trigPin: 3, echoPin: 4, label: "Park Sensörü HC-SR04 (TRIG:3 · ECHO:4)" },
       buzzer: { pin: 5, label: "Park Düdüğü (Pin 5)" },
+      leds: [
+        { pin: 6, label: "Kırmızı (<10 cm)", color: "#ef4444" },
+        { pin: 7, label: "Sarı (10–20 cm)", color: "#facc15" },
+        { pin: 8, label: "Yeşil (≥21 cm)", color: "#22c55e" }
+      ],
       serial: true
     },
     goal: "Kodu modüler yaz: loop() sadece mesafe(50, 0) ve duduk(olculendeger * 10) fonksiyonlarını çağırsın! Engel 50 cm'den yaklaştıkça bip-bip sesi hızlansın; 50 cm üstündeyse sussun.",
@@ -868,7 +888,8 @@ void loop() {
       "Sağdaki mesafe sürgüsünü 45 cm'den 8 cm'ye doğru yaklaştırıp bip-bip hızlanmasını canlı dinle!"
     ],
     bonusTasks: [
-      "Ek Görev: 10 cm'den yakında (olculen > 0 && olculen < 10) kesiksiz alarm çalsın!"
+      "Ek Görev 2 (Seri Port): Yapacağınız kodlama ile mesafe ölçümü seri porttan görülsün.",
+      "Ek Görev 3 (3 LED Bölgesi): Yapacağınız bağlantı ve kodlama ile ölçülen mesafe Deney 10'daki gibi kırmızı (Pin 6), sarı (Pin 7) ve yeşil (Pin 8) LED'leri yaksın."
     ],
     trap: "duduk() içinde noTone(dudukPin) yazılmazsa bip sesi kesilmez, sürekli öter! Ayrıca Deney 10'daki (sure/2)/29.2 ile buradaki sure/58.2 aynı formüldür.",
     hint: "if (gecikme <= 0) { noTone(dudukPin); return; } eklemek 50 cm üstünde gereksiz tık sesi çıkmasını önler.",
@@ -974,7 +995,8 @@ void duduk(int gecikme) {
       "loop() içinde Serial.available() > 0 olunca Serial.readString() okuyup lcd.clear(); lcd.setCursor(0, 0); lcd.print(metin); yap. Sağdaki Seri Monitörden mesaj gönderip LCD'nin değiştiğini gör!"
     ],
     bonusTasks: [
-      "Ek Görev: 16 karakterden uzun bir metin girilirse ilk 16 karakteri 1. satıra, kalanını 2. satıra yazdır!"
+      "Ek Görev 2 (Ad-Soyad 2 Satır): Yapacağınız kodlama değişikliği ile kendi adınızı 1. satıra (0, 0), soyadınızı 2. satıra (0, 1) yazdırınız.",
+      "Ek Görev 3 (Seri Monitörden LCD): Seri monitörde klavyeden yazdığınız yazının anında LCD ekranda görünmesini sağlayınız."
     ],
     trap: "EN BÜYÜK LCD TUZAĞI: lcd.setCursor(sutun, satir) — ÖNCE SÜTUN, SONRA SATIR! (1, 0) 2. satır değil, 1. satırın 2. sütunudur. 2. satır başı (0, 1)'dir! Ve lcd.clear() unutulursa eski harfler kalır.",
     hint: "LiquidCrystal lcd(2, 3, 4, 5, 6, 7); → lcd.begin(16, 2); → lcd.setCursor(0, 1);",
@@ -999,9 +1021,9 @@ void setup() {
   lcd.begin(16, 2);
   Serial.begin(9600);
   lcd.setCursor(0, 0);
-  lcd.print("Muhammed Sabri");
+  lcd.print("Adiniz Soyadiniz");
   lcd.setCursor(0, 1);
-  lcd.print("Yildiz - COMU");
+  lcd.print("COMU BP2");
 }
 
 void loop() {

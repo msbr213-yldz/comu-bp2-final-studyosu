@@ -1050,7 +1050,7 @@
   function renderBrief(exp) {
     el.expBrief.innerHTML = `
       <div class="brief-top">
-        <span class="pill">Deney ${exp.num} / 12 · ${esc(exp.badge)}</span>
+        <span class="pill">Deney ${exp.num} / ${experiments.length} · ${esc(exp.badge)}</span>
         ${exp.pins.map((p) => `<span class="pill pin">${esc(p)}</span>`).join("")}
       </div>
       <h2>${esc(exp.title)}</h2>
