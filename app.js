@@ -726,10 +726,12 @@
             : c.id === "ip2"
             ? `<div class="arduino-lab-cta-row">
                  <a href="ip2_lab.html" class="arduino-lab-cta">🌐 IP2 (Laravel & Canlı JS) Sanal Lab'ı Aç · Deney 1–16 →</a>
+                 <button type="button" class="arduino-lab-cta podcast-hero-cta" data-play-podcast="ip2">🎧 IP2 Sesli Podcast'i Dinle</button>
                </div>`
             : c.id === "oop1"
             ? `<div class="arduino-lab-cta-row">
                  <a href="oop_lab.html" class="arduino-lab-cta">☕ OOP I (Java) Sanal Deney Lab'ı Aç · Deney 1–16 Canlı JVM →</a>
+                 <button type="button" class="arduino-lab-cta podcast-hero-cta" data-play-podcast="oop1">🎧 OOP I Sesli Podcast'i Dinle</button>
                </div>`
             : c.id === "vt1"
             ? `<div class="arduino-lab-cta-row">
