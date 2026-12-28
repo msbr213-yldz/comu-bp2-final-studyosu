@@ -79,6 +79,16 @@
       );
     }
 
+    // Add 6th course: BLG-21015 Yazılım Kurulumu ve Yönetimi
+    if (window.STUDY_YAZILIM?.course && !courses.some((c) => c.id === "yazilim")) {
+      const insertIdx = courses.some((c) => c.id === "gomulu") ? 1 : 0;
+      courses.splice(insertIdx, 0, window.STUDY_YAZILIM.course);
+      window.STUDY_DEEP_NOTES = Object.assign(
+        window.STUDY_DEEP_NOTES || {},
+        window.STUDY_YAZILIM.deepNotes || {}
+      );
+    }
+
     // Merge Murat Hoca classroom notebook quizzes, traps & flashcards
     const cn = window.STUDY_CLASS_NOTES;
     if (cn) {
@@ -156,6 +166,7 @@
 
   const COURSE_THEMES = {
     gomulu: { c1: "#f43f5e", c2: "#fb923c", glow: "rgba(244, 63, 94, 0.22)", lang: "Arduino C++ (dnyARDUINO v4)", examIso: "2026-12-29T11:30:00" },
+    yazilim: { c1: "#06b6d4", c2: "#3b82f6", glow: "rgba(6, 182, 212, 0.22)", lang: "Test · Sistem & Kurulum", examIso: "2026-12-29T13:30:00" },
     ip2: { c1: "#38bdf8", c2: "#8b7cf6", glow: "rgba(56, 189, 248, 0.2)", lang: "PHP / Laravel / JS", examIso: "2026-12-30T14:00:00" },
     oop1: { c1: "#a855f7", c2: "#ec4899", glow: "rgba(168, 85, 247, 0.22)", lang: "Java 21", examIso: "2026-12-30T15:00:00" },
     vt1: { c1: "#10b981", c2: "#14b8a6", glow: "rgba(16, 185, 129, 0.2)", lang: "MySQL 8.4", examIso: "2026-12-31T11:00:00" },
@@ -183,8 +194,8 @@
     tryItResults: {},
     wrongBank: {},
     knownFlash: {},
-    simTargets: { gomulu: 75, ip2: 75, oop1: 75, vt1: 75, py: 75 },
-    userMidterms: { gomulu: 60, ip2: 60, oop1: 60, vt1: 60, py: 60 }
+    simTargets: { gomulu: 75, yazilim: 75, ip2: 75, oop1: 75, vt1: 75, py: 75 },
+    userMidterms: { gomulu: 60, yazilim: 60, ip2: 60, oop1: 60, vt1: 60, py: 60 }
   });
 
   function loadProgress() {
@@ -716,7 +727,7 @@
           <span class="meta-tag">🎯 ${esc(c.targetText)}</span>
           <span class="meta-tag">📚 Konu: ${m.notesDone}/${m.notesTotal}</span>
           <span class="meta-tag">🎯 Test: ${m.quizCorrect}/${m.quizTotal}</span>
-          <span class="meta-tag">💻 Lab: ${m.labCorrect}/${m.labTotal}</span>
+          ${m.labTotal > 0 ? `<span class="meta-tag">💻 Lab: ${m.labCorrect}/${m.labTotal}</span>` : ""}
         </div>
         ${
           c.id === "gomulu"
@@ -774,12 +785,18 @@
   function renderModeTabs() {
     const c = getActiveCourse();
     const modes = [
-      { id: "notes", label: "📚 Konular", count: c.notes.length, title: "Konu Özeti & Kişisel Ders Notları" },
-      { id: "practice", label: "🛠 Uygulama", count: c.practices.length },
-      { id: "traps", label: "⚡ Tuzaklar", count: c.traps.length },
-      { id: "quiz", label: "🎯 Test", count: c.quizzes.length },
-      { id: "codelab", label: "💻 Kod Labı", count: (c.codeLab || []).length }
+      { id: "notes", label: "📚 Konular", count: c.notes.length, title: "Konu Özeti & Kişisel Ders Notları" }
     ];
+    if ((c.practices || []).length > 0) {
+      modes.push({ id: "practice", label: "🛠 Uygulama", count: c.practices.length });
+    }
+    modes.push(
+      { id: "traps", label: "⚡ Tuzaklar", count: c.traps.length },
+      { id: "quiz", label: "🎯 Test", count: c.quizzes.length }
+    );
+    if ((c.codeLab || []).length > 0) {
+      modes.push({ id: "codelab", label: "💻 Kod Labı", count: c.codeLab.length });
+    }
     if ((c.tryIt || []).length > 0) {
       modes.push({ id: "tryit", label: "✍️ Kendin Dene", count: c.tryIt.length, title: "Klasik Sınav Kod Yazma Atölyesi" });
     }
@@ -1084,7 +1101,7 @@
       return;
     }
 
-    const letters = ["A", "B", "C", "D"];
+    const letters = ["A", "B", "C", "D", "E"];
     ws.innerHTML =
       header +
       list
@@ -1373,7 +1390,7 @@
       });
       pool = shuffle(pool);
       title = `${courses.length} Ders Karma Final Maratonu`;
-      durationSec = 20 * 60;
+      durationSec = pool.length * 60;
       simCourse = null;
     } else if (kind === "wrong") {
       courses.forEach((cr) => {
@@ -1482,7 +1499,7 @@
             <div>
               <span class="badge">KARMA MARATON</span>
               <h3 style="margin-top:8px">${courses.length} Ders Karma Final Maratonu</h3>
-              <p style="margin-top:6px">Gömülü, IP2, OOP I, VT I ve Python'dan 4'er soru · Toplam <strong>20 soru</strong> · <strong>20 dakika</strong>. Gerçek final haftası kondisyonu!</p>
+              <p style="margin-top:6px">Tüm ${courses.length} dersten 4'er soru · Toplam <strong>${courses.length * 4} soru</strong> · <strong>${courses.length * 4} dakika</strong>. Gerçek final haftası kondisyonu!</p>
             </div>
             <button type="button" class="btn-primary" data-exam-start="marathon">🚀 Maratonu Başlat</button>
           </div>
@@ -1516,7 +1533,7 @@
           </div>`;
       }
 
-      const letters = ["A", "B", "C", "D"];
+      const letters = ["A", "B", "C", "D", "E"];
       const reviewCards = examSession.questions
         .map((q, idx) => {
           const picked = examSession.answers[q.id];
@@ -1558,7 +1575,7 @@
     // Active exam view
     const q = examSession.questions[examSession.index];
     const answeredTotal = Object.keys(examSession.answers).length;
-    const letters = ["A", "B", "C", "D"];
+    const letters = ["A", "B", "C", "D", "E"];
 
     ws.innerHTML = `
       <div class="exam-panel">
@@ -1776,7 +1793,11 @@
     if (!btn) return;
     state.activeCourseId = btn.dataset.course;
     const nextCourse = getActiveCourse();
-    if (state.activeMode === "tryit" && !(nextCourse.tryIt || []).length) {
+    if (
+      (state.activeMode === "tryit" && !(nextCourse.tryIt || []).length) ||
+      (state.activeMode === "practice" && !(nextCourse.practices || []).length) ||
+      (state.activeMode === "codelab" && !(nextCourse.codeLab || []).length)
+    ) {
       state.activeMode = "quiz";
     }
     selectedWeek = "ALL";
