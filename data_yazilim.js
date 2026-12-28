@@ -12,9 +12,9 @@ window.STUDY_YAZILIM = {
     examDate: "29 Aralık 2026 · 13:30",
     ects: 2,
     midterm: 60,
-    targetText: "Çoktan Seçmeli Test · 10 Final Sunumu + Vize Özeti · Sunum Soruları Birebir Havuzda!",
+    targetText: "Çoktan Seçmeli Test · 12 Final Sunumu + Vize Özeti · Sunum Soruları Birebir Havuzda!",
     strategy:
-      "Sınav çoktan seçmeli TEST formatında! Ağırlık 27–28 Aralık'ta eklenen 10 yeni final sunumunda (46 birebir sunum sorusu + pekiştirme soruları = 70 Final testi). Vize klasöründeki 9 dosya da temel kavramlardan karma gelebileceği için isFinal: false etiketiyle eklendi — sol panelden '🎯 Sadece Final' ile filtreleyebilirsin.",
+      "Sınav çoktan seçmeli TEST formatında! Ağırlık 27–28 Aralık'ta eklenen 12 yeni final sunumunda (56 birebir sunum sorusu + pekiştirme soruları = 89 Final testi). Vize klasöründeki 9 dosya da temel kavramlardan karma gelebileceği için isFinal: false etiketiyle eklendi — sol panelden '🎯 Sadece Final' ile filtreleyebilirsin.",
     practices: [],
     codeLab: [],
     tryIt: [],
@@ -164,6 +164,34 @@ cube.location = (0, 0, 1)`
         trap: "IDS sadece tespit edip alarm üretir (pasif); trafiği anında kesen aktif sistem IPS'tir! Kurulum dosyasının değiştirilmediğini doğrulamak (SHA-256 hash) Bütünlük (Integrity) ilkesidir."
       },
       {
+        id: "yzk-f11",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        title: "Yapay Zekâ Uygulamaları (Türler, Araçlar, İstem Yazma & Güvenlik)",
+        bullets: [
+          "Yapay zekâ (YZ): Bilgisayarların öğrenme, tanıma, tahmin ve içerik üretme gibi görevleri yerine getirmesini sağlayan yöntemler. Tarihçe: 1956 akademik terim doğuşu → 1990–2010 ML → 2010'lar Derin Öğrenme → 2020'ler Üretken YZ. 5 adımlı çalışma akışı: Veri toplama → Eğitim → Yeni girdi → Çıktı üretme → İnsan kontrolü.",
+          "4 temel YZ türü: Makine Öğrenmesi / ML (örnek verilerden ilişki öğrenme; spam filtresi, öneri), Derin Öğrenme / DL (çok katmanlı yapay sinir ağları; görüntü/ses/dil), Doğal Dil İşleme / NLP (çeviri, özet, sohbet botu), Üretken YZ / GenAI (komuta göre yeni metin/görsel/ses/video/kod üretme).",
+          "Uygulama grupları: Sohbet & asistan (ChatGPT, Google Gemini, Microsoft Copilot); görsel tasarım & üretim (Canva, Adobe Firefly, DALL·E); çeviri & dil (DeepL, Google Translate, Microsoft Translator).",
+          "Günlük & sektörel kullanım: Öneri sistemleri (YouTube, Netflix, Spotify), trafik/harita, telefon kameraları, spam/banka dolandırıcılık tespiti; sağlık, tarım, sanayi, finans, ulaşım ve çevre — uzmanların kararını destekler, insan denetiminin yerini bütünüyle almaz.",
+          "Riskler & etkili istem (prompt): Yanlış/uydurma bilgi, eğitim verisi önyargısı, gizlilik, telif ve sahte içerik (Deepfake). İyi bir istemin 3 bileşeni: 1) Rol ve hedef · 2) Bağlam ve seviye · 3) Biçim ve sınır."
+        ],
+        trap: "YZ kendinden emin bir dille yanlış veya uydurma bilgi verebilir! Şifre, kimlik ve özel belgeler herkese açık araçlara asla yüklenmez; kritik bilgiler güvenilir ikinci kaynaktan mutlaka doğrulanmalıdır."
+      },
+      {
+        id: "yzk-f12",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        title: "Kurumsal Ağlar ve Ağ Cihazları (Kablolar, Katman 1–3, DHCP DORA & Arıza Tespiti)",
+        bullets: [
+          "Ağ ölçekleri: LAN (aynı bina/ofis, yüksek hız, düşük gecikme), WLAN (radyo frekanslı kablosuz, izole SSID), MAN (şehir içi/kampüs, fiber Metro Ethernet), WAN (şehirler/ülkeler arası, internet ve operatör hatları).",
+          "Fiziksel kablolar: Cat6 / Cat6A Bakır (elektrik sinyali, max 100 m, 1–10 Gbps, PoE güç aktarımı); Çok Modlu Fiber / Multi-Mode (ışık sinyali, EM parazitsiz, 550 m, bina içi kat dolapları); Tek Modlu Fiber / Single-Mode (lazer ışık, kilometrelerce çok düşük kayıp, kampüs/şehirler arası).",
+          "Katman 1–3 cihazlar: Hub (Katman 1 — tüm portlara kopyalar, MAC/IP okumaz, çarpışma & güvenlik açığı); Switch (Katman 2 — akıllı MAC adres tablosuyla yalnız hedef porta iletir, VLAN/Trunk izolasyonu ve STP döngü koruması); Router (Katman 3 — IP yönlendirme tablosu, Default Gateway, Broadcast izolasyonu).",
+          "Güvenlik & kablosuz mimari: Firewall (güvenlik bölgeleri + Stateful Inspection / durum izlemeli denetim), NAT (yüzlerce özel/Private IP'yi tek genel/Public IP'ye çevirir). Erişim noktası (AP) genelde PoE ile beslenir, çoklu SSID/VLAN yayınlar; WLC tüm AP'leri merkezi yönetip kesintisiz Roaming sağlar.",
+          "DHCP DORA & 5 adımlı arıza tespiti: DORA = Discover → Offer → Request → ACK. DHCP NAK gelirse IP sıfırlanıp Discover'dan başlanır. APIPA (169.254.x.x) = DHCP sunucusuna ulaşılamıyor! Sıra: 1) Kablo/port ışığı → 2) ipconfig /renew (APIPA kontrol) → 3) Gateway & 8.8.8.8 ping → 4) nslookup (DNS testi) → 5) Firewall log."
+        ],
+        trap: "Windows'ta 169.254.x.x (APIPA) görülmesi DNS hatası değil DHCP sunucusuna ulaşılamaması demektir! IP adreslerine ping gidip web siteleri isimle açılmıyorsa sorun DNS'tedir ve ilk olarak nslookup ile test edilir."
+      },
+      {
         id: "yzk-v1",
         week: "Vize · İşletim Sistemleri",
         isFinal: false,
@@ -293,7 +321,7 @@ cube.location = (0, 0, 1)`
         week: "F1 · 3D Yazılım",
         isFinal: true,
         q: "Tarayıcıda JavaScript ile 3D sahne oluşturmak için kullanılan popüler kütüphane ve 3D baskıda yaygın yüzey geometrisi dosya biçimi sırasıyla hangisidir?",
-        opts: ["Three.js ve .STL", "bpy ve .BLEND", "HLSL ve .FBX", "Unreal ve .OBJ"],
+        opts: ["Three.js ve .STL", "WebGL ve .OBJ", "Unity ve .FBX", "bpy ve .GLB"],
         ans: 0,
         exp: "3D Yazılım Sistemleri slayt 23 & 25: Web'de 3D için Three.js (WebGL), 3D baskıda yaygın dosya formatı ise .STL'dir."
       },
@@ -364,8 +392,8 @@ cube.location = (0, 0, 1)`
         week: "F2 · Akıllı Ev",
         isFinal: true,
         q: "Farklı markalara ait akıllı ev cihazlarının birlikte çalışmasını kolaylaştıran ve Wi-Fi veya Thread üzerinden çalışan ortak standart hangisidir?",
-        opts: ["Matter", "Quickstarter", "AutoRecovery", "BitLocker"],
-        ans: 0,
+        opts: ["Zigbee", "Matter", "Z-Wave", "Bluetooth LE (BLE)"],
+        ans: 1,
         exp: "Akıllı Ev Sistemleri slayt 9: Matter, farklı üreticilerin cihazlarının uyumlu biçimde birlikte çalışmasını hedefleyen standarttır."
       },
       {
@@ -373,8 +401,8 @@ cube.location = (0, 0, 1)`
         week: "F2 · Akıllı Ev",
         isFinal: true,
         q: "İnternet bulutuna gitmeden yerel kontrol ve gelişmiş özelleştirme sunan akıllı ev platformu hangisidir?",
-        opts: ["Home Assistant", "OpenOffice Base", "Epic Games Launcher", "Adobe Maya"],
-        ans: 0,
+        opts: ["Apple Home", "Google Home", "Home Assistant", "Samsung SmartThings"],
+        ans: 2,
         exp: "Akıllı Ev Sistemleri slayt 11: Home Assistant gelişmiş özelleştirme ve ev içi yerel kontrol (local control) sunar."
       },
 
@@ -629,8 +657,8 @@ cube.location = (0, 0, 1)`
         week: "F5 · Google Dokümanlar",
         isFinal: true,
         q: "Google Dokümanlar çevrimdışı (offline) modda çalışırken belgeler ve değişiklik kuyruğu tarayıcıda hangi yapıda şifreli saklanır?",
-        opts: ["IndexedDB", "Registry", "FAT32", "SMF"],
-        ans: 0,
+        opts: ["Session Cookies", "IndexedDB", "localStorage (düz metin)", "DNS önbelleği"],
+        ans: 1,
         exp: "Google Dokümanlar slayt 4: Chrome/Edge üzerinde IndexedDB kullanılarak belgeler yerelde şifreli saklanır ve internet gelince otomatik senkronize edilir."
       },
       {
@@ -720,12 +748,12 @@ cube.location = (0, 0, 1)`
         isFinal: true,
         q: "OpenOffice 2011'de hangi vakfa devredilmiştir ve hangi açık kaynak lisansıyla Apache OpenOffice olarak yayınlanmıştır?",
         opts: [
-          "Apache Yazılım Vakfı · Apache 2.0",
           "Linux Vakfı · GPLv3",
           "Mozilla Vakfı · MPL",
+          "Apache Yazılım Vakfı · Apache 2.0",
           "Oracle Vakfı · Ticari lisans"
         ],
-        ans: 0,
+        ans: 2,
         exp: "OpenOffice slayt 5: Oracle 2011'de projeyi Apache Yazılım Vakfı'na devretti; 2012'de Apache 2.0 lisansıyla yayınlandı."
       },
 
@@ -756,8 +784,8 @@ cube.location = (0, 0, 1)`
         isFinal: true,
         isCritical: true,
         q: "Oracle Solaris'te canlı sistem ve uygulamaları gerçek zamanlı analiz edip sorun gidermeye yarayan gözlemlenebilirlik aracı hangisidir?",
-        opts: ["DTrace", "IPS", "RAID-Z", "Gatekeeper"],
-        ans: 0,
+        opts: ["IPS", "RAID-Z", "DTrace", "Solaris Zones"],
+        ans: 2,
         exp: "Oracle Solaris slayt 4 & 8: DTrace, çalışan sistemde gerçek zamanlı analiz ve sorun giderme (observability) sağlar."
       },
       {
@@ -775,8 +803,8 @@ cube.location = (0, 0, 1)`
         week: "F7 · Oracle Solaris",
         isFinal: true,
         q: "Oracle Solaris'te ağ tabanlı güvenli paket/güncelleme yönetimi yapan ve Boot Environment ile güvenli rollback sunan sistem hangisidir?",
-        opts: ["IPS (Image Packaging System)", "DTrace", "Immutable Zones", "SMF"],
-        ans: 0,
+        opts: ["DTrace", "Immutable Zones", "SMF", "IPS (Image Packaging System)"],
+        ans: 3,
         exp: "Oracle Solaris slayt 4 & 8: IPS (Image Packaging System) tek komutla sistem güncellemesi ve Boot Environment ile güvenli geri dönüş (rollback) sağlar."
       },
       {
@@ -784,8 +812,13 @@ cube.location = (0, 0, 1)`
         week: "F7 · Oracle Solaris",
         isFinal: true,
         q: "Oracle Solaris'in SPARC donanımı üzerinde buffer overflow / over-read saldırılarını donanım seviyesinde engelleyen güvenlik özelliği hangisidir?",
-        opts: ["Silicon Secured Memory", "Quickstarter", "Blueprints", "AutoRecovery"],
-        ans: 0,
+        opts: [
+          "Solaris Zones",
+          "Silicon Secured Memory",
+          "SMF (Service Management Facility)",
+          "IPS Boot Environment"
+        ],
+        ans: 1,
         exp: "Oracle Solaris slayt 7 & 9: Silicon Secured Memory, SPARC işlemci desteğiyle bellek taşma saldırılarını donanım katmanında önler."
       },
       {
@@ -793,7 +826,7 @@ cube.location = (0, 0, 1)`
         week: "F7 · Oracle Solaris",
         isFinal: true,
         q: "Oracle Solaris'in gelişim sürecinde Sun Microsystems'i 2010 yılında satın alan şirket ve Solaris 11'in temel aldığı eski işletim sistemi hangisidir?",
-        opts: ["Oracle · SunOS (Unix)", "IBM · Windows NT", "Google · Android", "Apple · Darwin"],
+        opts: ["Oracle · SunOS (Unix)", "IBM · AIX", "Red Hat · Linux", "HP · HP-UX"],
         ans: 0,
         exp: "Oracle Solaris slayt 2: 1982–91 SunOS → 1992 Solaris 2.0 (SVR4) → 2005 OpenSolaris → 2010 Oracle Sun Microsystems'i satın aldı → 2011 Solaris 11."
       },
@@ -879,8 +912,8 @@ cube.location = (0, 0, 1)`
         week: "F8 · Oyun Platformları",
         isFinal: true,
         q: "Unreal Engine 5'te sırasıyla 3D geometri ve küresel aydınlatma/yansıma sağlayan teknolojiler hangileridir?",
-        opts: ["Nanite ve Lumen", "ZFS ve DTrace", "GDScript ve Node", "Vulkan ve DirectX"],
-        ans: 0,
+        opts: ["Lumen ve Nanite", "DirectX ve Vulkan", "PhysX ve HLSL", "Nanite ve Lumen"],
+        ans: 3,
         exp: "Oyun Geliştirme Platformları slayt 15: Nanite yüksek detaylı 3D geometriler için, Lumen küresel aydınlatma ve yansımalar için kullanılır."
       },
       {
@@ -888,7 +921,7 @@ cube.location = (0, 0, 1)`
         week: "F8 · Oyun Platformları",
         isFinal: true,
         q: "Kaynak koda dokunmadan JSON veya XML gibi harici dosyalarla oyun ayarlarını değiştirmeye olanak tanıyan mimari hangisidir?",
-        opts: ["DDD (Data-Driven Design)", "OOP", "DOD / ECS", "MIT"],
+        opts: ["DDD (Data-Driven Design)", "OOP", "DOD / ECS", "MVC (Model-View-Controller)"],
         ans: 0,
         exp: "Oyun Geliştirme Platformları slayt 8: DDD (Veri Güdümlü Tasarım) oyun verilerini ve ayarlarını koddan ayırıp JSON/XML gibi dış dosyalarda tutar."
       },
@@ -975,12 +1008,12 @@ cube.location = (0, 0, 1)`
         isFinal: true,
         q: "Hollow Knight'taki 'pogo' mekaniği tek bir hareketle oyuncuya hangi iki işlevi birden sunar?",
         opts: [
+          "Yalnızca yerdeyken blok ve karşı saldırı yapar",
           "Hem havada aşağı saldırı yapar hem de sekerek hareket/boşluk aşma sağlar",
-          "Hem oyunu kaydeder hem can doldurur",
-          "Hem haritayı açar hem düşmanı dondurur",
-          "Hem dördüncü duvarı kırar hem kamerayı değiştirir"
+          "Hem haritayı günceller hem düşmanın zırhını kırar",
+          "Düşmanı geriye iterken otomatik can yeniler"
         ],
-        ans: 0,
+        ans: 1,
         exp: "Oyun Mekanikleri slayt 10: Knight havada aşağı vurduğunda düşmana/dikene çarpıp yukarı seker — tek mekanik hem savaş hem platform geçişi sağlar."
       },
       {
@@ -989,12 +1022,12 @@ cube.location = (0, 0, 1)`
         isFinal: true,
         q: "Sunumda alternatif rota ve kısayollarıyla 'başarılı level design' örneği olarak gösterilen bölüm hangisidir?",
         opts: [
-          "Elden Ring — Stormveil Castle",
           "Silent Hill f — Öte Dünya Koridorları",
-          "Metal Gear Solid — Hafıza Kartı",
-          "Shadow of Mordor — Patent Ofisi"
+          "Metal Gear Solid — Psycho Mantis Karşılaşması",
+          "God of War — Leviathan Baltası",
+          "Elden Ring — Stormveil Castle"
         ],
-        ans: 0,
+        ans: 3,
         exp: "Oyun Mekanikleri slayt 16–17: Stormveil Castle alternatif yol ve kısayollarla başarılı örnektir; Silent Hill f Öte Dünya koridorları ise tekrar ve dar alan yüzünden eleştirilen örnektir."
       },
 
@@ -1069,7 +1102,12 @@ cube.location = (0, 0, 1)`
         week: "F10 · Siber Güvenlik",
         isFinal: true,
         q: "Sadece bilinen hash imzalarını tarayan geleneksel antivirüslerin aksine davranış analizi yapıp enfekte cihazı ağdan izole edebilen çözüm hangisidir?",
-        opts: ["EDR", "VPN", "SMTP", "DNS"],
+        opts: [
+          "EDR",
+          "Geleneksel imza tabanlı antivirüs",
+          "Pasif IDS",
+          "Durağan disk şifreleme"
+        ],
         ans: 0,
         exp: "Siber Güvenlik slayt 6: EDR çözümleri (CrowdStrike Falcon, Defender EDR) canlı davranış analizi yapar ve tehditte cihazı otomatik izole eder."
       },
@@ -1078,8 +1116,8 @@ cube.location = (0, 0, 1)`
         week: "F10 · Siber Güvenlik",
         isFinal: true,
         q: "Ağ kartından geçen paketleri canlı yakalayıp PCAP olarak kaydeden ve HTTP/Telnet şifresiz şifre sızıntısını inceleyen araç hangisidir?",
-        opts: ["Wireshark", "Nessus", "VeraCrypt", "KeePass"],
-        ans: 0,
+        opts: ["Nessus", "Nmap", "Wireshark", "Wazuh"],
+        ans: 2,
         exp: "Siber Güvenlik slayt 11: Wireshark canlı sniffing ve paket analizi aracıdır; Nessus/OpenVAS ise CVE/CVSS zafiyet tarayıcısıdır."
       },
       {
@@ -1087,8 +1125,8 @@ cube.location = (0, 0, 1)`
         week: "F10 · Siber Güvenlik",
         isFinal: true,
         q: "Bulunan güvenlik açıklarını küresel CVE kayıtlarıyla eşleştirip 0–10 arası CVSS risk puanı veren zafiyet tarama araçları hangileridir?",
-        opts: ["Nessus ve OpenVAS", "Splunk ve Wazuh", "OpenVPN ve WireGuard", "BitLocker ve LUKS"],
-        ans: 0,
+        opts: ["Splunk ve Wazuh", "OpenVPN ve WireGuard", "BitLocker ve LUKS", "Nessus ve OpenVAS"],
+        ans: 3,
         exp: "Siber Güvenlik slayt 12: Tenable Nessus ve açık kaynak Greenbone OpenVAS zafiyet değerlendirmesi yapıp CVE/CVSS raporu üretir."
       },
       {
@@ -1096,8 +1134,8 @@ cube.location = (0, 0, 1)`
         week: "F10 · Siber Güvenlik",
         isFinal: true,
         q: "İki kurumsal şube ağını birbirine bağlamak (Site-to-Site VPN) için standart protokol ve modern yüksek hızlı VPN çözümü sırasıyla hangisidir?",
-        opts: ["IPsec ve WireGuard", "HTTP ve FTP", "Telnet ve SSH", "SHA-256 ve AES"],
-        ans: 0,
+        opts: ["TLS ve SSH", "IPsec ve WireGuard", "HTTPS ve SFTP", "SHA-256 ve AES-256"],
+        ans: 1,
         exp: "Siber Güvenlik slayt 9: IPsec Site-to-Site VPN standardıdır; WireGuard ise modern kriptografili hızlı VPN çözümüdür."
       },
       {
@@ -1110,6 +1148,244 @@ cube.location = (0, 0, 1)`
         exp: "Siber Güvenlik slayt 14: Durağan veriyi AES-256 ile şifrelemek için Windows'ta BitLocker, Linux'ta LUKS, taşınabilir klasörde VeraCrypt kullanılır."
       },
 
+      // === F11: YAPAY ZEKÂ UYGULAMALARI (5 BİREBİR SUNUM SORUSU + 3 PEKİŞTİRME) ===
+      {
+        id: "yzk-q-yz-1",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        isCritical: true,
+        q: "Yapay zekâ nedir?",
+        opts: [
+          "Sadece internette arama yapmak",
+          "Bilgisayarların öğrenme, tanıma, tahmin veya üretim gibi görevleri yapmasını sağlayan yöntemler",
+          "Yalnızca robotlardan oluşan teknoloji",
+          "Bir bilgisayar oyunu"
+        ],
+        ans: 1,
+        exp: "📌 Sunum Sorusu (Yapay Zekâ Uygulamaları): Yapay zekâ; bilgisayarların öğrenme, tanıma, tahmin ve üretim gibi normalde insan zekâsı gerektiren görevleri yerine getirmesini sağlayan teknoloji ve yöntemlerin genel adıdır."
+      },
+      {
+        id: "yzk-q-yz-2",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        isCritical: true,
+        q: "Aşağıdakilerden hangisi üretken yapay zekâ uygulamasına örnektir?",
+        opts: [
+          "Metin komutuyla görsel oluşturmak",
+          "Bilgisayarın fişini çekmek",
+          "Ekran parlaklığını elle ayarlamak",
+          "Klavyede yazı yazmak"
+        ],
+        ans: 0,
+        exp: "📌 Sunum Sorusu (Yapay Zekâ Uygulamaları): Üretken yapay zekâ (Generative AI), verilen komuta göre yeni metin, görsel, ses, video veya kod taslağı üretir."
+      },
+      {
+        id: "yzk-q-yz-3",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        isCritical: true,
+        q: "DeepL ve Google Translate gibi araçlar en çok hangi amaçla kullanılır?",
+        opts: [
+          "Trafik ışıklarını yönetmek",
+          "Metin ve konuşmaları farklı dillere çevirmek",
+          "Bilgisayar parçalarını üretmek",
+          "Fotoğraf basmak"
+        ],
+        ans: 1,
+        exp: "📌 Sunum Sorusu (Yapay Zekâ Uygulamaları): DeepL, Google Translate ve Microsoft Translator yapay zekâ destekli dil ve çeviri araçlarıdır."
+      },
+      {
+        id: "yzk-q-yz-4",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        isCritical: true,
+        q: "Yapay zekâdan alınan önemli bir bilgiyi kullanmadan önce ne yapmalıyız?",
+        opts: [
+          "Her zaman doğru kabul etmeliyiz",
+          "Kontrol etmeden paylaşmalıyız",
+          "Güvenilir kaynaklardan doğrulamalıyız",
+          "Kaynağı silmeliyiz"
+        ],
+        ans: 2,
+        exp: "📌 Sunum Sorusu (Yapay Zekâ Uygulamaları): Yapay zekâ emin bir dille hatalı veya uydurma bilgi üretebildiği için önemli bilgiler güvenilir ikinci kaynaktan doğrulanmalıdır."
+      },
+      {
+        id: "yzk-q-yz-5",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        isCritical: true,
+        q: "Aşağıdakilerden hangisi güvenli yapay zekâ kullanımına uygundur?",
+        opts: [
+          "Şifreleri sohbet aracına yazmak",
+          "Özel kimlik bilgilerini herkese açık araçlara yüklemek",
+          "Üretilen bilgileri kontrol etmek ve gizli verileri paylaşmamak",
+          "Her kararı yapay zekâya bırakmak"
+        ],
+        ans: 2,
+        exp: "📌 Sunum Sorusu (Yapay Zekâ Uygulamaları): Şifre/kimlik gibi kişisel veriler gizli tutulmalı ve üretilen her çıktı eleştirel biçimde kontrol edilmelidir."
+      },
+      {
+        id: "yzk-q-yz-6",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        q: "Çok katmanlı yapay sinir ağlarını kullanan ve görüntü, ses ve dil gibi karmaşık verilerde etkili olan yapay zekâ türü hangisidir?",
+        opts: [
+          "Doğal dil işleme (NLP)",
+          "Üretken yapay zekâ (Generative AI)",
+          "Kural tabanlı uzman sistem",
+          "Derin öğrenme (Deep Learning)"
+        ],
+        ans: 3,
+        exp: "Yapay Zekâ Uygulamaları slayt 6: Derin öğrenme (Deep Learning) çok katmanlı yapay sinir ağları kullanır; görüntü, ses ve dil işlemede etkilidir."
+      },
+      {
+        id: "yzk-q-yz-7",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        q: "\"Yapay zekâ\" terimi hangi yılda akademik bir araştırma alanı olarak kullanılmaya başlanmıştır ve YZ çalışma akışının 5. (son) adımı nedir?",
+        opts: [
+          "1956 · İnsan kontrolü (doğruluk ve güvenlik)",
+          "1950 · Veri toplama",
+          "1990 · Model eğitimi",
+          "2010 · Çıktı üretme"
+        ],
+        ans: 0,
+        exp: "Yapay Zekâ Uygulamaları slayt 4–5: Terim 1956'da akademik alan olarak doğdu; akış 'Veri toplama → Eğitim → Yeni girdi → Çıktı üretme → Kontrol (insan denetimi)' şeklindedir."
+      },
+      {
+        id: "yzk-q-yz-8",
+        week: "F11 · Yapay Zekâ",
+        isFinal: true,
+        q: "İyi bir yapay zekâ isteminin (prompt) 3 temel bileşeni hangi seçenekte doğru verilmiştir?",
+        opts: [
+          "Veri toplama · Eğitim · Tahmin",
+          "Hız · Kişiselleştirme · Süreklilik",
+          "Rol ve hedef · Bağlam ve seviye · Biçim ve sınır",
+          "Gizlilik · Telif · Önyargı"
+        ],
+        ans: 2,
+        exp: "Yapay Zekâ Uygulamaları slayt 15: İyi istemde (1) rol ve hedef, (2) bağlam ve seviye, (3) biçim ve sınır açıkça belirtilir."
+      },
+
+      // === F12: KURUMSAL AĞLAR VE AĞ CİHAZLARI (5 BİREBİR SUNUM SORUSU + 3 PEKİŞTİRME) ===
+      {
+        id: "yzk-q-ag-1",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        isCritical: true,
+        q: "Kampüs binaları arasında ve şehirler arası uzun hatlarda, çok düşük sinyal kaybıyla iletim için hangi kablo türü tercih edilir?",
+        opts: [
+          "Cat6 Bakır Kablo",
+          "Çok Modlu Fiber (Multi-Mode)",
+          "Tek Modlu Fiber (Single-Mode)",
+          "Cat6A Bakır Kablo"
+        ],
+        ans: 2,
+        exp: "📌 Sunum Sorusu (Kurumsal Ağlar): Tek modlu fiber, lazer tabanlı ışık sinyaliyle veriyi kilometrelerce uzağa taşır. Bakır kablo 100 metre, çok modlu fiber ise 550 metre ile sınırlıdır."
+      },
+      {
+        id: "yzk-q-ag-2",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        isCritical: true,
+        q: "Switch, Hub'dan farklı olarak veriyi yalnızca hedef porta iletir. Bunu neyi kullanarak yapar?",
+        opts: [
+          "MAC adres tablosunu",
+          "IP yönlendirme tablosunu",
+          "NAT dönüşüm kayıtlarını",
+          "DHCP adres havuzunu"
+        ],
+        ans: 0,
+        exp: "📌 Sunum Sorusu (Kurumsal Ağlar): Switch, portlarına bağlı cihazların MAC adreslerini öğrenir ve veriyi yalnızca ilgili porta gönderir. Hub ise sinyali tüm portlara kopyalar."
+      },
+      {
+        id: "yzk-q-ag-3",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        isCritical: true,
+        q: "Şirket içindeki yüzlerce Özel (Private) IP adresini, kuruma ait tek bir Genel (Public) IP adresiyle internete çıkaran teknoloji hangisidir?",
+        opts: [
+          "VLAN (Sanal Ağ)",
+          "STP (Döngü Koruması)",
+          "PoE (Ethernet Üzerinden Güç)",
+          "NAT (Ağ Adres Dönüşümü)"
+        ],
+        ans: 3,
+        exp: "📌 Sunum Sorusu (Kurumsal Ağlar): NAT, özel IP adreslerini internete çıkarken tek bir genel IP adresine dönüştürür. Böylece iç ağ dış dünyadan gizlenir."
+      },
+      {
+        id: "yzk-q-ag-4",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        isCritical: true,
+        q: "Bir Windows istemcisinde 169.254 ile başlayan bir IP adresi görülüyorsa bu ne anlama gelir?",
+        opts: [
+          "DNS alan adını çözemiyor",
+          "DHCP sunucusuna ulaşılamıyor",
+          "Güvenlik duvarı portu engelliyor",
+          "İstemci farklı bir SSID'ye bağlı"
+        ],
+        ans: 1,
+        exp: "📌 Sunum Sorusu (Kurumsal Ağlar): Bu bir APIPA adresidir. DHCP sunucusuna ulaşamayan Windows istemcisi kendine geçici bir yerel adres atar. Önce kablo ve switch bağlantısı kontrol edilir."
+      },
+      {
+        id: "yzk-q-ag-5",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        isCritical: true,
+        q: "IP adreslerine ping gidiyor, ancak web siteleri isim yazıldığında açılmıyor. İlk olarak hangi komutla test yapılmalıdır?",
+        opts: [
+          "nslookup",
+          "ipconfig /renew",
+          "ping 8.8.8.8",
+          "ping 169.254.1.1"
+        ],
+        ans: 0,
+        exp: "📌 Sunum Sorusu (Kurumsal Ağlar): IP erişimi çalıştığına göre sorun isim çözümlemededir. nslookup komutu, DNS sunucusunun alan adını çözüp çözmediğini gösterir."
+      },
+      {
+        id: "yzk-q-ag-6",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        q: "Otomatik IP dağıtımındaki DHCP DORA akışının doğru sırası hangisidir ve sunucudan DHCP NAK alan istemci ne yapar?",
+        opts: [
+          "Offer → Discover → Request → ACK; mevcut IP'yi yeniler",
+          "Discover → Request → Offer → ACK; kendine APIPA adresi atar",
+          "Request → Offer → Discover → ACK; varsayılan ağ geçidini değiştirir",
+          "Discover → Offer → Request → ACK; IP'yi sıfırlayıp DORA'yı Discover'dan baştan başlatır"
+        ],
+        ans: 3,
+        exp: "Kurumsal Ağlar slayt 10–11: DORA sırası Discover (yayın) → Offer (teklif) → Request (istek) → ACK (onay). NAK (Red) alındığında yapılandırma sıfırlanıp Discover adımından baştan başlanır."
+      },
+      {
+        id: "yzk-q-ag-7",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        q: "Kurumsal ağda yedekli kablolamada sonsuz döngüleri (loop) engelleyen Switch teknolojisi ve tüm AP'leri merkezi yönetip kesintisiz Roaming sağlayan cihaz sırasıyla hangileridir?",
+        opts: [
+          "VLAN ve AP",
+          "NAT ve Router",
+          "STP (Döngü Koruması) ve WLC (Kablosuz Ağ Denetleyicisi)",
+          "PoE ve Firewall"
+        ],
+        ans: 2,
+        exp: "Kurumsal Ağlar slayt 5 & 8: STP yedekli kablolamadaki döngüleri otomatik engeller; WLC ise tüm erişim noktalarını (AP) merkezi yöneterek IP düşmeden Roaming sağlar."
+      },
+      {
+        id: "yzk-q-ag-8",
+        week: "F12 · Kurumsal Ağlar",
+        isFinal: true,
+        q: "OSI katmanlarına göre Hub, Switch ve Router cihazlarının doğru eşleşmesi hangisidir?",
+        opts: [
+          "Hub = Katman 2 · Switch = Katman 3 · Router = Katman 1",
+          "Hub = Katman 1 · Switch = Katman 3 · Router = Katman 2",
+          "Hub = Katman 1 · Switch = Katman 2 · Router = Katman 3 (Broadcast izolasyonu sağlar)",
+          "Hub = Katman 3 · Switch = Katman 2 · Router = Katman 1"
+        ],
+        ans: 2,
+        exp: "Kurumsal Ağlar slayt 5–6: Hub (Katman 1 / fiziksel), Switch (Katman 2 / MAC tablosu), Router (Katman 3 / IP yönlendirme tablosu ve Broadcast izolasyonu)."
+      },
+
       // === VİZE KLASÖRÜ (isFinal: false — BİREBİR SUNUM SORULARI + vize.pdf ÖZET) ===
       {
         id: "yzk-q-v-1",
@@ -1117,12 +1393,12 @@ cube.location = (0, 0, 1)`
         isFinal: false,
         q: "Windows 10 ilk olarak hangi tarihte yayımlandı ve standart Home/Pro desteği ne zaman sona erdi?",
         opts: [
-          "29 Temmuz 2015 · 14 Ekim 2025",
-          "2011 · 2020",
-          "2008 · 2018",
-          "1999 · 2012"
+          "15 Ekim 2014 · 31 Aralık 2024",
+          "5 Ekim 2021 · 14 Ekim 2026",
+          "26 Ekim 2012 · 10 Ocak 2023",
+          "29 Temmuz 2015 · 14 Ekim 2025"
         ],
-        ans: 0,
+        ans: 3,
         exp: "Windows 10 sunumu: 29 Temmuz 2015'te yayımlandı, son ana sürüm 22H2 ve standart Home/Pro desteği 14 Ekim 2025'te sona erdi."
       },
       {
@@ -1132,9 +1408,9 @@ cube.location = (0, 0, 1)`
         q: "Windows 10 kurulumu için önyüklenebilir USB hazırlamada hangi iki araç kullanılabilir?",
         opts: [
           "Media Creation Tool veya ISO ile Rufus",
-          "Quickstarter ve AutoRecovery",
-          "Nmap ve Wireshark",
-          "Unity Hub ve Blender"
+          "Disk Birleştirici (Defrag) ve chkdsk",
+          "Aygıt Yöneticisi ve Kayıt Defteri (Regedit)",
+          "Görev Yöneticisi ve Olay Görüntüleyici"
         ],
         ans: 0,
         exp: "Windows 10 sunumu: Microsoft Media Creation Tool veya ISO dosyasıyla birlikte Rufus kullanılır."
@@ -1208,13 +1484,8 @@ cube.location = (0, 0, 1)`
         week: "Vize · İşletim Sistemleri",
         isFinal: false,
         q: "vize.pdf'e göre bir sabit diskte (HDD) hangi bad sector türü yazılım/onarma aracıyla (chkdsk /r) düzeltilebilir?",
-        opts: [
-          "Mantıksal Bad Sector",
-          "Fiziksel Bad Sector",
-          "Manyetik plaka kırığı",
-          "Hiçbiri düzeltilemez"
-        ],
-        ans: 0,
+        opts: ["Fiziksel Bad Sector", "Manyetik plaka çizilmesi", "Mantıksal Bad Sector", "Kafa çarpması (Head Crash)"],
+        ans: 2,
         exp: "vize.pdf s.5–6: Fiziksel bad sector düzeltilemez (disk değişir); dosya sistemi hatası kaynaklı mantıksal bad sector ise chkdsk /r ile onarılabilir."
       },
       {
@@ -1443,7 +1714,11 @@ cube.location = (0, 0, 1)`
       { id: "yzk-t20", week: "F10 · Siber Güvenlik", isFinal: true, statement: "İndirilen kurulum dosyasının SHA-256 hash değerini doğrulamak CIA üçlüsündeki Bütünlük (Integrity) ilkesiyle ilgilidir.", isTrue: true, reason: "Doğru! Dosyanın yolda değiştirilmediğini ve orijinal olduğunu kanıtlar." },
       { id: "yzk-t21", week: "Vize · VTYS & Sıkıştırma", isFinal: false, statement: "Parola korumalı klasik .ZIP dosyasında parola bilinmese bile içindeki dosya adları ve klasör yapısı görülebilir.", isTrue: true, reason: "Doğru! Başlık şifreleme ('Encrypt File Names') .7z ve RAR5 formatlarında bulunur." },
       { id: "yzk-t22", week: "Vize · IoT & Ödeme", isFinal: false, statement: "Tokenizasyon matematiksel olarak anahtarla geri çözülebilen şifreleme (encryption) ile aynı şeydir.", isTrue: false, reason: "Şifreleme geri çözülebilir; Tokenizasyon formülsüz ve geri döndürülemez rastgele kod üretir (Token Vault)." },
-      { id: "yzk-t23", week: "Vize · İşletim Sistemleri", isFinal: false, statement: "Android Inc.'i 2005 yılında satın alan şirket Microsoft'tur.", isTrue: false, reason: "Tarihçe slaydına (s.4) göre Android Inc.'i 2005'te Google satın almıştır (sunumun cevap slaydında B yazım hatası var)." }
+      { id: "yzk-t23", week: "Vize · İşletim Sistemleri", isFinal: false, statement: "Android Inc.'i 2005 yılında satın alan şirket Microsoft'tur.", isTrue: false, reason: "Tarihçe slaydına (s.4) göre Android Inc.'i 2005'te Google satın almıştır (sunumun cevap slaydında B yazım hatası var)." },
+      { id: "yzk-t24", week: "F11 · Yapay Zekâ", isFinal: true, statement: "Yapay zekâ araçları emin bir dille yanıt verdiğinde kaynak doğrulaması yapmaya gerek kalmaz.", isTrue: false, reason: "YZ yanlış veya uydurma bilgi üretebilir; kritik veriler mutlaka güvenilir ikinci kaynaktan doğrulanmalıdır." },
+      { id: "yzk-t25", week: "F12 · Kurumsal Ağlar", isFinal: true, isCritical: true, statement: "Bakır Cat6 kablo 550 metreye, Çok Modlu Fiber (Multi-Mode) ise en fazla 100 metreye kadar veri taşır.", isTrue: false, reason: "Tam tersi! Cat6/Cat6A bakır en fazla 100 m, Çok Modlu Fiber 550 m, Tek Modlu Fiber ise kilometrelerce mesafeye iletim yapar." },
+      { id: "yzk-t26", week: "F12 · Kurumsal Ağlar", isFinal: true, isCritical: true, statement: "Windows bir istemcide 169.254.x.x (APIPA) IP adresi görülmesi DNS sunucusunun alan adını çözemediğini gösterir.", isTrue: false, reason: "APIPA (169.254.x.x), istemcinin DHCP sunucusuna ulaşamadığını gösterir; DNS sorunu için IP'ye ping gider ama isim açılmaz (nslookup)." },
+      { id: "yzk-t27", week: "F12 · Kurumsal Ağlar", isFinal: true, statement: "Router (Katman 3), Switch'lerin aksine genel yayın (Broadcast) mesajlarını başka ağlara sızdırmaz ve farklı ağları IP yönlendirme tablosuyla bağlar.", isTrue: true, reason: "Doğru! Broadcast izolasyonu sağlayarak gereksiz trafik yükünün diğer şubeleri yavaşlatmasını önler." }
     ],
     flashcards: [
       { id: "yzk-fc1", week: "F1 · 3D Yazılım", front: "FBX vs OBJ vs STL vs glTF?", back: "FBX: model+rig+animasyon | OBJ: geometri+UV (animasyon sınırlı) | STL: 3D baskı | GLB/glTF: web/gerçek zamanlı." },
@@ -1477,11 +1752,17 @@ cube.location = (0, 0, 1)`
       { id: "yzk-fc29", week: "F10 · Siber Güvenlik", front: "CIA Üçlüsü & Örnekleri?", back: "Gizlilik (AES/VPN/MFA) · Bütünlük (SHA-256 hash/imza) · Erişilebilirlik (3-2-1 yedek/DDoS/yama)." },
       { id: "yzk-fc30", week: "F10 · Siber Güvenlik", front: "IDS vs IPS vs SIEM?", back: "IDS: pasif izleme + alarm | IPS: in-line aktif engelleme | SIEM (Splunk/Wazuh): merkezi log + korelasyon." },
       { id: "yzk-fc31", week: "F10 · Siber Güvenlik", front: "Nmap · Wireshark · Nessus/OpenVAS?", back: "Nmap: port/servis/OS tarama | Wireshark: canlı paket/PCAP analizi | Nessus/OpenVAS: CVE/CVSS zafiyet tarama." },
-      { id: "yzk-fc32", week: "Vize · Karma", front: "Vize kritik kısaltmalar: OTA, MQTT, PCI-DSS, Gatekeeper?", back: "OTA: kablosuz güncelleme | MQTT: IoT protokolü (1883) | PCI-DSS: kart veri güvenliği (12 kural) | Gatekeeper: macOS imzasız uygulama engeli." }
+      { id: "yzk-fc32", week: "Vize · Karma", front: "Vize kritik kısaltmalar: OTA, MQTT, PCI-DSS, Gatekeeper?", back: "OTA: kablosuz güncelleme | MQTT: IoT protokolü (1883) | PCI-DSS: kart veri güvenliği (12 kural) | Gatekeeper: macOS imzasız uygulama engeli." },
+      { id: "yzk-fc33", week: "F11 · Yapay Zekâ", front: "ML vs DL vs NLP vs Üretken YZ?", back: "ML: örnek veriden öğrenme | DL: çok katmanlı sinir ağları | NLP: insan dili analizi/çeviri | GenAI: yeni metin/görsel/ses/kod üretme." },
+      { id: "yzk-fc34", week: "F11 · Yapay Zekâ", front: "İyi istemin 3 bileşeni & YZ 5 adımlı akışı?", back: "İstem: Rol/hedef + Bağlam/seviye + Biçim/sınır. Akış: Veri → Eğitim → Yeni girdi → Çıktı → İnsan kontrolü." },
+      { id: "yzk-fc35", week: "F12 · Kurumsal Ağlar", front: "Cat6 vs Multi-Mode Fiber vs Single-Mode Fiber?", back: "Cat6 bakır: max 100 m (1–10 Gbps, PoE) | Multi-Mode: 550 m (bina içi) | Single-Mode: km'lerce (lazer, kampüs/şehirler arası)." },
+      { id: "yzk-fc36", week: "F12 · Kurumsal Ağlar", front: "Hub (L1) vs Switch (L2) vs Router (L3)?", back: "Hub: tüm portlara kopyalar | Switch: MAC tablosu + VLAN + STP | Router: IP yönlendirme + Default Gateway + Broadcast izolasyonu." },
+      { id: "yzk-fc37", week: "F12 · Kurumsal Ağlar", front: "NAT · VLAN · STP · PoE · WLC?", back: "NAT: Private→Public IP | VLAN: mantıksal ağ izolasyonu | STP: döngü koruması | PoE: Ethernet'ten güç | WLC: merkezi AP/Roaming." },
+      { id: "yzk-fc38", week: "F12 · Kurumsal Ağlar", front: "DHCP DORA · NAK · APIPA · nslookup?", back: "DORA: Discover→Offer→Request→ACK | NAK: sıfırla, Discover'dan başla | APIPA 169.254.x.x: DHCP yok | nslookup: DNS testi." }
     ],
     cheatSheets: [
       {
-        title: "10 Final Sunumu — Tek Bakışta Sınav Özeti",
+        title: "12 Final Sunumu — Tek Bakışta Sınav Özeti",
         rows: [
           ["F1 · 3D Yazılım Sistemleri", "Poligonal/NURBS/Heykel · Rigging & Skinning · Time.deltaTime · bpy · Three.js · GLSL/HLSL · FBX/OBJ/GLB/STL/USD (5 soru)"],
           ["F2 · Akıllı Ev Sistemleri", "Sensör → Hub → Aktüatör · Wi-Fi/BLE/Zigbee/Z-Wave/Thread · Matter · Home Assistant · Tetikleyici+Koşul+Eylem (5 soru)"],
@@ -1492,7 +1773,9 @@ cube.location = (0, 0, 1)`
           ["F7 · Oracle Solaris", "SunOS → 2010 Oracle · ZFS (16 EB, RAID-Z) · Zones · DTrace · SMF · IPS (rollback) · Silicon Secured Memory"],
           ["F8 · Oyun Platformları", "OOP / DOD-ECS / DDD · Godot (MIT %0) · Unity (C#) · Unreal (Nanite/Lumen, UE6 Verse) · GameMaker (saf 2D GML) (5 soru)"],
           ["F9 · Oyun Mekanikleri", "Girdi+Kural+Geri bildirim · Psycho Mantis · Leviathan Baltası · Pogo · Stormveil Castle · Nemesis US10926179B2 (5 soru)"],
-          ["F10 · Siber Güvenlik", "CIA (SHA-256=Bütünlük) · EDR · Firewall · IDS vs IPS · Nmap/Wireshark/Nessus · BitLocker/LUKS · SIEM (Splunk/Wazuh) · 3-2-1 (5 soru)"]
+          ["F10 · Siber Güvenlik", "CIA (SHA-256=Bütünlük) · EDR · Firewall · IDS vs IPS · Nmap/Wireshark/Nessus · BitLocker/LUKS · SIEM (Splunk/Wazuh) · 3-2-1 (5 soru)"],
+          ["F11 · Yapay Zekâ", "1956 · ML/DL/NLP/GenAI · ChatGPT/Gemini/Copilot · Canva/Firefly/DALL·E · DeepL · Deepfake · 3'lü istem (5 soru)"],
+          ["F12 · Kurumsal Ağlar", "LAN/WLAN/MAN/WAN · Cat6 100m / MM 550m / SM km · Hub/Switch(MAC/VLAN/STP)/Router · NAT · WLC · DORA/APIPA/nslookup (5 soru)"]
         ]
       },
       {
@@ -1505,7 +1788,9 @@ cube.location = (0, 0, 1)`
           ["Nanite vs Lumen (UE5)", "Nanite: 3D geometri · Lumen: küresel aydınlatma ve yansımalar"],
           ["analogRead vs analogWrite", "analogRead(A0): 0–1023 (10-bit giriş) · analogWrite(pin): 0–255 (8-bit PWM çıkış)"],
           ["ZIP vs 7z/RAR5 Güvenliği", "Klasik ZIP dosya adlarını açık gösterir · 7z/RAR5 başlığı da şifreler (Encrypt File Names)"],
-          ["Ayrık vs Katı (Solid) Arşiv", "Ayrık: izole hata, hızlı erişim · Katı: en yüksek sıkıştırma, tek dosya için öncekiler çözülür"]
+          ["Ayrık vs Katı (Solid) Arşiv", "Ayrık: izole hata, hızlı erişim · Katı: en yüksek sıkıştırma, tek dosya için öncekiler çözülür"],
+          ["Hub vs Switch vs Router", "Hub (L1): herkese kopyalar · Switch (L2): MAC tablosuyla hedef porta · Router (L3): IP yönlendirme & Broadcast izolasyonu"],
+          ["APIPA (169.254) vs DNS (nslookup)", "169.254.x.x: DHCP'ye ulaşılamıyor (kablo/switch kontrol) · IP ping var ama isim açılmıyor: nslookup DNS testi"]
         ]
       },
       {
@@ -1691,6 +1976,39 @@ cube.location = (0, 0, 1)`
         "Hash doğrulaması Bütünlük (Integrity) ilkesidir."
       ],
       examTip: "5 birebir soru: SHA-256=Bütünlük, IPS=engelleme, Nmap=port tarama, SIEM=merkezi log, 3-2-1 '1'=off-site."
+    },
+    "yzk-f11": {
+      intro: "Yapay zekâ; verilerden örüntü öğrenen, sınıflandırma/tahmin yapan ve yeni içerik üretebilen teknolojilerin bütünüdür. Amaç yalnız kullanmak değil, bilinçli ve doğrulayarak kullanmaktır.",
+      concepts: [
+        "ML (örnek veriden öğrenme), DL (çok katmanlı yapay sinir ağları), NLP (dil işleme), GenAI (yeni içerik üretme).",
+        "Araç grupları: sohbet (ChatGPT, Gemini, Copilot), görsel (Canva, Adobe Firefly, DALL·E), çeviri (DeepL, Google/Microsoft Translate).",
+        "İstem (prompt) yapısı: Rol ve hedef · Bağlam ve seviye · Biçim ve sınır."
+      ],
+      steps: [
+        "Veri toplama → Eğitim → Yeni girdi → Çıktı üretme → İnsan kontrolü (doğruluk & güvenlik)."
+      ],
+      pitfalls: [
+        "YZ emin dille yanlış/uydurma bilgi üretebilir; kritik kararları yalnız YZ yanıtına dayandırma.",
+        "Şifre, kimlik ve özel belgeleri herkese açık araçlara asla yükleme; Deepfake ve telif haklarına dikkat et."
+      ],
+      examTip: "5 birebir soru temel ve temiz: YZ tanımı, görsel üretim=GenAI, DeepL/Translate=çeviri, güvenilir kaynaktan doğrula, gizli verileri paylaşma."
+    },
+    "yzk-f12": {
+      intro: "Kurumsal ağlar; fiziksel kablolama, Katman 1–3 donanımları, güvenlik/NAT katmanı, merkezi Wi-Fi ve otomatik IP dağıtımını (DHCP) uçtan uca birleştirir.",
+      concepts: [
+        "Kablo sınırları: Cat6/Cat6A bakır = max 100 m (PoE) · Çok Modlu Fiber = 550 m · Tek Modlu Fiber = km'lerce (lazer).",
+        "Cihazlar: Hub (L1), Switch (L2 — MAC tablosu, VLAN, STP), Router (L3 — Routing Table, Default Gateway, Broadcast izolasyonu).",
+        "Firewall (Stateful Inspection), NAT (Private→Public IP), AP (PoE + çoklu SSID/VLAN) ve WLC (merkezi yönetim + Roaming)."
+      ],
+      steps: [
+        "DHCP DORA: Discover → Offer → Request → ACK (NAK gelirse IP sıfırlanıp Discover'dan başlanır).",
+        "5 adımlı arıza: 1) Kablo/port → 2) ipconfig /renew (APIPA) → 3) Gateway & 8.8.8.8 ping → 4) nslookup → 5) Firewall log."
+      ],
+      pitfalls: [
+        "169.254.x.x (APIPA) DNS değil DHCP ulaşılamıyor demektir!",
+        "Switch MAC tablosu kullanır, Router IP yönlendirme tablosu; Cat6 100 m, Çok Modlu 550 m, Tek Modlu km'lerce."
+      ],
+      examTip: "Bu sunumun 5 sorusu çok net sınav sorusu adayı: Single-Mode Fiber, MAC tablosu, NAT, APIPA (DHCP yok) ve nslookup!"
     },
     "yzk-v1": {
       intro: "Vize klasöründeki vize.pdf, Windows 10, macOS ve Android sunumlarının yüksek verimli özetidir.",
