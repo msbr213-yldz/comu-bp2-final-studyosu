@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VT I · Chen Notasyonu &amp; ER / EER Sembol Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070913;
+      --panel: rgba(15, 22, 42, 0.92);
+      --border: rgba(148, 163, 184, 0.2);
+      --border-strong: rgba(148, 163, 184, 0.36);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Figtree", system-ui, -apple-system, sans-serif;
+      --head: "Montserrat", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 34%),
+        radial-gradient(circle at 86% 12%, rgba(167, 139, 250, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 96%, rgba(52, 211, 153, 0.08), transparent 40%),
+        var(--bg);
+      line-height: 1.54;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 19, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); }
+    .brand h1 { margin: 0; font-family: var(--head); font-size: 16.5px; }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text);
+      font-size: 12.6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-link:hover { border-color: var(--border-strong); background: rgba(51, 65, 85, 0.8); }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 18px 64px; }
+
+    .hero {
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.11)), var(--panel);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .hero small { font-size: 11px; font-weight: 800; letter-spacing: 0.09em; color: var(--accent); display: block; margin-bottom: 4px; }
+    .hero h2 { margin: 0 0 6px; font-family: var(--head); font-size: 22px; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 13.6px; max-width: 78ch; }
+
+    .section-title {
+      margin: 24px 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--head);
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 13px;
+    }
+    .sym-card {
+      padding: 14px 15px;
+      border-radius: 15px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .svg-stage {
+      height: 112px;
+      border-radius: 11px;
+      background: #040710;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .svg-stage svg { width: 100%; height: 100%; max-width: 260px; overflow: visible; }
+    .sym-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .sym-head h3 { margin: 0; font-size: 14.6px; font-weight: 700; color: #f8fafc; }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .badge.sky { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+    .badge.amber { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.14); color: #fde68a; }
+    .badge.emerald { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+    .badge.violet { border-color: rgba(167, 139, 250, 0.45); background: rgba(167, 139, 250, 0.15); color: #ddd6fe; }
+
+    .sym-desc { margin: 0; font-size: 12.8px; color: #e2e8f0; }
+    .sym-map {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.78);
+      border-left: 3px solid var(--emerald);
+      font-size: 12px;
+      color: #d1fae5;
+    }
+    .sym-map code {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-family: var(--mono);
+      font-size: 11.2px;
+    }
+
+    /* Quick 5-Q Quiz */
+    .quiz-wrap { margin-top: 26px; display: grid; gap: 11px; }
+    .q-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+    }
+    .q-card p { margin: 0 0 9px; font-size: 13.6px; font-weight: 700; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; }
+    .q-opt {
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(6, 10, 20, 0.78);
+      color: #e2e8f0;
+      font-family: var(--sans);
+      font-size: 12.6px;
+      cursor: pointer;
+    }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt.ok { border-color: rgba(52, 211, 153, 0.75); background: rgba(52, 211, 153, 0.16); color: #d1fae5; }
+    .q-opt.bad { border-color: rgba(251, 113, 133, 0.75); background: rgba(251, 113, 133, 0.15); color: #ffe4e6; }
+    .q-exp { margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 12.4px; }
+    .q-exp.ok { background: rgba(52, 211, 153, 0.12); color: #a7f3d0; }
+    .q-exp.bad { background: rgba(251, 113, 133, 0.12); color: #fecdd3; }
+    .quiz-score {
+      margin-left: auto;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.4px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="index.html?course=vt1&mode=notes" class="btn-link">← Ana Portala Dön</a>
+        <a href="vt_normalizasyon.html" class="btn-link">📐 1NF→3NF (5+5)</a>
+        <a href="vt_sql_kaliplari.html" class="btn-link">🧾 SQL Kalıpları</a>
+        <a href="vt_lab.html" class="btn-link">🗄️ VT Sanal Lab</a>
+        <div>
+          <small>BLG-2101 · H2–H4 ER / EER HIZLI BAŞVURU</small>
+          <h1>🔷 Chen Notasyonu &amp; Sembol Rehberi</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <small>SINAV KÂĞIDINDA HANGİ ŞEKİL NE ANLAMA GELİYOR?</small>
+      <h2>17 Temel Sembol (Chen + EER + Kaz Ayağı) &amp; Tabloya Çeviri Kuralları</h2>
+      <p>Her kartta şeklin gerçek çizimini, ne işe yaradığını ve en önemlisi <strong>"bu sembolü görünce SQL/tabloya nasıl çevireceğim?"</strong> kuralını tek bakışta görebilirsin. En altta <strong>60 saniyelik 5 soruluk sembol testi</strong> var.</p>
+    </section>
+
+    <div id="sectionsRoot"></div>
+
+    <h2 class="section-title">
+      <span>🎯 60sn Hızlı Sembol Testi</span>
+      <span class="quiz-score" id="quizScore">Doğru: 0/5</span>
+    </h2>
+    <div class="quiz-wrap" id="quizRoot"></div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SECTIONS = [
+        {
+          title: "1. Varlıklar (Entities)",
+          badge: "2 Sembol",
+          badgeCls: "sky",
+          items: [
+            {
+              name: "Güçlü Varlık (Strong Entity)",
+              tag: "Tek Dikdörtgen",
+              svg: `<svg viewBox="0 0 220 90">
+                <rect x="35" y="18" width="150" height="54" rx="3" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="110" y="50" text-anchor="middle" fill="#f8fafc" font-family="Montserrat, sans-serif" font-weight="700" font-size="14">ÖĞRENCİ</text>
+              </svg>`,
+              desc: "Tek başına var olabilen ve kendi <strong>benzersiz Birincil Anahtarına (PK)</strong> sahip ana nesne/kavramdır.",
+              map: "<strong>Tabloya çevir:</strong> Doğrudan ayrı bir tablo olur: <code>Ogrenci(ogr_no [PK], ...)</code>."
+            },
+            {
+              name: "Zayıf Varlık (Weak Entity)",
+              tag: "Çift Dikdörtgen",
+              svg: `<svg viewBox="0 0 220 90">
+                <rect x="28" y="14" width="164" height="62" rx="3" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="2.2"/>
+                <rect x="36" y="22" width="148" height="46" rx="2" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2.2"/>
+                <text x="110" y="50" text-anchor="middle" fill="#fef3c7" font-family="Montserrat, sans-serif" font-weight="700" font-size="13">SİPARİŞ KALEMİ</text>
+              </svg>`,
+              desc: "Kendi başına tam PK'si olmayan, varlığı <strong>güçlü (sahip) bir varlığa bağlı</strong> olan varlıktır (örn. Sipariş → Kalem, Çalışan → Bakmakla Yükümlü).",
+              map: "<strong>Tabloya çevir:</strong> Sahibinin PK'si <code>FK</code> olarak eklenir ve kendi kısmi anahtarıyla <strong>bileşik PK</strong> olur."
+            }
+          ]
+        },
+        {
+          title: "2. Nitelikler / Özellikler (Attributes)",
+          badge: "6 Sembol",
+          badgeCls: "amber",
+          items: [
+            {
+              name: "Basit (Atomik) Nitelik",
+              tag: "Tek Elips",
+              svg: `<svg viewBox="0 0 220 90">
+                <ellipse cx="110" cy="45" rx="72" ry="26" fill="rgba(148,163,184,0.12)" stroke="#cbd5e1" stroke-width="2.2"/>
+                <text x="110" y="50" text-anchor="middle" fill="#f8fafc" font-family="Figtree, sans-serif" font-weight="700" font-size="14">ad_soyad</text>
+              </svg>`,
+              desc: "Daha küçük parçalara bölünmeyen, her satırda tek bir değer tutan standart özelliktir (ad, fiyat, tarih).",
+              map: "<strong>Tabloya çevir:</strong> Bulunduğu varlığın tablosunda <strong>tek sütun</strong> olur."
+            },
+            {
+              name: "Birincil Anahtar (Key / PK)",
+              tag: "Altı Düz Çizgili Elips",
+              svg: `<svg viewBox="0 0 220 90">
+                <ellipse cx="110" cy="45" rx="72" ry="26" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="2.4"/>
+                <text x="110" y="48" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" text-decoration="underline">ogr_no</text>
+              </svg>`,
+              desc: "Tablodaki her satırı benzersiz şekilde ayırt eden, <strong>NULL olamayan</strong> anahtar niteliktir.",
+              map: "<strong>Tabloya çevir:</strong> <code>PRIMARY KEY</code> (<code>PK</code>) olarak tanımlanır."
+            },
+            {
+              name: "Kısmi Anahtar (Discriminator)",
+              tag: "Altı Kesikli Çizgili Elips",
+              svg: `<svg viewBox="0 0 220 90">
+                <ellipse cx="110" cy="45" rx="76" ry="26" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2.2"/>
+                <text x="110" y="47" text-anchor="middle" fill="#fef3c7" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13.5">kalem_no</text>
+                <line x1="74" y1="53" x2="146" y2="53" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"/>
+              </svg>`,
+              desc: "<strong>Zayıf varlıkta</strong> aynı sahibin kayıtlarını birbirinden ayıran anahtardır; tek başına tüm tabloda benzersiz değildir.",
+              map: "<strong>Tabloya çevir:</strong> <code>PRIMARY KEY (siparis_no, kalem_no)</code>."
+            },
+            {
+              name: "Çok Değerli Nitelik (Multivalued)",
+              tag: "Çift Elips",
+              svg: `<svg viewBox="0 0 220 90">
+                <ellipse cx="110" cy="45" rx="80" ry="30" fill="rgba(251,113,133,0.08)" stroke="#fb7185" stroke-width="2.1"/>
+                <ellipse cx="110" cy="45" rx="70" ry="22" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="2.1"/>
+                <text x="110" y="50" text-anchor="middle" fill="#fecdd3" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">telefonlar</text>
+              </svg>`,
+              desc: "Tek bir kayıt için <strong>birden fazla değer</strong> alabilen özelliktir (bir öğrencinin birden çok telefonu/dili olması).",
+              map: "<strong>Tabloya çevir (1NF!):</strong> <strong>AYRI TABLO açılır!</strong> <code>OgrTel(ogr_no [PK·FK], tel [PK])</code>."
+            },
+            {
+              name: "Türetilmiş Nitelik (Derived)",
+              tag: "Kesikli Elips",
+              svg: `<svg viewBox="0 0 220 90">
+                <ellipse cx="110" cy="45" rx="68" ry="26" fill="rgba(167,139,250,0.09)" stroke="#a78bfa" stroke-width="2.3" stroke-dasharray="6,5"/>
+                <text x="110" y="50" text-anchor="middle" fill="#ddd6fe" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">yas</text>
+              </svg>`,
+              desc: "Başka bir sütundan hesaplanarak bulunabilen özelliktir (ör. <code>yas</code> ← <code>dogum_tarihi</code>, <code>satir_tutar</code> ← <code>adet × fiyat</code>).",
+              map: "<strong>Tabloya çevir:</strong> Genelde <strong>sütun olarak TUTULMAZ</strong>; SQL'de sorgu anında hesaplanır."
+            },
+            {
+              name: "Bileşik Nitelik (Composite)",
+              tag: "Dallanan Elips",
+              svg: `<svg viewBox="0 0 220 96">
+                <ellipse cx="110" cy="24" rx="44" ry="15" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
+                <text x="110" y="29" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700">adres</text>
+                <line x1="88" y1="36" x2="54" y2="58" stroke="#94a3b8" stroke-width="1.8"/>
+                <line x1="132" y1="36" x2="166" y2="58" stroke="#94a3b8" stroke-width="1.8"/>
+                <ellipse cx="52" cy="72" rx="34" ry="14" fill="rgba(148,163,184,0.12)" stroke="#cbd5e1" stroke-width="1.8"/>
+                <text x="52" y="76" text-anchor="middle" fill="#f1f5f9" font-size="11.5">il</text>
+                <ellipse cx="168" cy="72" rx="34" ry="14" fill="rgba(148,163,184,0.12)" stroke="#cbd5e1" stroke-width="1.8"/>
+                <text x="168" y="76" text-anchor="middle" fill="#f1f5f9" font-size="11.5">ilce</text>
+              </svg>`,
+              desc: "Anlamlı alt parçalara ayrılabilen özelliktir (<code>adres</code> → <code>il, ilce, posta_kod</code>).",
+              map: "<strong>Tabloya çevir:</strong> Üst elips (<code>adres</code>) yazılmaz; <strong>yalnız alt parçalar</strong> ayrı sütun olur."
+            }
+          ]
+        },
+        {
+          title: "3. İlişkiler, Katılım & Kardinalite",
+          badge: "5 Sembol",
+          badgeCls: "emerald",
+          items: [
+            {
+              name: "Normal İlişki (Relationship)",
+              tag: "Tek Baklava",
+              svg: `<svg viewBox="0 0 220 90">
+                <polygon points="110,12 182,45 110,78 38,45" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2.4"/>
+                <text x="110" y="50" text-anchor="middle" fill="#d1fae5" font-family="Figtree, sans-serif" font-weight="700" font-size="13">SATIN ALIR</text>
+              </svg>`,
+              desc: "İki (veya daha fazla) güçlü varlığın birbiriyle kurduğu mantıksal bağı gösterir. Genelde fiil olarak adlandırılır.",
+              map: "<strong>Tabloya çevir:</strong> Kardinaliteye göre (<code>1:N</code> ise <code>FK</code>, <code>M:N</code> ise ara tablo) dönüşür."
+            },
+            {
+              name: "Tanımlayıcı İlişki (Identifying)",
+              tag: "Çift Baklava",
+              svg: `<svg viewBox="0 0 220 90">
+                <polygon points="110,8 190,45 110,82 30,45" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="2.1"/>
+                <polygon points="110,18 173,45 110,72 47,45" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2.1"/>
+                <text x="110" y="49" text-anchor="middle" fill="#fef3c7" font-size="12.5" font-weight="700">SAHİPTİR</text>
+              </svg>`,
+              desc: "Bir <strong>güçlü varlık</strong> ile ona bağlı <strong>zayıf varlığı</strong> bağlayan ilişkidir. Zayıf varlığın PK'si bu bağ üzerinden oluşur.",
+              map: "<strong>Tabloya çevir:</strong> Güçlü varlığın PK'si, zayıf varlık tablosuna <strong><code>PK·FK</code></strong> olarak geçer."
+            },
+            {
+              name: "Kısmi vs Tam Katılım",
+              tag: "Tek / Çift Çizgi",
+              svg: `<svg viewBox="0 0 240 90">
+                <rect x="8" y="25" width="60" height="40" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="38" y="49" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">MÜŞT.</text>
+                <line x1="68" y1="45" x2="98" y2="45" stroke="#cbd5e1" stroke-width="2.2"/>
+                <polygon points="120,20 144,45 120,70 96,45" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
+                <text x="120" y="49" text-anchor="middle" fill="#d1fae5" font-size="10" font-weight="700">VERİR</text>
+                <line x1="142" y1="41" x2="172" y2="41" stroke="#fbbf24" stroke-width="2.2"/>
+                <line x1="142" y1="49" x2="172" y2="49" stroke="#fbbf24" stroke-width="2.2"/>
+                <rect x="172" y="25" width="60" height="40" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="202" y="49" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">SİP.</text>
+                <text x="83" y="34" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Kısmi</text>
+                <text x="157" y="31" text-anchor="middle" fill="#fde68a" font-size="9.5">Tam</text>
+              </svg>`,
+              desc: "<strong>Tek çizgi (kısmi):</strong> Opsiyoneldir (her müşteri sipariş vermek zorunda değil). <strong>Çift çizgi (tam):</strong> Zorunludur (her sipariş bir müşteriye ait olmalı).",
+              map: "<strong>Tabloya çevir:</strong> Tam katılım olan tarafta <code>FK</code> sütunu <strong><code>NOT NULL</code></strong> yapılır."
+            },
+            {
+              name: "1 : N İlişkisi (Bir-Çok)",
+              tag: "1 ↔ N",
+              svg: `<svg viewBox="0 0 240 90">
+                <rect x="8" y="25" width="62" height="40" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="39" y="49" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">BÖLÜM</text>
+                <line x1="70" y1="45" x2="97" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="84" y="37" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13">1</text>
+                <polygon points="120,21 143,45 120,69 97,45" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
+                <text x="120" y="49" text-anchor="middle" fill="#d1fae5" font-size="10" font-weight="700">İÇERİR</text>
+                <line x1="143" y1="45" x2="170" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="157" y="37" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13">N</text>
+                <rect x="170" y="25" width="62" height="40" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="201" y="49" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">ÖĞR.</text>
+              </svg>`,
+              desc: "Bir bölümde çok öğrenci vardır; bir öğrenci yalnız 1 bölüme bağlıdır.",
+              map: "<strong>Banko kural:</strong> <code>1</code> tarafının PK'si (<code>bolum_kod</code>), <strong><code>N</code> tarafına (<code>Ogrenci</code>) <code>FK</code></strong> olarak eklenir!"
+            },
+            {
+              name: "M : N İlişkisi (Çok-Çok)",
+              tag: "M ↔ N",
+              svg: `<svg viewBox="0 0 240 90">
+                <rect x="8" y="25" width="62" height="40" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="39" y="49" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">ÖĞR.</text>
+                <line x1="70" y1="45" x2="97" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="84" y="37" text-anchor="middle" fill="#f472b6" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13">M</text>
+                <polygon points="120,21 143,45 120,69 97,45" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
+                <text x="120" y="49" text-anchor="middle" fill="#d1fae5" font-size="10" font-weight="700">ALIR</text>
+                <line x1="143" y1="45" x2="170" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="157" y="37" text-anchor="middle" fill="#f472b6" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13">N</text>
+                <rect x="170" y="25" width="62" height="40" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="201" y="49" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">DERS</text>
+              </svg>`,
+              desc: "Bir öğrenci çok ders alır; bir dersi çok öğrenci alır. (İlişkinin üzerinde <code>notu</code> gibi nitelikler olabilir.)",
+              map: "<strong>Banko kural:</strong> Mutlaka <strong>YENİ ARA TABLO</strong> açılır: <code>Kayit(ogr_no [PK·FK], ders_kod [PK·FK], notu)</code>."
+            }
+          ]
+        },
+        {
+          title: "4. EER (Kalıtım) &amp; Kaz Ayağı (Crow's Foot) Hızlı Çeviri",
+          badge: "4 Sembol",
+          badgeCls: "violet",
+          items: [
+            {
+              name: "Ayrık Kalıtım (Disjoint)",
+              tag: "Çember içinde d",
+              svg: `<svg viewBox="0 0 220 96">
+                <rect x="65" y="4" width="90" height="24" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="1.8"/>
+                <text x="110" y="20" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">ÇALIŞAN</text>
+                <line x1="110" y1="28" x2="110" y2="39" stroke="#cbd5e1" stroke-width="1.8"/>
+                <circle cx="110" cy="51" r="12" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2"/>
+                <text x="110" y="55" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13">d</text>
+                <line x1="100" y1="59" x2="58" y2="73" stroke="#cbd5e1" stroke-width="1.8"/>
+                <line x1="120" y1="59" x2="162" y2="73" stroke="#cbd5e1" stroke-width="1.8"/>
+                <rect x="20" y="72" width="76" height="20" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="58" y="86" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">SAATLİK</text>
+                <rect x="124" y="72" width="76" height="20" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="162" y="86" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">MAAŞLI</text>
+              </svg>`,
+              desc: "Bir üst tür kaydı alt türlerden <strong>en fazla birine</strong> ait olabilir (ya Saatlik ya Maaşlı, ikisi birden olamaz).",
+              map: "<strong>İpucu:</strong> <code>d</code> = <em>disjoint</em> (birbirinden ayrık)."
+            },
+            {
+              name: "Örtüşen Kalıtım (Overlapping)",
+              tag: "Çember içinde o",
+              svg: `<svg viewBox="0 0 220 96">
+                <rect x="65" y="4" width="90" height="24" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="1.8"/>
+                <text x="110" y="20" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">KİŞİ</text>
+                <line x1="110" y1="28" x2="110" y2="39" stroke="#cbd5e1" stroke-width="1.8"/>
+                <circle cx="110" cy="51" r="12" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2"/>
+                <text x="110" y="55" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13">o</text>
+                <line x1="100" y1="59" x2="58" y2="73" stroke="#cbd5e1" stroke-width="1.8"/>
+                <line x1="120" y1="59" x2="162" y2="73" stroke="#cbd5e1" stroke-width="1.8"/>
+                <rect x="20" y="72" width="76" height="20" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="58" y="86" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">ÖĞRENCİ</text>
+                <rect x="124" y="72" width="76" height="20" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="162" y="86" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">ASİSTAN</text>
+              </svg>`,
+              desc: "Bir üst tür kaydı <strong>aynı anda birden fazla</strong> alt türe ait olabilir (hem Öğrenci hem Asistan).",
+              map: "<strong>İpucu:</strong> <code>o</code> = <em>overlapping</em> (örtüşebilir)."
+            },
+            {
+              name: "Tamlık (Total vs Partial) + U Alt Küme",
+              tag: "Çift / Tek Çizgi + ∪",
+              svg: `<svg viewBox="0 0 220 96">
+                <rect x="62" y="4" width="96" height="24" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="1.8"/>
+                <text x="110" y="20" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">ÜST TÜR</text>
+                <line x1="106" y1="28" x2="106" y2="42" stroke="#fbbf24" stroke-width="2"/>
+                <line x1="114" y1="28" x2="114" y2="42" stroke="#fbbf24" stroke-width="2"/>
+                <circle cx="110" cy="54" r="12" fill="rgba(148,163,184,0.12)" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="110" y="58" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12">d</text>
+                <line x1="99" y1="60" x2="60" y2="75" stroke="#cbd5e1" stroke-width="1.8"/>
+                <line x1="121" y1="60" x2="160" y2="75" stroke="#cbd5e1" stroke-width="1.8"/>
+                <text x="72" y="70" fill="#7dd3fc" font-size="12" font-weight="800" transform="rotate(-22 72 70)">∪</text>
+                <text x="148" y="70" fill="#7dd3fc" font-size="12" font-weight="800" transform="rotate(22 148 70)">∪</text>
+                <rect x="20" y="74" width="74" height="19" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="57" y="87" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">ALT A</text>
+                <rect x="126" y="74" width="74" height="19" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="163" y="87" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">ALT B</text>
+              </svg>`,
+              desc: "<strong>Çift çizgi (Total/Tam):</strong> Her üst kayıt mutlaka bir alt türe girmeli. <strong>Tek çizgi (Partial/Kısmi):</strong> Hiçbirine girmeyebilir. <code>∪</code> işareti alt tür yönünü gösterir.",
+              map: "<strong>Sınav notu:</strong> <code>d</code>/<code>o</code> → kaç alt türe? Çift/tek çizgi → en az 1'ine girmek zorunda mı?"
+            },
+            {
+              name: "Kaz Ayağı (Crow's Foot) Okuma",
+              tag: "| = 1 · O = 0 · < = Çok",
+              svg: `<svg viewBox="0 0 240 96">
+                <line x1="20" y1="26" x2="105" y2="26" stroke="#cbd5e1" stroke-width="2.2"/>
+                <line x1="88" y1="16" x2="88" y2="36" stroke="#fde68a" stroke-width="2.4"/>
+                <line x1="97" y1="16" x2="97" y2="36" stroke="#fde68a" stroke-width="2.4"/>
+                <text x="120" y="30" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">|| = Tam 1 (1..1)</text>
+
+                <line x1="20" y1="54" x2="105" y2="54" stroke="#cbd5e1" stroke-width="2.2"/>
+                <circle cx="80" cy="54" r="6" fill="#040710" stroke="#7dd3fc" stroke-width="2.2"/>
+                <line x1="92" y1="54" x2="105" y2="44" stroke="#7dd3fc" stroke-width="2.2"/>
+                <line x1="92" y1="54" x2="105" y2="64" stroke="#7dd3fc" stroke-width="2.2"/>
+                <text x="120" y="58" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">O&lt; = 0 veya Çok</text>
+
+                <line x1="20" y1="82" x2="105" y2="82" stroke="#cbd5e1" stroke-width="2.2"/>
+                <line x1="84" y1="72" x2="84" y2="92" stroke="#6ee7b7" stroke-width="2.2"/>
+                <line x1="92" y1="82" x2="105" y2="72" stroke="#6ee7b7" stroke-width="2.2"/>
+                <line x1="92" y1="82" x2="105" y2="92" stroke="#6ee7b7" stroke-width="2.2"/>
+                <text x="120" y="86" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">|&lt; = 1 veya Çok</text>
+              </svg>`,
+              desc: "Modern şemalarda baklava yerine uçlardaki 3 minik simge okunur: <strong><code>|</code> = 1 (zorunlu)</strong>, <strong><code>O</code> = 0 (opsiyonel)</strong>, <strong><code>&lt;</code> = Çok (N)</strong>.",
+              map: "<strong>Hızlı kural:</strong> Çizginin <strong>kaz ayağı (<code>&lt;</code>)</strong> olan ucundaki tablo <code>N</code> tarafıdır → <code>FK</code> oraya gider!"
+            }
+          ]
+        }
+      ];
+
+      const QUIZ = [
+        {
+          q: "1. Chen notasyonunda ÇİFT ELİPS (ör. telefonlar) neyi gösterir ve tabloya nasıl çevrilir?",
+          opts: ["Türetilmiş nitelik — sütun açılmaz", "Çok değerli nitelik — ayrı tablo açılır (1NF)", "Birincil anahtar — PRIMARY KEY olur"],
+          ans: 1,
+          exp: "Çift elips çok değerli niteliktir; 1NF için ayrı bir tablo (PK·FK + değer) açılır."
+        },
+        {
+          q: "2. Zayıf varlık ve onun sahibiyle kurduğu tanımlayıcı ilişki hangi iki sembolle çizilir?",
+          opts: ["Çift dikdörtgen + Çift baklava", "Kesikli elips + Tek baklava", "Çift elips + Çember d"],
+          ans: 0,
+          exp: "Zayıf varlık = çift dikdörtgen, tanımlayıcı ilişki = çift baklava, kısmi anahtarı = altı kesikli çizgili elips."
+        },
+        {
+          q: "3. Kesikli kenarlı elips (ör. yas) ne anlama gelir?",
+          opts: ["Kısmi anahtar", "Çok değerli nitelik", "Türetilmiş nitelik (hesaplanır, genelde saklanmaz)"],
+          ans: 2,
+          exp: "Kesikli kenarlı elips başka bir alandan hesaplanan türetilmiş niteliktir."
+        },
+        {
+          q: "4. 1 : N ilişkisinde Yabancı Anahtar (FK) hangi tarafa konur?",
+          opts: ["1 tarafına", "N tarafına", "Mutlaka yeni 3. tablo açılır"],
+          ans: 1,
+          exp: "1 tarafının PK'si daima N tarafındaki tabloya FK olarak eklenir (3. tablo M:N'de açılır)."
+        },
+        {
+          q: "5. EER kalıtımındaki çember içinde 'd' ve 'o' harflerinin farkı nedir?",
+          opts: ["d = en fazla 1 alt tür (ayrık), o = birden çok alt tür (örtüşen)", "d = zorunlu, o = opsiyonel", "d = zayıf, o = güçlü varlık"],
+          ans: 0,
+          exp: "d (disjoint) en fazla 1 alt tür; o (overlapping) aynı anda birden fazla alt tür demektir. Zorunluluk çift/tek çizgiyle gösterilir!"
+        }
+      ];
+
+      document.getElementById("sectionsRoot").innerHTML = SECTIONS.map((sec) => `
+        <h2 class="section-title">
+          <span>${sec.title}</span>
+          <span class="badge ${sec.badgeCls}">${sec.badge}</span>
+        </h2>
+        <div class="sym-grid">
+          ${sec.items.map((it) => `
+            <article class="sym-card">
+              <div class="svg-stage">${it.svg}</div>
+              <div class="sym-head">
+                <h3>${it.name}</h3>
+                <span class="badge ${sec.badgeCls}">${it.tag}</span>
+              </div>
+              <p class="sym-desc">${it.desc}</p>
+              <div class="sym-map">${it.map}</div>
+            </article>`).join("")}
+        </div>`).join("");
+
+      const answers = {};
+      function renderQuiz() {
+        let correct = 0;
+        QUIZ.forEach((q, i) => { if (answers[i] === q.ans) correct++; });
+        document.getElementById("quizScore").textContent = `Doğru: ${correct}/${QUIZ.length}`;
+        const letters = ["A", "B", "C"];
+        document.getElementById("quizRoot").innerHTML = QUIZ.map((q, qi) => {
+          const picked = answers[qi];
+          const answered = picked !== undefined;
+          const ok = picked === q.ans;
+          return `
+            <div class="q-card">
+              <p>${q.q}</p>
+              <div class="q-opts">
+                ${q.opts.map((o, oi) => {
+                  let cls = "";
+                  if (answered) {
+                    if (oi === q.ans) cls = "ok";
+                    else if (oi === picked) cls = "bad";
+                  }
+                  return `<button type="button" class="q-opt ${cls}" data-qi="${qi}" data-oi="${oi}"><strong>${letters[oi]})</strong> ${o}</button>`;
+                }).join("")}
+              </div>
+              ${answered ? `<div class="q-exp ${ok ? "ok" : "bad"}"><strong>${ok ? "✓ Doğru!" : "✗ Doğrusu " + letters[q.ans] + ":"}</strong> ${q.exp}</div>` : ""}
+            </div>`;
+        }).join("");
+      }
+
+      document.getElementById("quizRoot").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-qi]");
+        if (!btn) return;
+        answers[Number(btn.dataset.qi)] = Number(btn.dataset.oi);
+        renderQuiz();
+      });
+
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

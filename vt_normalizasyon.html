@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VT I · Normalizasyon Atölyesi (UNF → 1NF → 2NF → 3NF) | 5 Çözümlü Soru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070913;
+      --bg-soft: #0d1222;
+      --panel: rgba(15, 22, 42, 0.9);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.34);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Figtree", system-ui, -apple-system, sans-serif;
+      --head: "Montserrat", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 34%),
+        radial-gradient(circle at 86% 10%, rgba(52, 211, 153, 0.11), transparent 34%),
+        radial-gradient(circle at 50% 96%, rgba(167, 139, 250, 0.1), transparent 40%),
+        var(--bg);
+      line-height: 1.56;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 19, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+    }
+    .brand h1 { margin: 0; font-family: var(--head); font-size: 16.5px; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 12.6px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover, .btn-link:hover { border-color: var(--border-strong); background: rgba(51, 65, 85, 0.8); }
+    .btn-sm { padding: 5px 10px; font-size: 11.8px; border-radius: 8px; }
+    .btn-emerald { background: rgba(52, 211, 153, 0.18); border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; }
+    .btn-amber { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .btn-primary { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.48); color: #bae6fd; }
+    .btn-danger { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.36); color: #fecdd3; }
+    .prog-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #a7f3d0;
+      font-size: 12.2px;
+      font-weight: 700;
+    }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 18px 68px; }
+
+    /* Hero + 4-Step Cheat Strip */
+    .hero {
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(52, 211, 153, 0.08) 54%, rgba(167, 139, 250, 0.12)),
+        var(--panel);
+      border: 1px solid var(--border-strong);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--emerald);
+      margin-bottom: 5px;
+    }
+    .hero h2 { margin: 0 0 6px; font-family: var(--head); font-size: 22px; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 13.6px; max-width: 72ch; }
+    .hero-slogan {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(7, 9, 19, 0.62);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      font-size: 12.6px;
+      color: #fde68a;
+      max-width: 340px;
+    }
+
+    .rule-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .rule-box {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .rule-box.unf { border-top: 3px solid var(--rose); }
+    .rule-box.nf1 { border-top: 3px solid var(--amber); }
+    .rule-box.nf2 { border-top: 3px solid var(--accent); }
+    .rule-box.nf3 { border-top: 3px solid var(--emerald); }
+    .rule-box > strong { display: block; font-size: 13px; margin-bottom: 3px; }
+    .rule-box > span { font-size: 12.2px; color: #cbd5e1; display: block; }
+
+    /* Jump strip */
+    .jump-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .jump-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.78);
+      color: #cbd5e1;
+      font-size: 12.2px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .jump-chip:hover { border-color: var(--accent); color: #fff; }
+    .jump-chip.done { border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.14); color: #a7f3d0; }
+
+    /* Case Card */
+    .case-card {
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+    }
+    .case-card.done-card { border-color: rgba(52, 211, 153, 0.5); }
+    .case-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+    }
+    .badge.ok { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .badge.warn { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .badge.sky { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+    .badge.violet { background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #ddd6fe; }
+    .case-head h3 { margin: 0; font-family: var(--head); font-size: 18.5px; }
+    .case-desc { margin: 0 0 14px; font-size: 13.6px; color: #cbd5e1; }
+
+    /* Stage Blocks */
+    .stage-block {
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(6, 10, 20, 0.72);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--muted);
+    }
+    .stage-block.s-unf { border-left-color: var(--rose); }
+    .stage-block.s-1nf { border-left-color: var(--amber); }
+    .stage-block.s-2nf { border-left-color: var(--accent); }
+    .stage-block.s-3nf { border-left-color: var(--emerald); }
+    .stage-block.s-sql { border-left-color: var(--violet); }
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .stage-title { font-family: var(--head); font-size: 14.5px; font-weight: 700; }
+    .stage-block.s-unf .stage-title { color: #fda4af; }
+    .stage-block.s-1nf .stage-title { color: #fde68a; }
+    .stage-block.s-2nf .stage-title { color: #7dd3fc; }
+    .stage-block.s-3nf .stage-title { color: #6ee7b7; }
+    .stage-block.s-sql .stage-title { color: #ddd6fe; }
+    .stage-note { margin: 0 0 10px; font-size: 13.1px; color: #dbeafe; }
+    .stage-note code, .fd-box code, .trap-box code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-family: var(--mono);
+      font-size: 11.8px;
+    }
+
+    .stage-reveal-btn {
+      width: 100%;
+      margin-top: 12px;
+      justify-content: center;
+      padding: 10px 14px;
+      border-style: dashed;
+    }
+
+    /* Tables */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 11px;
+      margin-top: 8px;
+    }
+    .tbl-card {
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #050914;
+      overflow: hidden;
+    }
+    .tbl-title {
+      padding: 7px 11px;
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .tbl-scroll { overflow-x: auto; }
+    table.data-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+      font-family: var(--mono);
+    }
+    table.data-tbl th, table.data-tbl td {
+      padding: 6px 9px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.data-tbl th {
+      background: rgba(30, 41, 59, 0.55);
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    table.data-tbl tr:last-child td { border-bottom: none; }
+    table.data-tbl td.bad-cell {
+      background: rgba(251, 113, 133, 0.14);
+      color: #fecdd3;
+    }
+
+    .k-pk, .k-fk, .k-pkfk {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 9.8px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .k-pk { background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .k-fk { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .k-pkfk { background: rgba(167, 139, 250, 0.22); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.5); }
+
+    /* Functional dependency box */
+    .fd-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 12.4px;
+      color: #cbd5e1;
+    }
+    .fd-box ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+    .trap-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      font-size: 12.6px;
+      color: #fef3c7;
+    }
+
+    /* SQL window */
+    .code-wrap {
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #040710;
+    }
+    .code-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 11px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.4px;
+      color: var(--muted);
+    }
+    .code-pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.3px;
+      line-height: 1.56;
+      color: #e2e8f0;
+    }
+    .tk-cm { color: #64748b; }
+    .tk-str { color: #6ee7b7; }
+    .tk-kw { color: #c084fc; }
+    .tk-num { color: #fb923c; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      background: #1e293b;
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      color: #fff;
+      border-color: rgba(52, 211, 153, 0.65);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(56, 189, 248, 0.16));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+    }
+
+    /* Practice UI */
+    .mcq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .mcq-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(6, 10, 20, 0.72);
+      border: 1px solid var(--border);
+    }
+    .mcq-q { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #f8fafc; }
+    .mcq-opts { display: grid; gap: 6px; }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      font-family: var(--sans);
+      font-size: 12.2px;
+      cursor: pointer;
+    }
+    .mcq-opt:hover { border-color: var(--accent); }
+    .mcq-opt.ok { border-color: rgba(52, 211, 153, 0.7); background: rgba(52, 211, 153, 0.16); color: #d1fae5; }
+    .mcq-opt.bad { border-color: rgba(251, 113, 133, 0.7); background: rgba(251, 113, 133, 0.15); color: #ffe4e6; }
+    .mcq-opt-l {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(148, 163, 184, 0.18);
+      font-weight: 800;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .mcq-exp { margin-top: 8px; padding: 7px 9px; border-radius: 8px; font-size: 12px; }
+    .mcq-exp.ok { background: rgba(52, 211, 153, 0.12); color: #a7f3d0; }
+    .mcq-exp.bad { background: rgba(251, 113, 133, 0.12); color: #fecdd3; }
+
+    .draft-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .draft-box label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .draft-ta {
+      width: 100%;
+      min-height: 92px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #050914;
+      color: #f1f5f9;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .draft-ta:focus { border-color: var(--accent); }
+    .hint-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12.6px;
+      color: #dbeafe;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .req-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.09);
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      font-size: 13px;
+      color: #ede9fe;
+    }
+    .req-box ul { margin: 6px 0 0; padding-left: 19px; display: grid; gap: 4px; }
+    .req-box code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-family: var(--mono);
+      font-size: 11.8px;
+    }
+    .sql-ed-wrap {
+      margin-top: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      background: #040710;
+    }
+    .sql-ed-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sql-editor {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px 14px;
+      border: none;
+      background: #040710;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12.6px;
+      line-height: 1.56;
+      resize: vertical;
+      outline: none;
+      tab-size: 4;
+    }
+    .sql-editor:focus { box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55); }
+    .eval-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(6, 10, 20, 0.85);
+      border: 1px solid var(--border-strong);
+    }
+    .eval-box.perfect { border-color: rgba(52, 211, 153, 0.55); background: rgba(6, 30, 26, 0.65); }
+    .eval-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.4px; font-weight: 700; margin-bottom: 8px; }
+    .eval-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12.5px; }
+    .eval-list li { padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,0.03); }
+    .eval-list li.pass { color: #a7f3d0; }
+    .eval-list li.miss { color: #fecdd3; }
+    .lint-box {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      color: #fecdd3;
+      font-size: 12.4px;
+    }
+    .lint-box ul { margin: 4px 0 0; padding-left: 18px; }
+
+    /* Visual 3NF Table Builder */
+    .builder-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid var(--border-strong);
+    }
+    .col-pool-wrap {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(6, 10, 20, 0.82);
+      border: 1px solid var(--border);
+    }
+    .col-pool-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 7px; display: block; }
+    .col-pool { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pool-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.12);
+      color: #e0f2fe;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .pool-chip:hover { background: rgba(56, 189, 248, 0.24); transform: translateY(-1px); }
+    .pool-chip.used {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.12);
+      color: #a7f3d0;
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .build-tbl {
+      border-radius: 13px;
+      border: 1.5px solid var(--border-strong);
+      background: #050914;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .build-tbl.active-tbl {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    }
+    .build-tbl-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+    .build-tbl-name {
+      flex: 1;
+      min-width: 90px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #050914;
+      color: #f8fafc;
+      font-family: var(--mono);
+      font-size: 12.6px;
+      font-weight: 700;
+      outline: none;
+    }
+    .build-tbl-name:focus { border-color: var(--accent); }
+    .active-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+    .build-tbl.active-tbl .active-tag {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+    }
+    .build-cols { padding: 8px 10px; display: grid; gap: 6px; min-height: 54px; }
+    .build-empty { font-size: 11.8px; color: var(--muted); font-style: italic; padding: 8px 4px; text-align: center; }
+    .build-col-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .build-col-name { font-family: var(--mono); font-size: 12.1px; color: #f1f5f9; word-break: break-all; }
+    .build-col-btns { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .kf-btn {
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: #64748b;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .kf-btn.on-pk { background: rgba(251, 191, 36, 0.24); border-color: rgba(251, 191, 36, 0.65); color: #fde68a; }
+    .kf-btn.on-fk { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
+    .kf-del {
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: none;
+      background: rgba(251, 113, 133, 0.14);
+      color: #fda4af;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .build-custom-row {
+      display: flex;
+      gap: 5px;
+      padding: 7px 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(15, 23, 42, 0.42);
+    }
+    .build-custom-in {
+      flex: 1;
+      min-width: 80px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #040710;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      outline: none;
+    }
+    .eval-sub { font-size: 11.6px; color: #cbd5e1; margin-top: 2px; }
+
+    @media (max-width: 900px) {
+      .rule-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mcq-grid, .draft-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rule-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="index.html?course=vt1&mode=notes" class="btn-link">← Ana Portala Dön</a>
+        <a href="vt_chen_notasyonu.html" class="btn-link">🔷 Chen Sembolleri</a>
+        <a href="vt_sql_kaliplari.html" class="btn-link">🧾 SQL Kalıpları</a>
+        <a href="vt_lab.html" class="btn-link">🗄️ VT Sanal Lab</a>
+        <div>
+          <small>BLG-2101 · BLG-2101 · ÇOMÜ BP · VERİ TABANI I</small>
+          <h1>📐 Normalizasyon Atölyesi (UNF → 1NF → 2NF → 3NF)</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="prog-pill" id="progPill">Örnek 0/5 · Çözülen 0/5</span>
+        <button type="button" class="btn btn-amber" id="modeToggleBtn">🧪 Adım Adım Test Moduna Geç</button>
+        <button type="button" class="btn btn-danger btn-sm" id="resetBtn">↺ Sıfırla</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">HAM TABLODAN 3NF'YE · GERÇEK VERİ SATIRLARI + BAĞIMLILIK OKLARI + KAYIPSIZ SQL</div>
+          <h2>5 Çözümlü Normalizasyon Sorusu (Kolaydan Final Boss'a)</h2>
+          <p>Her soru <strong>UNF</strong> (hatalı ham tablo) ile başlar; sırasıyla <strong>1NF → 2NF → 3NF</strong> dönüşümünü örnek veri satırlarıyla, <code>PK</code>/<code>FK</code> etiketleriyle ve sonunda <strong>Kayıpsız <code>INNER JOIN</code></strong> SQL şemasıyla gösterir. İstersen üstten <strong>Adım Adım Test Modu</strong>na geçip aşamaları tek tek açarak kendini sınayabilirsin.</p>
+        </div>
+        <div class="hero-slogan">
+          <strong>Codd'un Altın Cümlesi:</strong><br />
+          Anahtar dışı her sütun <strong>anahtara (1NF)</strong>, <strong>anahtarın tamamına (2NF)</strong> ve <strong>yalnızca anahtara (3NF)</strong> bağlı olmalıdır.
+        </div>
+      </div>
+    </section>
+
+    <section class="rule-strip" aria-label="Normalizasyon kuralları özeti">
+      <div class="rule-box unf">
+        <strong>UNF · Ham Tablo</strong>
+        <span>Tek hücrede çoklu değer, tekrarlı veri; ekleme/güncelleme/silme anomalileri vardır.</span>
+      </div>
+      <div class="rule-box nf1">
+        <strong>1NF · Atomik Değer</strong>
+        <span>Her hücrede tek değer olsun, tekrarlayan sütun olmasın ve bir <code>PK</code> belirlensin.</span>
+      </div>
+      <div class="rule-box nf2">
+        <strong>2NF · Kısmi Bağımlılık Yok</strong>
+        <span>Sadece <strong>bileşik PK</strong> varsa kontrol edilir: PK'nin bir parçasına bağlı sütun ayrılır.</span>
+      </div>
+      <div class="rule-box nf3">
+        <strong>3NF · Geçişli Bağımlılık Yok</strong>
+        <span><code>PK → X → Y</code> (anahtar dışı → anahtar dışı) varsa <code>X</code> yeni tablo PK'si olur, eskide <code>FK</code> kalır.</span>
+      </div>
+    </section>
+
+    <div class="tabs-bar" id="tabBar">
+      <button type="button" class="tab-btn active" data-tab="solved">📖 5 Çözümlü Örnek (UNF → 3NF)</button>
+      <button type="button" class="tab-btn" data-tab="practice">✍️ Sıra Sende: 5 Tablo Çizme Sorusu (P1–P5 · 3NF)</button>
+    </div>
+
+    <nav class="jump-strip" id="jumpStrip"></nav>
+    <section id="casesContainer"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "comu_vt_norm_5_v1";
+
+      // Schema helper: col = { name, key?: 'PK'|'FK'|'PKFK', bad?: true }
+      const CASES = [
+        {
+          id: "n1",
+          level: "Soru 1 · Temel",
+          tag: "Tek PK → Otomatik 2NF Tuzağı!",
+          title: "Öğrenci, Çoklu Telefon & Bölüm / Fakülte",
+          desc: "Sınavda en çok şaşırtan klasik soru: 1NF sonrası tek sütunlu PK oluşunca 2NF'nin otomatik sağlandığını görmek ve ardından 3NF geçişli bağımlılığını ayırmak.",
+          unf: {
+            note: "<code>telefonlar</code> hücresinde birden fazla değer var (atomik değil → 1NF ihlali). Ayrıca <code>bolum_adi</code> ve <code>fakulte_adi</code> her öğrenci satırında tekrarlanıyor.",
+            tables: [
+              {
+                name: "OgrenciBilgi_Ham",
+                cols: [
+                  { n: "ogr_no" }, { n: "ogr_ad" }, { n: "telefonlar", bad: true },
+                  { n: "bolum_kodu" }, { n: "bolum_adi" }, { n: "fakulte_adi" }
+                ],
+                rows: [
+                  ["101", "Ali Yılmaz", "532-111, 544-222", "BP", "Bilgisayar Prog.", "TBMYO"],
+                  ["102", "Ayşe Demir", "555-333", "BP", "Bilgisayar Prog.", "TBMYO"],
+                  ["103", "Mert Kaya", "505-444, 506-555", "ELT", "Elektronik Tek.", "TBMYO"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Anomali örneği:</strong> BP bölümü adı değişirse hem Ali hem Ayşe satırını güncellemen gerekir (Güncelleme Anomalisi).",
+              "Çok değerli <code>telefonlar</code> sütunu yüzünden \"544-222 kime ait?\" sorgusu temiz yazılamaz."
+            ]
+          },
+          nf1: {
+            note: "Çok değerli <code>telefonlar</code> ayrı tabloya çıkarıldı. Tüm hücreler artık <strong>atomik (tek değerli)</strong> ve her tablonun açık bir <code>PK</code>'si var → <strong>1NF sağlandı.</strong>",
+            tables: [
+              {
+                name: "Ogrenci_1NF",
+                cols: [
+                  { n: "ogr_no", k: "PK" }, { n: "ogr_ad" },
+                  { n: "bolum_kodu" }, { n: "bolum_adi" }, { n: "fakulte_adi" }
+                ],
+                rows: [
+                  ["101", "Ali Yılmaz", "BP", "Bilgisayar Prog.", "TBMYO"],
+                  ["102", "Ayşe Demir", "BP", "Bilgisayar Prog.", "TBMYO"],
+                  ["103", "Mert Kaya", "ELT", "Elektronik Tek.", "TBMYO"]
+                ]
+              },
+              {
+                name: "OgrenciTelefon",
+                cols: [{ n: "ogr_no", k: "PKFK" }, { n: "telefon", k: "PK" }],
+                rows: [
+                  ["101", "532-111"],
+                  ["101", "544-222"],
+                  ["102", "555-333"],
+                  ["103", "505-444"],
+                  ["103", "506-555"]
+                ]
+              }
+            ],
+            fds: [
+              "<code>Ogrenci_1NF</code>: PK = <code>ogr_no</code> (<strong>tek sütun</strong>).",
+              "<code>OgrenciTelefon</code>: PK = <code>(ogr_no, telefon)</code> (anahtar dışı sütun <strong>yok</strong>)."
+            ]
+          },
+          nf2: {
+            note: "<strong>Kısmi bağımlılık kontrolü:</strong> <code>Ogrenci_1NF</code> tablosunun PK'si <strong>tek sütun</strong> (<code>ogr_no</code>) olduğu için bir parçasına bağımlılık zaten olamaz! <code>OgrenciTelefon</code>'da da anahtar dışı sütun yoktur. <strong>Sonuç: Tablolar değişmeden 2NF'yi otomatik sağlar.</strong>",
+            tables: [
+              {
+                name: "Ogrenci (2NF = 1NF)",
+                cols: [
+                  { n: "ogr_no", k: "PK" }, { n: "ogr_ad" },
+                  { n: "bolum_kodu" }, { n: "bolum_adi" }, { n: "fakulte_adi" }
+                ],
+                rows: [
+                  ["101", "Ali Yılmaz", "BP", "Bilgisayar Prog.", "TBMYO"],
+                  ["102", "Ayşe Demir", "BP", "Bilgisayar Prog.", "TBMYO"],
+                  ["103", "Mert Kaya", "ELT", "Elektronik Tek.", "TBMYO"]
+                ]
+              },
+              {
+                name: "OgrenciTelefon (2NF)",
+                cols: [{ n: "ogr_no", k: "PKFK" }, { n: "telefon", k: "PK" }],
+                rows: [
+                  ["101", "532-111"],
+                  ["101", "544-222"],
+                  ["102", "555-333"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Geçişli bağımlılık şüphesi (3NF'ye devreden):</strong> <code>ogr_no → bolum_kodu → bolum_adi, fakulte_adi</code>."
+            ],
+            trap: "Sınavda \"Bu tablo neden 2NF'dedir?\" diye sorulursa sihirli cümle şudur: <strong>\"Birincil anahtar tek sütunlu olduğundan kısmi bağımlılık oluşamaz; 1NF sağlanınca otomatik 2NF olur.\"</strong>"
+          },
+          nf3: {
+            note: "<code>bolum_adi</code> ve <code>fakulte_adi</code> anahtara değil, anahtar dışı <code>bolum_kodu</code>'na bağlıydı (geçişli bağımlılık). <code>Bolum</code> tablosuna ayrıldı; <code>Ogrenci</code> içinde sadece <code>bolum_kodu [FK]</code> kaldı → <strong>3 tablo ile kayıpsız 3NF!</strong>",
+            tables: [
+              {
+                name: "Bolum",
+                cols: [{ n: "bolum_kodu", k: "PK" }, { n: "bolum_adi" }, { n: "fakulte_adi" }],
+                rows: [
+                  ["BP", "Bilgisayar Prog.", "TBMYO"],
+                  ["ELT", "Elektronik Tek.", "TBMYO"]
+                ]
+              },
+              {
+                name: "Ogrenci",
+                cols: [{ n: "ogr_no", k: "PK" }, { n: "ogr_ad" }, { n: "bolum_kodu", k: "FK" }],
+                rows: [
+                  ["101", "Ali Yılmaz", "BP"],
+                  ["102", "Ayşe Demir", "BP"],
+                  ["103", "Mert Kaya", "ELT"]
+                ]
+              },
+              {
+                name: "OgrenciTelefon",
+                cols: [{ n: "ogr_no", k: "PKFK" }, { n: "telefon", k: "PK" }],
+                rows: [
+                  ["101", "532-111"],
+                  ["101", "544-222"],
+                  ["102", "555-333"],
+                  ["103", "505-444"],
+                  ["103", "506-555"]
+                ]
+              }
+            ],
+            fds: [
+              "<code>Bolum</code>: <code>bolum_kodu → bolum_adi, fakulte_adi</code>",
+              "<code>Ogrenci</code>: <code>ogr_no → ogr_ad, bolum_kodu</code>",
+              "<em>Ek not:</em> Eğer ayrı bir <code>fakulte_kodu</code> alanı olsaydı <code>bolum_kodu → fakulte_kodu → fakulte_adi</code> diye <code>Fakulte</code> tablosu da açılırdı."
+            ]
+          },
+          sql: `-- Kayıpsız 3NF Şema + Birleşim Kanıtı (Soru 1)
+CREATE TABLE Bolum (
+    bolum_kodu  VARCHAR(10) PRIMARY KEY,
+    bolum_adi   VARCHAR(60) NOT NULL,
+    fakulte_adi VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE Ogrenci (
+    ogr_no     INT PRIMARY KEY,
+    ogr_ad     VARCHAR(60) NOT NULL,
+    bolum_kodu VARCHAR(10) NOT NULL,
+    FOREIGN KEY (bolum_kodu) REFERENCES Bolum(bolum_kodu)
+);
+
+CREATE TABLE OgrenciTelefon (
+    ogr_no  INT,
+    telefon VARCHAR(20),
+    PRIMARY KEY (ogr_no, telefon),
+    FOREIGN KEY (ogr_no) REFERENCES Ogrenci(ogr_no) ON DELETE CASCADE
+);
+
+-- Eski veriyi kayıpsız geri çağırma:
+SELECT o.ogr_no, o.ogr_ad, t.telefon, b.bolum_adi, b.fakulte_adi
+FROM Ogrenci o
+INNER JOIN Bolum b ON o.bolum_kodu = b.bolum_kodu
+LEFT JOIN OgrenciTelefon t ON o.ogr_no = t.ogr_no;`
+        },
+
+        {
+          id: "n2",
+          level: "Soru 2 · Orta",
+          tag: "Bileşik PK · Klasik Tam Zincir",
+          title: "Üniversite Ders Kayıt (Danışman & Notlar)",
+          desc: "1NF → 2NF (kısmi bağımlılık) → 3NF (geçişli bağımlılık) üçlüsünün ders kitabındaki en temiz hâli.",
+          unf: {
+            note: "<code>dersler</code> hücresinde hem ders kodu hem ders adı hem de not birleştirilmiş ve birden fazla ders tek hücreye tıkıştırılmış (<strong>1NF ihlali</strong>).",
+            tables: [
+              {
+                name: "DersKayit_Ham",
+                cols: [
+                  { n: "ogr_no" }, { n: "ogr_ad" }, { n: "danisman_id" },
+                  { n: "danisman_ad" }, { n: "dersler_ve_notlar", bad: true }
+                ],
+                rows: [
+                  ["101", "Ali Yılmaz", "D1", "Murat Sarı", "VT1(Veri Tabanı):85, OOP1(Java):90"],
+                  ["102", "Ayşe Demir", "D1", "Murat Sarı", "VT1(Veri Tabanı):78"]
+                ]
+              }
+            ],
+            fds: [
+              "Her öğrencinin 1 danışmanı var ama birden çok ders alabiliyor.",
+              "Aynı ders bilgisi her öğrenci için tekrar ettiği için <strong>güncelleme/ekleme/silme anomalileri</strong> oluşuyor."
+            ]
+          },
+          nf1: {
+            note: "Her ders ayrı satıra açıldı, bileşik hücre <code>ders_kodu</code>, <code>ders_ad</code>, <code>notu</code> olarak bölündü. Bir satırı tek başına belirleyen bileşik anahtar: <strong><code>PK = (ogr_no, ders_kodu)</code></strong>.",
+            tables: [
+              {
+                name: "Kayit_1NF",
+                cols: [
+                  { n: "ogr_no", k: "PK" }, { n: "ders_kodu", k: "PK" }, { n: "ogr_ad" },
+                  { n: "danisman_id" }, { n: "danisman_ad" }, { n: "ders_ad" }, { n: "notu" }
+                ],
+                rows: [
+                  ["101", "VT1", "Ali Yılmaz", "D1", "Murat Sarı", "Veri Tabanı", "85"],
+                  ["101", "OOP1", "Ali Yılmaz", "D1", "Murat Sarı", "Java OOP", "90"],
+                  ["102", "VT1", "Ayşe Demir", "D1", "Murat Sarı", "Veri Tabanı", "78"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Kısmi Bağımlılık 1 (yalnız <code>ogr_no</code>):</strong> <code>ogr_no → ogr_ad, danisman_id, danisman_ad</code>",
+              "<strong>Kısmi Bağımlılık 2 (yalnız <code>ders_kodu</code>):</strong> <code>ders_kodu → ders_ad</code>",
+              "<strong>Tam Bağımlılık (ikisi birden):</strong> <code>(ogr_no, ders_kodu) → notu</code>"
+            ]
+          },
+          nf2: {
+            note: "Kısmi bağımlılıklar ayrı tablolara koparıldı. Ara tabloda (<code>Kayit</code>) artık yalnızca bileşik anahtarın tamamına bağlı olan <code>notu</code> kaldı → <strong>2NF sağlandı.</strong>",
+            tables: [
+              {
+                name: "Ogrenci_2NF",
+                cols: [
+                  { n: "ogr_no", k: "PK" }, { n: "ogr_ad" },
+                  { n: "danisman_id" }, { n: "danisman_ad" }
+                ],
+                rows: [
+                  ["101", "Ali Yılmaz", "D1", "Murat Sarı"],
+                  ["102", "Ayşe Demir", "D1", "Murat Sarı"]
+                ]
+              },
+              {
+                name: "Ders",
+                cols: [{ n: "ders_kodu", k: "PK" }, { n: "ders_ad" }],
+                rows: [
+                  ["VT1", "Veri Tabanı"],
+                  ["OOP1", "Java OOP"]
+                ]
+              },
+              {
+                name: "Kayit",
+                cols: [{ n: "ogr_no", k: "PKFK" }, { n: "ders_kodu", k: "PKFK" }, { n: "notu" }],
+                rows: [
+                  ["101", "VT1", "85"],
+                  ["101", "OOP1", "90"],
+                  ["102", "VT1", "78"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Kalan 3NF sorunu:</strong> <code>Ogrenci_2NF</code> içinde <code>ogr_no → danisman_id → danisman_ad</code> geçişli bağımlılığı var!"
+            ]
+          },
+          nf3: {
+            note: "<code>danisman_ad</code>, anahtar dışı <code>danisman_id</code>'ye bağlı olduğu için <code>Danisman</code> tablosuna taşındı. <code>Ogrenci</code> içinde sadece <code>danisman_id [FK]</code> kaldı → <strong>4 tablo ile kayıpsız 3NF!</strong>",
+            tables: [
+              {
+                name: "Danisman",
+                cols: [{ n: "danisman_id", k: "PK" }, { n: "danisman_ad" }],
+                rows: [["D1", "Murat Sarı"]]
+              },
+              {
+                name: "Ogrenci",
+                cols: [{ n: "ogr_no", k: "PK" }, { n: "ogr_ad" }, { n: "danisman_id", k: "FK" }],
+                rows: [
+                  ["101", "Ali Yılmaz", "D1"],
+                  ["102", "Ayşe Demir", "D1"]
+                ]
+              },
+              {
+                name: "Ders",
+                cols: [{ n: "ders_kodu", k: "PK" }, { n: "ders_ad" }],
+                rows: [
+                  ["VT1", "Veri Tabanı"],
+                  ["OOP1", "Java OOP"]
+                ]
+              },
+              {
+                name: "Kayit",
+                cols: [{ n: "ogr_no", k: "PKFK" }, { n: "ders_kodu", k: "PKFK" }, { n: "notu" }],
+                rows: [
+                  ["101", "VT1", "85"],
+                  ["101", "OOP1", "90"],
+                  ["102", "VT1", "78"]
+                ]
+              }
+            ],
+            fds: [
+              "Artık <code>Ders</code> silinmeden/öğrenci olmadan yeni ders veya danışman eklenebilir (Ekleme Anomalisi bitti)."
+            ]
+          },
+          sql: `-- 4 Tablo 3NF + Kayıpsız Birleşim (Soru 2)
+CREATE TABLE Danisman (
+    danisman_id VARCHAR(10) PRIMARY KEY,
+    danisman_ad VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE Ogrenci (
+    ogr_no      INT PRIMARY KEY,
+    ogr_ad      VARCHAR(60) NOT NULL,
+    danisman_id VARCHAR(10) NOT NULL,
+    FOREIGN KEY (danisman_id) REFERENCES Danisman(danisman_id)
+);
+
+CREATE TABLE Ders (
+    ders_kodu VARCHAR(10) PRIMARY KEY,
+    ders_ad   VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE Kayit (
+    ogr_no    INT,
+    ders_kodu VARCHAR(10),
+    notu      INT CHECK (notu BETWEEN 0 AND 100),
+    PRIMARY KEY (ogr_no, ders_kodu),
+    FOREIGN KEY (ogr_no) REFERENCES Ogrenci(ogr_no) ON DELETE CASCADE,
+    FOREIGN KEY (ders_kodu) REFERENCES Ders(ders_kodu) ON DELETE CASCADE
+);
+
+-- Kayıpsız geri elde etme:
+SELECT o.ogr_no, o.ogr_ad, da.danisman_ad, d.ders_ad, k.notu
+FROM Kayit k
+INNER JOIN Ogrenci o ON k.ogr_no = o.ogr_no
+INNER JOIN Danisman da ON o.danisman_id = da.danisman_id
+INNER JOIN Ders d ON k.ders_kodu = d.ders_kodu;`
+        },
+
+        {
+          id: "n3",
+          level: "Soru 3 · Final 30p Banko",
+          tag: "2 Ayrı Geçişli Bağımlılık",
+          title: "E-Ticaret Sipariş & Fatura Sistemi",
+          desc: "Sınavda en sık çıkan 30 puanlık senaryo: hem 2NF'de 3 tabloya bölünme hem de 3NF'de iki farklı tablodaki (Siparis ve Urun) geçişli bağımlılığın temizlenmesi.",
+          unf: {
+            note: "<code>urunler</code> hücresinde bir siparişte alınan birden çok ürün, kategori ve adet bilgisi tek hücreye doldurulmuş.",
+            tables: [
+              {
+                name: "Siparis_Ham",
+                cols: [
+                  { n: "siparis_no" }, { n: "tarih" }, { n: "musteri_id" },
+                  { n: "musteri_ad" }, { n: "sehir" }, { n: "urunler", bad: true }
+                ],
+                rows: [
+                  ["S1", "2026-12-20", "M1", "Ece Kaya", "Bursa", "U1-Mouse(K1:Aksesuar)-400 x2, U2-Klavye(K1:Aksesuar)-900 x1"],
+                  ["S2", "2026-12-21", "M1", "Ece Kaya", "Bursa", "U1-Mouse(K1:Aksesuar)-400 x1"]
+                ]
+              }
+            ],
+            fds: [
+              "Ürün fiyatı değişirse eski fatura da bozulmasın diye <code>SiparisKalem</code> içinde <code>satis_fiyati</code> saklanması profesyonel 3NF hamlesidir!"
+            ]
+          },
+          nf1: {
+            note: "Her ürün kalemi ayrı satıra açıldı ve atomik sütunlara bölündü. Bileşik anahtar: <strong><code>PK = (siparis_no, urun_kodu)</code></strong>.",
+            tables: [
+              {
+                name: "Siparis_1NF",
+                cols: [
+                  { n: "siparis_no", k: "PK" }, { n: "urun_kodu", k: "PK" }, { n: "tarih" },
+                  { n: "musteri_id" }, { n: "musteri_ad" }, { n: "sehir" },
+                  { n: "urun_ad" }, { n: "kategori_id" }, { n: "kategori_ad" }, { n: "birim_fiyat" }, { n: "adet" }
+                ],
+                rows: [
+                  ["S1", "U1", "2026-12-20", "M1", "Ece Kaya", "Bursa", "Mouse", "K1", "Aksesuar", "400.00", "2"],
+                  ["S1", "U2", "2026-12-20", "M1", "Ece Kaya", "Bursa", "Klavye", "K1", "Aksesuar", "900.00", "1"],
+                  ["S2", "U1", "2026-12-21", "M1", "Ece Kaya", "Bursa", "Mouse", "K1", "Aksesuar", "400.00", "1"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Yalnız <code>siparis_no</code>:</strong> <code>tarih, musteri_id, musteri_ad, sehir</code>",
+              "<strong>Yalnız <code>urun_kodu</code>:</strong> <code>urun_ad, kategori_id, kategori_ad, birim_fiyat</code>",
+              "<strong>İkisi birden <code>(siparis_no, urun_kodu)</code>:</strong> <code>adet</code> (+ o anki <code>satis_fiyati</code>)"
+            ]
+          },
+          nf2: {
+            note: "İki kısmi bağımlılık koparıldı → <code>Siparis</code>, <code>Urun</code> ve ara tablo <code>SiparisKalem</code>. Artık kısmi bağımlılık kalmadı → <strong>2NF tamam.</strong>",
+            tables: [
+              {
+                name: "Siparis_2NF",
+                cols: [
+                  { n: "siparis_no", k: "PK" }, { n: "tarih" },
+                  { n: "musteri_id" }, { n: "musteri_ad" }, { n: "sehir" }
+                ],
+                rows: [
+                  ["S1", "2026-12-20", "M1", "Ece Kaya", "Bursa"],
+                  ["S2", "2026-12-21", "M1", "Ece Kaya", "Bursa"]
+                ]
+              },
+              {
+                name: "Urun_2NF",
+                cols: [
+                  { n: "urun_kodu", k: "PK" }, { n: "urun_ad" },
+                  { n: "kategori_id" }, { n: "kategori_ad" }, { n: "birim_fiyat" }
+                ],
+                rows: [
+                  ["U1", "Mouse", "K1", "Aksesuar", "400.00"],
+                  ["U2", "Klavye", "K1", "Aksesuar", "900.00"]
+                ]
+              },
+              {
+                name: "SiparisKalem",
+                cols: [
+                  { n: "siparis_no", k: "PKFK" }, { n: "urun_kodu", k: "PKFK" },
+                  { n: "adet" }, { n: "satis_fiyati" }
+                ],
+                rows: [
+                  ["S1", "U1", "2", "400.00"],
+                  ["S1", "U2", "1", "900.00"],
+                  ["S2", "U1", "1", "400.00"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>3NF İhlali 1:</strong> <code>siparis_no → musteri_id → musteri_ad, sehir</code>",
+              "<strong>3NF İhlali 2:</strong> <code>urun_kodu → kategori_id → kategori_ad</code>"
+            ]
+          },
+          nf3: {
+            note: "İki geçişli bağımlılık da koparıldı (<code>Musteri</code> ve <code>Kategori</code> tabloları açıldı) → <strong>5 tablo ile kusursuz 3NF!</strong>",
+            tables: [
+              {
+                name: "Musteri",
+                cols: [{ n: "musteri_id", k: "PK" }, { n: "musteri_ad" }, { n: "sehir" }],
+                rows: [["M1", "Ece Kaya", "Bursa"]]
+              },
+              {
+                name: "Siparis",
+                cols: [{ n: "siparis_no", k: "PK" }, { n: "tarih" }, { n: "musteri_id", k: "FK" }],
+                rows: [
+                  ["S1", "2026-12-20", "M1"],
+                  ["S2", "2026-12-21", "M1"]
+                ]
+              },
+              {
+                name: "Kategori",
+                cols: [{ n: "kategori_id", k: "PK" }, { n: "kategori_ad" }],
+                rows: [["K1", "Aksesuar"]]
+              },
+              {
+                name: "Urun",
+                cols: [
+                  { n: "urun_kodu", k: "PK" }, { n: "urun_ad" },
+                  { n: "kategori_id", k: "FK" }, { n: "birim_fiyat" }
+                ],
+                rows: [
+                  ["U1", "Mouse", "K1", "400.00"],
+                  ["U2", "Klavye", "K1", "900.00"]
+                ]
+              },
+              {
+                name: "SiparisKalem",
+                cols: [
+                  { n: "siparis_no", k: "PKFK" }, { n: "urun_kodu", k: "PKFK" },
+                  { n: "adet" }, { n: "satis_fiyati" }
+                ],
+                rows: [
+                  ["S1", "U1", "2", "400.00"],
+                  ["S1", "U2", "1", "900.00"],
+                  ["S2", "U1", "1", "400.00"]
+                ]
+              }
+            ],
+            fds: [
+              "Her tablo tek bir varlığı anlatıyor; fiyatlar <code>DECIMAL(10,2)</code> (kesin sayı — <code>FLOAT</code> değil!)."
+            ],
+            trap: "<code>SiparisKalem</code> içinde <code>satis_fiyati</code> tutmak 3NF ihlali <strong>değildir</strong> — çünkü \"o tarihteki satış fiyatı\" <code>(siparis_no, urun_kodu)</code> çiftine bağlıdır, ürünün güncel fiyatına değil!"
+          },
+          sql: `-- 5 Tablo 3NF Sipariş Şeması (Soru 3)
+CREATE TABLE Musteri (
+    musteri_id VARCHAR(10) PRIMARY KEY,
+    musteri_ad VARCHAR(80) NOT NULL,
+    sehir      VARCHAR(40) NOT NULL
+);
+
+CREATE TABLE Siparis (
+    siparis_no VARCHAR(10) PRIMARY KEY,
+    tarih      DATE NOT NULL,
+    musteri_id VARCHAR(10) NOT NULL,
+    FOREIGN KEY (musteri_id) REFERENCES Musteri(musteri_id)
+);
+
+CREATE TABLE Kategori (
+    kategori_id VARCHAR(10) PRIMARY KEY,
+    kategori_ad VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE Urun (
+    urun_kodu   VARCHAR(10) PRIMARY KEY,
+    urun_ad     VARCHAR(80) NOT NULL,
+    kategori_id VARCHAR(10) NOT NULL,
+    birim_fiyat DECIMAL(10,2) NOT NULL CHECK (birim_fiyat >= 0),
+    FOREIGN KEY (kategori_id) REFERENCES Kategori(kategori_id)
+);
+
+CREATE TABLE SiparisKalem (
+    siparis_no   VARCHAR(10),
+    urun_kodu    VARCHAR(10),
+    adet         INT NOT NULL CHECK (adet > 0),
+    satis_fiyati DECIMAL(10,2) NOT NULL CHECK (satis_fiyati >= 0),
+    PRIMARY KEY (siparis_no, urun_kodu),
+    FOREIGN KEY (siparis_no) REFERENCES Siparis(siparis_no) ON DELETE CASCADE,
+    FOREIGN KEY (urun_kodu) REFERENCES Urun(urun_kodu)
+);
+
+-- Kayıpsız Fatura Birleşimi (5 tablo):
+SELECT s.siparis_no, s.tarih, m.musteri_ad, k.kategori_ad, u.urun_ad, sk.adet,
+       (sk.adet * sk.satis_fiyati) AS satir_tutar
+FROM SiparisKalem sk
+INNER JOIN Siparis s ON sk.siparis_no = s.siparis_no
+INNER JOIN Musteri m ON s.musteri_id = m.musteri_id
+INNER JOIN Urun u ON sk.urun_kodu = u.urun_kodu
+INNER JOIN Kategori k ON u.kategori_id = k.kategori_id;`
+        },
+
+        {
+          id: "n4",
+          level: "Soru 4 · Zor (30p Paralel)",
+          tag: "Zincirleme 3NF (Doktor → Poliklinik)",
+          title: "Hastane Randevu & Reçete Sistemi",
+          desc: "Çok katmanlı geçişli bağımlılığı yakalama: Randevu → Doktor → Poliklinik zincirini koparmadan bırakırsan puan kırılır!",
+          unf: {
+            note: "Tek satırda bir randevunun birden çok ilacı (<code>ilaclar</code>) sıkıştırılmış; hasta, doktor ve poliklinik bilgileri tekrar ediyor.",
+            tables: [
+              {
+                name: "Randevu_Ham",
+                cols: [
+                  { n: "randevu_no" }, { n: "tarih" }, { n: "hasta_tc" }, { n: "hasta_ad" },
+                  { n: "doktor_no" }, { n: "doktor_ad" }, { n: "poli_kod" }, { n: "poli_ad" },
+                  { n: "ilaclar", bad: true }
+                ],
+                rows: [
+                  ["R1", "2026-12-28", "111", "Can Öz", "DR1", "Dr. Selin", "KRD", "Kardiyoloji", "IL1-Parol(2), IL2-Aspirin(1)"],
+                  ["R2", "2026-12-29", "111", "Can Öz", "DR1", "Dr. Selin", "KRD", "Kardiyoloji", "IL2-Aspirin(1)"]
+                ]
+              }
+            ],
+            fds: [
+              "Her doktor belirli bir poliklinikte görev yapıyor; her randevuda 1 hasta, 1 doktor ve 1'den çok ilaç olabilir."
+            ]
+          },
+          nf1: {
+            note: "İlaçlar satırlara ayrıldı ve atomik hâle getirildi. Bileşik anahtar: <strong><code>PK = (randevu_no, ilac_kod)</code></strong>.",
+            tables: [
+              {
+                name: "Randevu_1NF",
+                cols: [
+                  { n: "randevu_no", k: "PK" }, { n: "ilac_kod", k: "PK" }, { n: "tarih" },
+                  { n: "hasta_tc" }, { n: "hasta_ad" }, { n: "doktor_no" }, { n: "doktor_ad" },
+                  { n: "poli_kod" }, { n: "poli_ad" }, { n: "ilac_ad" }, { n: "kutu_adet" }
+                ],
+                rows: [
+                  ["R1", "IL1", "2026-12-28", "111", "Can Öz", "DR1", "Dr. Selin", "KRD", "Kardiyoloji", "Parol", "2"],
+                  ["R1", "IL2", "2026-12-28", "111", "Can Öz", "DR1", "Dr. Selin", "KRD", "Kardiyoloji", "Aspirin", "1"],
+                  ["R2", "IL2", "2026-12-29", "111", "Can Öz", "DR1", "Dr. Selin", "KRD", "Kardiyoloji", "Aspirin", "1"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Yalnız <code>randevu_no</code>:</strong> <code>tarih, hasta_tc, hasta_ad, doktor_no, doktor_ad, poli_kod, poli_ad</code>",
+              "<strong>Yalnız <code>ilac_kod</code>:</strong> <code>ilac_ad</code>",
+              "<strong>İkisi birden <code>(randevu_no, ilac_kod)</code>:</strong> <code>kutu_adet</code>"
+            ]
+          },
+          nf2: {
+            note: "Kısmi bağımlılıklar ayrıldı: <code>Randevu_2NF</code>, <code>Ilac</code> ve ara tablo <code>ReceteDetay</code>.",
+            tables: [
+              {
+                name: "Randevu_2NF",
+                cols: [
+                  { n: "randevu_no", k: "PK" }, { n: "tarih" }, { n: "hasta_tc" },
+                  { n: "hasta_ad" }, { n: "doktor_no" }, { n: "doktor_ad" },
+                  { n: "poli_kod" }, { n: "poli_ad" }
+                ],
+                rows: [
+                  ["R1", "2026-12-28", "111", "Can Öz", "DR1", "Dr. Selin", "KRD", "Kardiyoloji"],
+                  ["R2", "2026-12-29", "111", "Can Öz", "DR1", "Dr. Selin", "KRD", "Kardiyoloji"]
+                ]
+              },
+              {
+                name: "Ilac",
+                cols: [{ n: "ilac_kod", k: "PK" }, { n: "ilac_ad" }],
+                rows: [["IL1", "Parol"], ["IL2", "Aspirin"]]
+              },
+              {
+                name: "ReceteDetay",
+                cols: [{ n: "randevu_no", k: "PKFK" }, { n: "ilac_kod", k: "PKFK" }, { n: "kutu_adet" }],
+                rows: [["R1", "IL1", "2"], ["R1", "IL2", "1"], ["R2", "IL2", "1"]]
+              }
+            ],
+            fds: [
+              "<strong>3 Geçişli Bağımlılık (3NF ihlali):</strong>",
+              "1) <code>randevu_no → hasta_tc → hasta_ad</code>",
+              "2) <code>randevu_no → doktor_no → doktor_ad, poli_kod</code>",
+              "3) <code>doktor_no → poli_kod → poli_ad</code> (<strong>zincirleme!</strong>)"
+            ]
+          },
+          nf3: {
+            note: "<strong>Hasta</strong>, <strong>Poliklinik</strong> ve <strong>Doktor</strong> ayrıldı. <code>Randevu</code> içinde <code>poli_kod</code> tutmaya gerek kalmadı çünkü <code>doktor_no → poli_kod</code> zaten <code>Doktor</code> tablosunda! → <strong>6 tablo ile tertemiz 3NF.</strong>",
+            tables: [
+              {
+                name: "Hasta",
+                cols: [{ n: "hasta_tc", k: "PK" }, { n: "hasta_ad" }],
+                rows: [["111", "Can Öz"]]
+              },
+              {
+                name: "Poliklinik",
+                cols: [{ n: "poli_kod", k: "PK" }, { n: "poli_ad" }],
+                rows: [["KRD", "Kardiyoloji"]]
+              },
+              {
+                name: "Doktor",
+                cols: [{ n: "doktor_no", k: "PK" }, { n: "doktor_ad" }, { n: "poli_kod", k: "FK" }],
+                rows: [["DR1", "Dr. Selin", "KRD"]]
+              },
+              {
+                name: "Randevu",
+                cols: [
+                  { n: "randevu_no", k: "PK" }, { n: "tarih" },
+                  { n: "hasta_tc", k: "FK" }, { n: "doktor_no", k: "FK" }
+                ],
+                rows: [
+                  ["R1", "2026-12-28", "111", "DR1"],
+                  ["R2", "2026-12-29", "111", "DR1"]
+                ]
+              },
+              {
+                name: "Ilac",
+                cols: [{ n: "ilac_kod", k: "PK" }, { n: "ilac_ad" }],
+                rows: [["IL1", "Parol"], ["IL2", "Aspirin"]]
+              },
+              {
+                name: "ReceteDetay",
+                cols: [{ n: "randevu_no", k: "PKFK" }, { n: "ilac_kod", k: "PKFK" }, { n: "kutu_adet" }],
+                rows: [["R1", "IL1", "2"], ["R1", "IL2", "1"], ["R2", "IL2", "1"]]
+              }
+            ],
+            fds: [
+              "<strong>Dikkat:</strong> <code>Randevu</code> tablosunda hem <code>doktor_no</code> hem <code>poli_kod</code> tutulsaydı yine geçişli bağımlılık kalırdı (<code>doktor_no → poli_kod</code>)!"
+            ]
+          },
+          sql: `-- 6 Tablo 3NF Hastane Şeması (Soru 4)
+CREATE TABLE Hasta (
+    hasta_tc VARCHAR(11) PRIMARY KEY,
+    hasta_ad VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE Poliklinik (
+    poli_kod VARCHAR(10) PRIMARY KEY,
+    poli_ad  VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE Doktor (
+    doktor_no VARCHAR(10) PRIMARY KEY,
+    doktor_ad VARCHAR(80) NOT NULL,
+    poli_kod  VARCHAR(10) NOT NULL,
+    FOREIGN KEY (poli_kod) REFERENCES Poliklinik(poli_kod)
+);
+
+CREATE TABLE Randevu (
+    randevu_no VARCHAR(10) PRIMARY KEY,
+    tarih      DATE NOT NULL,
+    hasta_tc   VARCHAR(11) NOT NULL,
+    doktor_no  VARCHAR(10) NOT NULL,
+    FOREIGN KEY (hasta_tc) REFERENCES Hasta(hasta_tc),
+    FOREIGN KEY (doktor_no) REFERENCES Doktor(doktor_no)
+);
+
+CREATE TABLE Ilac (
+    ilac_kod VARCHAR(10) PRIMARY KEY,
+    ilac_ad  VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE ReceteDetay (
+    randevu_no VARCHAR(10),
+    ilac_kod   VARCHAR(10),
+    kutu_adet  INT NOT NULL CHECK (kutu_adet > 0),
+    PRIMARY KEY (randevu_no, ilac_kod),
+    FOREIGN KEY (randevu_no) REFERENCES Randevu(randevu_no) ON DELETE CASCADE,
+    FOREIGN KEY (ilac_kod) REFERENCES Ilac(ilac_kod)
+);
+
+-- Kayıpsız Reçete Birleşimi:
+SELECT r.randevu_no, r.tarih, h.hasta_ad, d.doktor_ad, p.poli_ad, i.ilac_ad, rd.kutu_adet
+FROM ReceteDetay rd
+INNER JOIN Randevu r ON rd.randevu_no = r.randevu_no
+INNER JOIN Hasta h ON r.hasta_tc = h.hasta_tc
+INNER JOIN Doktor d ON r.doktor_no = d.doktor_no
+INNER JOIN Poliklinik p ON d.poli_kod = p.poli_kod
+INNER JOIN Ilac i ON rd.ilac_kod = i.ilac_kod;`
+        },
+
+        {
+          id: "n5",
+          level: "Soru 5 · Final Boss",
+          tag: "Çift Zincir (Üye→Tip + Kitap→Yayınevi)",
+          title: "Kütüphane Ödünç Sistemi",
+          desc: "Bu soruyu rahatça çözebiliyorsan sınav kâğıdındaki hiçbir normalizasyon tablosu seni zorlayamaz: 2NF'de 3 tablo, 3NF'de 2 ayrı koldan toplam 6 tabloya temiz ayrıştırma.",
+          unf: {
+            note: "Tek ödünç fişinde birden fazla kitap ve yayınevi aynı hücreye yazılmış; ayrıca üye tipi (<code>Ogrenci / Akademisyen</code>) ve <code>gun_limiti</code> her işlemde tekrar ediyor.",
+            tables: [
+              {
+                name: "Odunc_Ham",
+                cols: [
+                  { n: "odunc_no" }, { n: "odunc_tarih" }, { n: "uye_no" }, { n: "uye_ad" },
+                  { n: "tip_kod" }, { n: "tip_ad" }, { n: "gun_limiti" }, { n: "kitaplar", bad: true }
+                ],
+                rows: [
+                  ["OD1", "2026-12-01", "U1", "Zeynep", "OGR", "Öğrenci", "15", "K1-Suç ve Ceza(Y1:İş Bank), K2-Nutuk(Y2:YKY)"],
+                  ["OD2", "2026-12-05", "U2", "Kerem", "AKD", "Akademisyen", "30", "K1-Suç ve Ceza(Y1:İş Bank)"]
+                ]
+              }
+            ],
+            fds: [
+              "Bir ödünç işleminde aynı üye birden çok kitap alabilir; her kitabın 1 yayınevi, her üye tipinin sabit 1 gün limiti vardır."
+            ]
+          },
+          nf1: {
+            note: "Kitaplar satırlara ayrıldı, tüm sütunlar atomik yapıldı. Bileşik anahtar: <strong><code>PK = (odunc_no, kitap_no)</code></strong>.",
+            tables: [
+              {
+                name: "Odunc_1NF",
+                cols: [
+                  { n: "odunc_no", k: "PK" }, { n: "kitap_no", k: "PK" }, { n: "odunc_tarih" },
+                  { n: "uye_no" }, { n: "uye_ad" }, { n: "tip_kod" }, { n: "tip_ad" },
+                  { n: "gun_limiti" }, { n: "kitap_ad" }, { n: "yayin_id" }, { n: "yayin_ad" }, { n: "iade_tarih" }
+                ],
+                rows: [
+                  ["OD1", "K1", "2026-12-01", "U1", "Zeynep", "OGR", "Öğrenci", "15", "Suç ve Ceza", "Y1", "İş Bank", "2026-12-14"],
+                  ["OD1", "K2", "2026-12-01", "U1", "Zeynep", "OGR", "Öğrenci", "15", "Nutuk", "Y2", "YKY", "NULL"],
+                  ["OD2", "K1", "2026-12-05", "U2", "Kerem", "AKD", "Akademisyen", "30", "Suç ve Ceza", "Y1", "İş Bank", "NULL"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Yalnız <code>odunc_no</code>:</strong> <code>odunc_tarih, uye_no, uye_ad, tip_kod, tip_ad, gun_limiti</code>",
+              "<strong>Yalnız <code>kitap_no</code>:</strong> <code>kitap_ad, yayin_id, yayin_ad</code>",
+              "<strong>İkisi birden <code>(odunc_no, kitap_no)</code>:</strong> <code>iade_tarih</code> (her kitap farklı gün iade edilebilir!)"
+            ]
+          },
+          nf2: {
+            note: "Kısmi bağımlılıklar koparıldı → <code>Odunc_2NF</code>, <code>Kitap_2NF</code> ve ara tablo <code>OduncDetay</code>.",
+            tables: [
+              {
+                name: "Odunc_2NF",
+                cols: [
+                  { n: "odunc_no", k: "PK" }, { n: "odunc_tarih" }, { n: "uye_no" },
+                  { n: "uye_ad" }, { n: "tip_kod" }, { n: "tip_ad" }, { n: "gun_limiti" }
+                ],
+                rows: [
+                  ["OD1", "2026-12-01", "U1", "Zeynep", "OGR", "Öğrenci", "15"],
+                  ["OD2", "2026-12-05", "U2", "Kerem", "AKD", "Akademisyen", "30"]
+                ]
+              },
+              {
+                name: "Kitap_2NF",
+                cols: [
+                  { n: "kitap_no", k: "PK" }, { n: "kitap_ad" },
+                  { n: "yayin_id" }, { n: "yayin_ad" }
+                ],
+                rows: [
+                  ["K1", "Suç ve Ceza", "Y1", "İş Bank"],
+                  ["K2", "Nutuk", "Y2", "YKY"]
+                ]
+              },
+              {
+                name: "OduncDetay",
+                cols: [{ n: "odunc_no", k: "PKFK" }, { n: "kitap_no", k: "PKFK" }, { n: "iade_tarih" }],
+                rows: [
+                  ["OD1", "K1", "2026-12-14"],
+                  ["OD1", "K2", "NULL"],
+                  ["OD2", "K1", "NULL"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>3 Geçişli Bağımlılık (3NF'ye kalan):</strong>",
+              "1) <code>odunc_no → uye_no → uye_ad, tip_kod</code>",
+              "2) <code>uye_no → tip_kod → tip_ad, gun_limiti</code>",
+              "3) <code>kitap_no → yayin_id → yayin_ad</code>"
+            ]
+          },
+          nf3: {
+            note: "Üç geçişli bağımlılığın tamamı temizlendi (<code>UyeTip</code>, <code>Uye</code> ve <code>Yayinevi</code> açıldı) → <strong>6 tablo ile tam kayıpsız 3NF!</strong>",
+            tables: [
+              {
+                name: "UyeTip",
+                cols: [{ n: "tip_kod", k: "PK" }, { n: "tip_ad" }, { n: "gun_limiti" }],
+                rows: [
+                  ["OGR", "Öğrenci", "15"],
+                  ["AKD", "Akademisyen", "30"]
+                ]
+              },
+              {
+                name: "Uye",
+                cols: [{ n: "uye_no", k: "PK" }, { n: "uye_ad" }, { n: "tip_kod", k: "FK" }],
+                rows: [
+                  ["U1", "Zeynep", "OGR"],
+                  ["U2", "Kerem", "AKD"]
+                ]
+              },
+              {
+                name: "Odunc",
+                cols: [{ n: "odunc_no", k: "PK" }, { n: "odunc_tarih" }, { n: "uye_no", k: "FK" }],
+                rows: [
+                  ["OD1", "2026-12-01", "U1"],
+                  ["OD2", "2026-12-05", "U2"]
+                ]
+              },
+              {
+                name: "Yayinevi",
+                cols: [{ n: "yayin_id", k: "PK" }, { n: "yayin_ad" }],
+                rows: [
+                  ["Y1", "İş Bank"],
+                  ["Y2", "YKY"]
+                ]
+              },
+              {
+                name: "Kitap",
+                cols: [{ n: "kitap_no", k: "PK" }, { n: "kitap_ad" }, { n: "yayin_id", k: "FK" }],
+                rows: [
+                  ["K1", "Suç ve Ceza", "Y1"],
+                  ["K2", "Nutuk", "Y2"]
+                ]
+              },
+              {
+                name: "OduncDetay",
+                cols: [{ n: "odunc_no", k: "PKFK" }, { n: "kitap_no", k: "PKFK" }, { n: "iade_tarih" }],
+                rows: [
+                  ["OD1", "K1", "2026-12-14"],
+                  ["OD1", "K2", "NULL"],
+                  ["OD2", "K1", "NULL"]
+                ]
+              }
+            ],
+            fds: [
+              "<strong>Kontrol:</strong> Artık hiçbir tabloda <em>anahtar dışı → anahtar dışı</em> ok kalmadı. <code>Öğrenci</code> gün limitini 15'ten 20'ye çıkarmak için sadece <strong>1 satır</strong> güncellenir!"
+            ],
+            trap: "En sık unutulan detay: <code>iade_tarih</code>'i <code>Odunc</code> tablosuna değil <code>OduncDetay</code> ara tablosuna koy; çünkü aynı fişteki iki kitaptan biri teslim edilip diğeri elde kalabilir!"
+          },
+          sql: `-- 6 Tablo 3NF Kütüphane Ödünç Şeması (Soru 5)
+CREATE TABLE UyeTip (
+    tip_kod    VARCHAR(10) PRIMARY KEY,
+    tip_ad     VARCHAR(40) NOT NULL,
+    gun_limiti INT NOT NULL CHECK (gun_limiti > 0)
+);
+
+CREATE TABLE Uye (
+    uye_no  VARCHAR(10) PRIMARY KEY,
+    uye_ad  VARCHAR(80) NOT NULL,
+    tip_kod VARCHAR(10) NOT NULL,
+    FOREIGN KEY (tip_kod) REFERENCES UyeTip(tip_kod)
+);
+
+CREATE TABLE Odunc (
+    odunc_no    VARCHAR(10) PRIMARY KEY,
+    odunc_tarih DATE NOT NULL,
+    uye_no      VARCHAR(10) NOT NULL,
+    FOREIGN KEY (uye_no) REFERENCES Uye(uye_no)
+);
+
+CREATE TABLE Yayinevi (
+    yayin_id VARCHAR(10) PRIMARY KEY,
+    yayin_ad VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE Kitap (
+    kitap_no VARCHAR(10) PRIMARY KEY,
+    kitap_ad VARCHAR(100) NOT NULL,
+    yayin_id VARCHAR(10) NOT NULL,
+    FOREIGN KEY (yayin_id) REFERENCES Yayinevi(yayin_id)
+);
+
+CREATE TABLE OduncDetay (
+    odunc_no   VARCHAR(10),
+    kitap_no   VARCHAR(10),
+    iade_tarih DATE NULL,
+    PRIMARY KEY (odunc_no, kitap_no),
+    FOREIGN KEY (odunc_no) REFERENCES Odunc(odunc_no) ON DELETE CASCADE,
+    FOREIGN KEY (kitap_no) REFERENCES Kitap(kitap_no)
+);
+
+-- Kayıpsız Birleşim + Henüz İade Edilmeyenler:
+SELECT o.odunc_no, u.uye_ad, ut.tip_ad, ut.gun_limiti, k.kitap_ad, y.yayin_ad, od.iade_tarih
+FROM OduncDetay od
+INNER JOIN Odunc o ON od.odunc_no = o.odunc_no
+INNER JOIN Uye u ON o.uye_no = u.uye_no
+INNER JOIN UyeTip ut ON u.tip_kod = ut.tip_kod
+INNER JOIN Kitap k ON od.kitap_no = k.kitap_no
+INNER JOIN Yayinevi y ON k.yayin_id = y.yayin_id
+WHERE od.iade_tarih IS NULL;`
+        }
+      ];
+
+      const PRACTICE_CASES = [
+        {
+          id: "p1",
+          level: "Soru P1 · Kolay · 3 Tablo",
+          tag: "Görsel 3NF · Tek PK + Çoklu Dil",
+          title: "Çalışan, Bildiği Diller & Departman",
+          desc: "Aşağıdaki ham tabloyu kağıda çizer gibi 3NF tablolarına böl! Üstten tablo ekle, sütun çiplerine tıklayıp ekle ve her tabloda PK / FK rozetlerini işaretle.",
+          pool: ["calisan_no", "calisan_ad", "dil", "dept_kod", "dept_ad", "kat_no"],
+          unf: {
+            note: "<code>bildigi_diller</code> tek hücrede çoklu değer taşıyor; <code>dept_ad</code> ve <code>kat_no</code> her çalışanda tekrar ediyor.",
+            tables: [
+              {
+                name: "Calisan_Ham",
+                cols: [{ n: "calisan_no" }, { n: "calisan_ad" }, { n: "bildigi_diller", bad: true }, { n: "dept_kod" }, { n: "dept_ad" }, { n: "kat_no" }],
+                rows: [
+                  ["C1", "Emre Yılmaz", "İngilizce, Almanca", "YZ", "Yazılım", "3"],
+                  ["C2", "Selin Kaya", "İngilizce", "YZ", "Yazılım", "3"],
+                  ["C3", "Burak Demir", "Fransızca, İspanyolca", "IK", "İnsan Kaynakları", "1"]
+                ]
+              }
+            ]
+          },
+          mcqs: [
+            {
+              q: "1NF sonrası Calisan tablosunun PK'si tek sütun (calisan_no) olursa 2NF için ne doğrudur?",
+              opts: ["Kısmi bağımlılık olamayacağı için 2NF otomatik sağlanır", "Mutlaka 2 yeni tabloya daha bölünür", "dept_kod da PK yapılır"],
+              ans: 0,
+              exp: "PK tek sütunluysa 'anahtarın bir parçası' yoktur; 1NF sağlanınca otomatik 2NF olur."
+            },
+            {
+              q: "3NF'de hangi sütunlar Departman tablosuna ayrılmalıdır?",
+              opts: ["calisan_ad ve dil", "dept_kod [PK], dept_ad, kat_no", "dept_ad ve kat_no (dept_kod olmadan)"],
+              ans: 1,
+              exp: "dept_kod yeni tablonun PK'si olur, Calisan tablosunda ise bağlantıyı korumak için dept_kod [FK] kalır."
+            }
+          ],
+          hints: [
+            "İpucu 1: 3 tablo çiz → Departman, Calisan, CalisanDil.",
+            "İpucu 2: CalisanDil içinde calisan_no hem PK hem FK (PK·FK), dil ise PK olacak."
+          ],
+          expectedTables: [
+            { name: "Departman", cols: ["dept_kod", "dept_ad", "kat_no"], pks: ["dept_kod"], fks: [] },
+            { name: "Calisan", cols: ["calisan_no", "calisan_ad", "dept_kod"], pks: ["calisan_no"], fks: ["dept_kod"] },
+            { name: "CalisanDil", cols: ["calisan_no", "dil"], pks: ["calisan_no", "dil"], fks: ["calisan_no"] }
+          ],
+          nf1: {
+            note: "Çok değerli <code>bildigi_diller</code> ayrıldı → <strong>2 tablo</strong>.",
+            tables: [
+              { name: "Calisan_1NF", cols: [{ n: "calisan_no", k: "PK" }, { n: "calisan_ad" }, { n: "dept_kod" }, { n: "dept_ad" }, { n: "kat_no" }], rows: [["C1", "Emre Yılmaz", "YZ", "Yazılım", "3"], ["C2", "Selin Kaya", "YZ", "Yazılım", "3"]] },
+              { name: "CalisanDil", cols: [{ n: "calisan_no", k: "PKFK" }, { n: "dil", k: "PK" }], rows: [["C1", "İngilizce"], ["C1", "Almanca"]] }
+            ]
+          },
+          nf2: {
+            note: "Tek PK nedeniyle <strong>2NF otomatik sağlandı</strong> (tablolar değişmedi).",
+            tables: [
+              { name: "Calisan (2NF)", cols: [{ n: "calisan_no", k: "PK" }, { n: "calisan_ad" }, { n: "dept_kod" }, { n: "dept_ad" }, { n: "kat_no" }], rows: [["C1", "Emre Yılmaz", "YZ", "Yazılım", "3"]] },
+              { name: "CalisanDil (2NF)", cols: [{ n: "calisan_no", k: "PKFK" }, { n: "dil", k: "PK" }], rows: [["C1", "İngilizce"], ["C1", "Almanca"]] }
+            ]
+          },
+          nf3: {
+            note: "<code>calisan_no → dept_kod → dept_ad, kat_no</code> ayrıldı → <strong>3 tablo</strong>.",
+            tables: [
+              { name: "Departman", cols: [{ n: "dept_kod", k: "PK" }, { n: "dept_ad" }, { n: "kat_no" }], rows: [["YZ", "Yazılım", "3"], ["IK", "İnsan Kaynakları", "1"]] },
+              { name: "Calisan", cols: [{ n: "calisan_no", k: "PK" }, { n: "calisan_ad" }, { n: "dept_kod", k: "FK" }], rows: [["C1", "Emre Yılmaz", "YZ"], ["C2", "Selin Kaya", "YZ"], ["C3", "Burak Demir", "IK"]] },
+              { name: "CalisanDil", cols: [{ n: "calisan_no", k: "PKFK" }, { n: "dil", k: "PK" }], rows: [["C1", "İngilizce"], ["C1", "Almanca"], ["C2", "İngilizce"]] }
+            ]
+          }
+        },
+
+        {
+          id: "p2",
+          level: "Soru P2 · Orta · 4 Tablo",
+          tag: "Görsel 3NF · Bileşik PK Tam Zincir",
+          title: "Otel Rezervasyon & Oda Sistemi",
+          desc: "Ham rezervasyon tablosunu 1NF → 2NF → 3NF adımlarından geçirip 4 görsel tablo olarak çiz.",
+          pool: ["rez_no", "giris_tarih", "musteri_id", "musteri_ad", "musteri_tel", "oda_no", "oda_tipi", "gunluk_ucret", "gece_sayisi"],
+          unf: {
+            note: "<code>odalar</code> hücresinde birden çok oda ve gece sayısı tek yere yazılmış; müşteri bilgileri tekrar ediyor.",
+            tables: [
+              {
+                name: "Rezervasyon_Ham",
+                cols: [{ n: "rez_no" }, { n: "giris_tarih" }, { n: "musteri_id" }, { n: "musteri_ad" }, { n: "musteri_tel" }, { n: "odalar", bad: true }],
+                rows: [
+                  ["RZ1", "2026-07-10", "M1", "Deniz Ak", "532-001", "101-Suit-2500(2 gece), 102-Standart-1200(1 gece)"],
+                  ["RZ2", "2026-07-15", "M1", "Deniz Ak", "532-001", "102-Standart-1200(3 gece)"]
+                ]
+              }
+            ]
+          },
+          mcqs: [
+            {
+              q: "1NF sonrası bileşik PK hangisidir?",
+              opts: ["(rez_no, musteri_id)", "(rez_no, oda_no)", "(oda_no, gece_sayisi)"],
+              ans: 1,
+              exp: "Aynı rezervasyonda birden fazla oda olduğundan satırı (rez_no, oda_no) ikilisi ayırır."
+            },
+            {
+              q: "gece_sayisi hangi tabloda kalmalıdır?",
+              opts: ["Oda", "Rezervasyon", "RezDetay (ara tablo)"],
+              ans: 2,
+              exp: "Hem rezervasyonu hem odayı bilmeden gece sayısı bilinemez."
+            }
+          ],
+          hints: [
+            "İpucu 1: 4 tablo çiz → Musteri, Rezervasyon, Oda, RezDetay.",
+            "İpucu 2: RezDetay içinde rez_no [PK·FK], oda_no [PK·FK], gece_sayisi yer alır."
+          ],
+          expectedTables: [
+            { name: "Musteri", cols: ["musteri_id", "musteri_ad", "musteri_tel"], pks: ["musteri_id"], fks: [] },
+            { name: "Rezervasyon", cols: ["rez_no", "giris_tarih", "musteri_id"], pks: ["rez_no"], fks: ["musteri_id"] },
+            { name: "Oda", cols: ["oda_no", "oda_tipi", "gunluk_ucret"], pks: ["oda_no"], fks: [] },
+            { name: "RezDetay", cols: ["rez_no", "oda_no", "gece_sayisi"], pks: ["rez_no", "oda_no"], fks: ["rez_no", "oda_no"] }
+          ],
+          nf1: {
+            note: "<code>odalar</code> satırlara açıldı, <code>PK = (rez_no, oda_no)</code>.",
+            tables: [{ name: "Rez_1NF", cols: [{ n: "rez_no", k: "PK" }, { n: "oda_no", k: "PK" }, { n: "giris_tarih" }, { n: "musteri_id" }, { n: "musteri_ad" }, { n: "musteri_tel" }, { n: "oda_tipi" }, { n: "gunluk_ucret" }, { n: "gece_sayisi" }], rows: [["RZ1", "101", "2026-07-10", "M1", "Deniz Ak", "532-001", "Suit", "2500", "2"], ["RZ1", "102", "2026-07-10", "M1", "Deniz Ak", "532-001", "Standart", "1200", "1"]] }]
+          },
+          nf2: {
+            note: "Kısmi bağımlılıklar ayrıldı → <strong>3 tablo</strong>.",
+            tables: [
+              { name: "Rezervasyon_2NF", cols: [{ n: "rez_no", k: "PK" }, { n: "giris_tarih" }, { n: "musteri_id" }, { n: "musteri_ad" }, { n: "musteri_tel" }], rows: [["RZ1", "2026-07-10", "M1", "Deniz Ak", "532-001"]] },
+              { name: "Oda", cols: [{ n: "oda_no", k: "PK" }, { n: "oda_tipi" }, { n: "gunluk_ucret" }], rows: [["101", "Suit", "2500"], ["102", "Standart", "1200"]] },
+              { name: "RezDetay", cols: [{ n: "rez_no", k: "PKFK" }, { n: "oda_no", k: "PKFK" }, { n: "gece_sayisi" }], rows: [["RZ1", "101", "2"], ["RZ1", "102", "1"]] }
+            ]
+          },
+          nf3: {
+            note: "<code>rez_no → musteri_id → musteri_ad, musteri_tel</code> ayrıldı → <strong>4 tablo</strong>.",
+            tables: [
+              { name: "Musteri", cols: [{ n: "musteri_id", k: "PK" }, { n: "musteri_ad" }, { n: "musteri_tel" }], rows: [["M1", "Deniz Ak", "532-001"]] },
+              { name: "Rezervasyon", cols: [{ n: "rez_no", k: "PK" }, { n: "giris_tarih" }, { n: "musteri_id", k: "FK" }], rows: [["RZ1", "2026-07-10", "M1"]] },
+              { name: "Oda", cols: [{ n: "oda_no", k: "PK" }, { n: "oda_tipi" }, { n: "gunluk_ucret" }], rows: [["101", "Suit", "2500"], ["102", "Standart", "1200"]] },
+              { name: "RezDetay", cols: [{ n: "rez_no", k: "PKFK" }, { n: "oda_no", k: "PKFK" }, { n: "gece_sayisi" }], rows: [["RZ1", "101", "2"], ["RZ1", "102", "1"]] }
+            ]
+          }
+        },
+
+        {
+          id: "p3",
+          level: "Soru P3 · Orta-Zor · 5 Tablo",
+          tag: "Görsel 3NF · Fiş → Araç → Marka Zinciri",
+          title: "Oto Servis & Tamir Fişi",
+          desc: "İki aşamalı geçişli bağımlılığı (fis_no → plaka → marka_kod → marka_ad) koparıp 5 temiz tablo çiz!",
+          pool: ["fis_no", "tarih", "plaka", "sahip_ad", "marka_kod", "marka_ad", "islem_kod", "islem_ad", "ucret"],
+          unf: {
+            note: "<code>islemler</code> çok değerli; araç sahibi ve marka bilgisi tekrar ediyor.",
+            tables: [
+              {
+                name: "Servis_Ham",
+                cols: [{ n: "fis_no" }, { n: "tarih" }, { n: "plaka" }, { n: "sahip_ad" }, { n: "marka_kod" }, { n: "marka_ad" }, { n: "islemler", bad: true }],
+                rows: [
+                  ["F1", "2026-10-01", "34ABC10", "Mert Can", "TYT", "Toyota", "IS1-Yağ Değişim-800, IS2-Fren Balata-1500"],
+                  ["F2", "2026-12-01", "34ABC10", "Mert Can", "TYT", "Toyota", "IS1-Yağ Değişim-800"]
+                ]
+              }
+            ]
+          },
+          mcqs: [
+            {
+              q: "marka_kod hangi tabloda PK, hangisinde FK olmalıdır?",
+              opts: ["Arac'ta PK, Marka'da FK", "Marka'da PK, Arac'ta FK", "ServisFisi'nde PK, Islem'de FK"],
+              ans: 1,
+              exp: "Marka ana tablodur (PK); Arac bir markaya bağlı olduğu için marka_kod FK tutar."
+            },
+            {
+              q: "ServisFisi tablosunda marka_kod sütunu da bırakılırsa ne olur?",
+              opts: ["3NF bozulur (plaka → marka_kod geçişli bağımlılığı kalır)", "Hiçbir sorun olmaz", "1NF bozulur"],
+              ans: 0,
+              exp: "plaka üzerinden marka_kod zaten Arac tablosundan gelir."
+            }
+          ],
+          hints: [
+            "İpucu 1: 5 tablo çiz → Marka, Arac, ServisFisi, Islem, FisDetay.",
+            "İpucu 2: FisDetay sadece (fis_no [PK·FK], islem_kod [PK·FK]) içerir; ucret ise Islem tablosunda durur."
+          ],
+          expectedTables: [
+            { name: "Marka", cols: ["marka_kod", "marka_ad"], pks: ["marka_kod"], fks: [] },
+            { name: "Arac", cols: ["plaka", "sahip_ad", "marka_kod"], pks: ["plaka"], fks: ["marka_kod"] },
+            { name: "ServisFisi", cols: ["fis_no", "tarih", "plaka"], pks: ["fis_no"], fks: ["plaka"] },
+            { name: "Islem", cols: ["islem_kod", "islem_ad", "ucret"], pks: ["islem_kod"], fks: [] },
+            { name: "FisDetay", cols: ["fis_no", "islem_kod"], pks: ["fis_no", "islem_kod"], fks: ["fis_no", "islem_kod"] }
+          ],
+          nf1: {
+            note: "İşlemler satırlara açıldı, <code>PK = (fis_no, islem_kod)</code>.",
+            tables: [{ name: "Servis_1NF", cols: [{ n: "fis_no", k: "PK" }, { n: "islem_kod", k: "PK" }, { n: "tarih" }, { n: "plaka" }, { n: "sahip_ad" }, { n: "marka_kod" }, { n: "marka_ad" }, { n: "islem_ad" }, { n: "ucret" }], rows: [["F1", "IS1", "2026-10-01", "34ABC10", "Mert Can", "TYT", "Toyota", "Yağ Değişim", "800"]] }]
+          },
+          nf2: {
+            note: "Kısmi bağımlılıklar ayrıldı → <strong>3 tablo</strong>.",
+            tables: [
+              { name: "ServisFisi_2NF", cols: [{ n: "fis_no", k: "PK" }, { n: "tarih" }, { n: "plaka" }, { n: "sahip_ad" }, { n: "marka_kod" }, { n: "marka_ad" }], rows: [["F1", "2026-10-01", "34ABC10", "Mert Can", "TYT", "Toyota"]] },
+              { name: "Islem", cols: [{ n: "islem_kod", k: "PK" }, { n: "islem_ad" }, { n: "ucret" }], rows: [["IS1", "Yağ Değişim", "800"], ["IS2", "Fren Balata", "1500"]] },
+              { name: "FisDetay", cols: [{ n: "fis_no", k: "PKFK" }, { n: "islem_kod", k: "PKFK" }], rows: [["F1", "IS1"], ["F1", "IS2"]] }
+            ]
+          },
+          nf3: {
+            note: "<code>Marka</code> ve <code>Arac</code> ayrıldı → <strong>5 tablo</strong>.",
+            tables: [
+              { name: "Marka", cols: [{ n: "marka_kod", k: "PK" }, { n: "marka_ad" }], rows: [["TYT", "Toyota"]] },
+              { name: "Arac", cols: [{ n: "plaka", k: "PK" }, { n: "sahip_ad" }, { n: "marka_kod", k: "FK" }], rows: [["34ABC10", "Mert Can", "TYT"]] },
+              { name: "ServisFisi", cols: [{ n: "fis_no", k: "PK" }, { n: "tarih" }, { n: "plaka", k: "FK" }], rows: [["F1", "2026-10-01", "34ABC10"]] },
+              { name: "Islem", cols: [{ n: "islem_kod", k: "PK" }, { n: "islem_ad" }, { n: "ucret" }], rows: [["IS1", "Yağ Değişim", "800"], ["IS2", "Fren Balata", "1500"]] },
+              { name: "FisDetay", cols: [{ n: "fis_no", k: "PKFK" }, { n: "islem_kod", k: "PKFK" }], rows: [["F1", "IS1"], ["F1", "IS2"]] }
+            ]
+          }
+        },
+
+        {
+          id: "p4",
+          level: "Soru P4 · Zor · 6 Tablo",
+          tag: "Görsel 3NF · Şube → İl Zinciri",
+          title: "Kargo Gönderi & Şube Takip",
+          desc: "30 puanlık klasik sınav seviyesi: 6 tabloyu doğru PK/FK bağlantılarıyla çiz.",
+          pool: ["gonderi_no", "tarih", "gonderen_id", "gonderen_ad", "sube_kod", "sube_ad", "il_kod", "il_ad", "tur_kod", "tur_ad", "adet"],
+          unf: {
+            note: "<code>paketler</code> çok değerli; gönderen, şube ve il bilgileri tekrar ediyor.",
+            tables: [
+              {
+                name: "Kargo_Ham",
+                cols: [{ n: "gonderi_no" }, { n: "tarih" }, { n: "gonderen_id" }, { n: "gonderen_ad" }, { n: "sube_kod" }, { n: "sube_ad" }, { n: "il_kod" }, { n: "il_ad" }, { n: "paketler", bad: true }],
+                rows: [
+                  ["G1", "2026-12-10", "GN1", "Kerem", "SB1", "Nilüfer", "16", "Bursa", "TK1-Elektronik(2), TK2-Kitap(1)"],
+                  ["G2", "2026-12-11", "GN1", "Kerem", "SB1", "Nilüfer", "16", "Bursa", "TK2-Kitap(3)"]
+                ]
+              }
+            ]
+          },
+          mcqs: [
+            {
+              q: "3NF'de Gonderi tablosunda il_kod sütunu bulunmalı mıdır?",
+              opts: ["Evet", "Hayır, sube_kod → il_kod zaten Sube tablosundadır", "il_ad ile birlikte bulunmalıdır"],
+              ans: 1,
+              exp: "Gonderi içinde il_kod bırakılırsa sube_kod → il_kod geçişli bağımlılığı devam eder."
+            },
+            {
+              q: "adet sütunu hangi tabloda yer alır?",
+              opts: ["PaketTuru", "Gonderi", "GonderiKalem (ara tablo)"],
+              ans: 2,
+              exp: "Adet hem gönderiye hem paket türüne bağlıdır → ara tabloda kalır."
+            }
+          ],
+          hints: [
+            "İpucu 1: 6 tablo → Gonderen, Il, Sube, Gonderi, PaketTuru, GonderiKalem.",
+            "İpucu 2: Sube içinde il_kod [FK]; Gonderi içinde gonderen_id [FK] ve sube_kod [FK] yer alır."
+          ],
+          expectedTables: [
+            { name: "Gonderen", cols: ["gonderen_id", "gonderen_ad"], pks: ["gonderen_id"], fks: [] },
+            { name: "Il", cols: ["il_kod", "il_ad"], pks: ["il_kod"], fks: [] },
+            { name: "Sube", cols: ["sube_kod", "sube_ad", "il_kod"], pks: ["sube_kod"], fks: ["il_kod"] },
+            { name: "Gonderi", cols: ["gonderi_no", "tarih", "gonderen_id", "sube_kod"], pks: ["gonderi_no"], fks: ["gonderen_id", "sube_kod"] },
+            { name: "PaketTuru", cols: ["tur_kod", "tur_ad"], pks: ["tur_kod"], fks: [] },
+            { name: "GonderiKalem", cols: ["gonderi_no", "tur_kod", "adet"], pks: ["gonderi_no", "tur_kod"], fks: ["gonderi_no", "tur_kod"] }
+          ],
+          nf1: {
+            note: "Paket türleri satırlara açıldı, <code>PK = (gonderi_no, tur_kod)</code>.",
+            tables: [{ name: "Kargo_1NF", cols: [{ n: "gonderi_no", k: "PK" }, { n: "tur_kod", k: "PK" }, { n: "tarih" }, { n: "gonderen_id" }, { n: "gonderen_ad" }, { n: "sube_kod" }, { n: "sube_ad" }, { n: "il_kod" }, { n: "il_ad" }, { n: "tur_ad" }, { n: "adet" }], rows: [["G1", "TK1", "2026-12-10", "GN1", "Kerem", "SB1", "Nilüfer", "16", "Bursa", "Elektronik", "2"]] }]
+          },
+          nf2: {
+            note: "Kısmi bağımlılıklar ayrıldı → <strong>3 tablo</strong>.",
+            tables: [
+              { name: "Gonderi_2NF", cols: [{ n: "gonderi_no", k: "PK" }, { n: "tarih" }, { n: "gonderen_id" }, { n: "gonderen_ad" }, { n: "sube_kod" }, { n: "sube_ad" }, { n: "il_kod" }, { n: "il_ad" }], rows: [["G1", "2026-12-10", "GN1", "Kerem", "SB1", "Nilüfer", "16", "Bursa"]] },
+              { name: "PaketTuru", cols: [{ n: "tur_kod", k: "PK" }, { n: "tur_ad" }], rows: [["TK1", "Elektronik"], ["TK2", "Kitap"]] },
+              { name: "GonderiKalem", cols: [{ n: "gonderi_no", k: "PKFK" }, { n: "tur_kod", k: "PKFK" }, { n: "adet" }], rows: [["G1", "TK1", "2"], ["G1", "TK2", "1"]] }
+            ]
+          },
+          nf3: {
+            note: "<code>Gonderen</code>, <code>Il</code> ve <code>Sube</code> ayrıldı → <strong>6 tablo</strong>.",
+            tables: [
+              { name: "Gonderen", cols: [{ n: "gonderen_id", k: "PK" }, { n: "gonderen_ad" }], rows: [["GN1", "Kerem"]] },
+              { name: "Il", cols: [{ n: "il_kod", k: "PK" }, { n: "il_ad" }], rows: [["16", "Bursa"]] },
+              { name: "Sube", cols: [{ n: "sube_kod", k: "PK" }, { n: "sube_ad" }, { n: "il_kod", k: "FK" }], rows: [["SB1", "Nilüfer", "16"]] },
+              { name: "Gonderi", cols: [{ n: "gonderi_no", k: "PK" }, { n: "tarih" }, { n: "gonderen_id", k: "FK" }, { n: "sube_kod", k: "FK" }], rows: [["G1", "2026-12-10", "GN1", "SB1"]] },
+              { name: "PaketTuru", cols: [{ n: "tur_kod", k: "PK" }, { n: "tur_ad" }], rows: [["TK1", "Elektronik"]] },
+              { name: "GonderiKalem", cols: [{ n: "gonderi_no", k: "PKFK" }, { n: "tur_kod", k: "PKFK" }, { n: "adet" }], rows: [["G1", "TK1", "2"]] }
+            ]
+          }
+        },
+
+        {
+          id: "p5",
+          level: "Soru P5 · Final Boss · 6 Tablo",
+          tag: "Görsel 3NF · Çift Zincir",
+          title: "Sinema Bilet Satış Sistemi",
+          desc: "İki farklı koldan geçişli bağımlılık: (Uyelik → Musteri → Satis) ve (Salon → Film → Bilet). Tüm 6 tabloyu çiz!",
+          pool: ["satis_no", "tarih", "musteri_id", "musteri_ad", "uyelik_kod", "uyelik_ad", "indirim_oran", "salon_kod", "salon_ad", "kapasite", "film_kod", "film_ad", "koltuk_no", "fiyat"],
+          unf: {
+            note: "<code>biletler</code> çok değerli; aynı satışta aynı film için 2 koltuk (<code>B4, B5</code>) alınabiliyor.",
+            tables: [
+              {
+                name: "Sinema_Ham",
+                cols: [{ n: "satis_no" }, { n: "tarih" }, { n: "musteri_id" }, { n: "musteri_ad" }, { n: "uyelik_kod" }, { n: "uyelik_ad" }, { n: "indirim_oran" }, { n: "biletler", bad: true }],
+                rows: [
+                  ["ST1", "2026-12-30", "M1", "Elif", "GLD", "Altın", "20", "F1-Interstellar(S1:Salon A,120)-B4(200), F1-Interstellar(S1:Salon A,120)-B5(200)"],
+                  ["ST2", "2026-12-31", "M2", "Arda", "OGR", "Öğrenci", "30", "F2-Dune(S2:Salon B,80)-C2(180)"]
+                ]
+              }
+            ]
+          },
+          mcqs: [
+            {
+              q: "ST1 satışında F1 filmi için B4 ve B5 koltukları alındıysa Bilet PK'si hangisidir?",
+              opts: ["(satis_no, film_kod)", "(satis_no, koltuk_no)", "(film_kod, salon_kod)"],
+              ans: 1,
+              exp: "Aynı satışta F1 iki kez geçtiği için satırı (satis_no, koltuk_no) ayırt eder."
+            },
+            {
+              q: "Film tablosunda hangi FK sütunu bulunur?",
+              opts: ["salon_kod [FK]", "uyelik_kod [FK]", "koltuk_no [FK]"],
+              ans: 0,
+              exp: "Salon bilgisi film_kod → salon_kod → salon_ad, kapasite zincirini kırmak için Salon tablosuna ayrılır."
+            }
+          ],
+          hints: [
+            "İpucu 1: 1. kol: Uyelik → Musteri → Satis. 2. kol: Salon → Film. En son Bilet.",
+            "İpucu 2: Bilet(satis_no [PK·FK], koltuk_no [PK], film_kod [FK], fiyat) şeklinde çizilir."
+          ],
+          expectedTables: [
+            { name: "Uyelik", cols: ["uyelik_kod", "uyelik_ad", "indirim_oran"], pks: ["uyelik_kod"], fks: [] },
+            { name: "Musteri", cols: ["musteri_id", "musteri_ad", "uyelik_kod"], pks: ["musteri_id"], fks: ["uyelik_kod"] },
+            { name: "Satis", cols: ["satis_no", "tarih", "musteri_id"], pks: ["satis_no"], fks: ["musteri_id"] },
+            { name: "Salon", cols: ["salon_kod", "salon_ad", "kapasite"], pks: ["salon_kod"], fks: [] },
+            { name: "Film", cols: ["film_kod", "film_ad", "salon_kod"], pks: ["film_kod"], fks: ["salon_kod"] },
+            { name: "Bilet", cols: ["satis_no", "koltuk_no", "film_kod", "fiyat"], pks: ["satis_no", "koltuk_no"], fks: ["satis_no", "film_kod"] }
+          ],
+          nf1: {
+            note: "Her bilet satırlara açıldı, <code>PK = (satis_no, koltuk_no)</code>.",
+            tables: [{ name: "Sinema_1NF", cols: [{ n: "satis_no", k: "PK" }, { n: "koltuk_no", k: "PK" }, { n: "tarih" }, { n: "musteri_id" }, { n: "musteri_ad" }, { n: "uyelik_kod" }, { n: "uyelik_ad" }, { n: "indirim_oran" }, { n: "film_kod" }, { n: "film_ad" }, { n: "salon_kod" }, { n: "salon_ad" }, { n: "kapasite" }, { n: "fiyat" }], rows: [["ST1", "B4", "2026-12-30", "M1", "Elif", "GLD", "Altın", "20", "F1", "Interstellar", "S1", "Salon A", "120", "200"]] }]
+          },
+          nf2: {
+            note: "<code>Satis_2NF</code> ayrıldı; <code>Bilet_2NF</code> içinde bilet/film bilgisi kaldı.",
+            tables: [
+              { name: "Satis_2NF", cols: [{ n: "satis_no", k: "PK" }, { n: "tarih" }, { n: "musteri_id" }, { n: "musteri_ad" }, { n: "uyelik_kod" }, { n: "uyelik_ad" }, { n: "indirim_oran" }], rows: [["ST1", "2026-12-30", "M1", "Elif", "GLD", "Altın", "20"]] },
+              { name: "Bilet_2NF", cols: [{ n: "satis_no", k: "PKFK" }, { n: "koltuk_no", k: "PK" }, { n: "film_kod" }, { n: "film_ad" }, { n: "salon_kod" }, { n: "salon_ad" }, { n: "kapasite" }, { n: "fiyat" }], rows: [["ST1", "B4", "F1", "Interstellar", "S1", "Salon A", "120", "200"]] }
+            ]
+          },
+          nf3: {
+            note: "İki koldan tüm geçişli bağımlılıklar ayrıldı → <strong>6 tablo</strong>.",
+            tables: [
+              { name: "Uyelik", cols: [{ n: "uyelik_kod", k: "PK" }, { n: "uyelik_ad" }, { n: "indirim_oran" }], rows: [["GLD", "Altın", "20"]] },
+              { name: "Musteri", cols: [{ n: "musteri_id", k: "PK" }, { n: "musteri_ad" }, { n: "uyelik_kod", k: "FK" }], rows: [["M1", "Elif", "GLD"]] },
+              { name: "Satis", cols: [{ n: "satis_no", k: "PK" }, { n: "tarih" }, { n: "musteri_id", k: "FK" }], rows: [["ST1", "2026-12-30", "M1"]] },
+              { name: "Salon", cols: [{ n: "salon_kod", k: "PK" }, { n: "salon_ad" }, { n: "kapasite" }], rows: [["S1", "Salon A", "120"]] },
+              { name: "Film", cols: [{ n: "film_kod", k: "PK" }, { n: "film_ad" }, { n: "salon_kod", k: "FK" }], rows: [["F1", "Interstellar", "S1"]] },
+              { name: "Bilet", cols: [{ n: "satis_no", k: "PKFK" }, { n: "koltuk_no", k: "PK" }, { n: "film_kod", k: "FK" }, { n: "fiyat" }], rows: [["ST1", "B4", "F1", "200"]] }
+            ]
+          }
+        }
+      ];
+
+      const defaultState = () => ({
+        tab: "solved",
+        done: {},
+        stepMode: false,
+        revealed: {},
+        pDone: {},
+        pBoards: {},
+        pEval: {},
+        pMcq: {}
+      });
+      function loadState() {
+        try { return Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")); }
+        catch { return defaultState(); }
+      }
+      let state = loadState();
+      try {
+        const qp = new URLSearchParams(window.location.search).get("tab");
+        if (qp === "solved" || qp === "practice") state.tab = qp;
+      } catch { /* ignore */ }
+      const pHintLvl = {};
+      const pSolOpen = {};
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* ignore */ }
+      }
+
+      function ensureBoard(pid) {
+        if (!state.pBoards[pid] || !Array.isArray(state.pBoards[pid].tables) || !state.pBoards[pid].tables.length) {
+          state.pBoards[pid] = {
+            nextId: 2,
+            activeId: 1,
+            tables: [{ id: 1, name: "Tablo 1", cols: [] }]
+          };
+        }
+        const b = state.pBoards[pid];
+        if (!b.tables.some((t) => t.id === b.activeId)) b.activeId = b.tables[0].id;
+        return b;
+      }
+
+      const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const normCol = (s) => String(s ?? "").trim().toLowerCase();
+
+      function highlightSql(raw) {
+        const re = /(--.*$)|('(?:\\.|[^'\\])*')|\b(CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|ON|DELETE|CASCADE|NOT|NULL|CHECK|BETWEEN|AND|SELECT|FROM|INNER|LEFT|JOIN|WHERE|IS|AS|INT|DATE|VARCHAR|DECIMAL)\b|\b(\d+(?:\.\d+)?)\b/g;
+        return String(raw || "").split("\n").map((ln) => {
+          let out = "", last = 0, m;
+          while ((m = re.exec(ln)) !== null) {
+            if (m.index > last) out += esc(ln.slice(last, m.index));
+            const t = esc(m[0]);
+            if (m[1]) out += `<span class="tk-cm">${t}</span>`;
+            else if (m[2]) out += `<span class="tk-str">${t}</span>`;
+            else if (m[3]) out += `<span class="tk-kw">${t}</span>`;
+            else if (m[4]) out += `<span class="tk-num">${t}</span>`;
+            last = re.lastIndex;
+          }
+          if (last < ln.length) out += esc(ln.slice(last));
+          return out;
+        }).join("\n");
+      }
+
+      function evaluateBoard(pid) {
+        const p = PRACTICE_CASES.find((x) => x.id === pid);
+        if (!p) return;
+        const b = ensureBoard(pid);
+        const userTables = b.tables.filter((t) => t.cols.length > 0);
+        const exp = p.expectedTables;
+
+        // Build pairwise Jaccard similarity for greedy 1-to-1 matching (name-independent!)
+        const pairs = [];
+        exp.forEach((et, ei) => {
+          const eSet = new Set(et.cols.map(normCol));
+          userTables.forEach((ut, ui) => {
+            const uSet = new Set(ut.cols.map((c) => normCol(c.name)));
+            let inter = 0;
+            eSet.forEach((c) => { if (uSet.has(c)) inter++; });
+            const union = new Set([...eSet, ...uSet]).size || 1;
+            pairs.push({ ei, ui, score: inter / union, inter });
+          });
+        });
+        pairs.sort((a, b) => b.score - a.score || b.inter - a.inter);
+
+        const matchedE = {};
+        const matchedU = {};
+        pairs.forEach((pr) => {
+          if (matchedE[pr.ei] !== undefined || matchedU[pr.ui] !== undefined) return;
+          if (pr.inter === 0) return;
+          matchedE[pr.ei] = pr.ui;
+          matchedU[pr.ui] = pr.ei;
+        });
+
+        const items = [];
+        let okCount = 0;
+
+        exp.forEach((et, ei) => {
+          const ui = matchedE[ei];
+          if (ui === undefined) {
+            items.push({ ok: false, title: `Eksik Tablo: ${et.name}`, detail: `Beklenen sütunlar: ${et.cols.join(", ")}` });
+            return;
+          }
+          const ut = userTables[ui];
+          const uNames = ut.cols.map((c) => normCol(c.name));
+          const eNames = et.cols.map(normCol);
+          const missingCols = eNames.filter((c) => !uNames.includes(c));
+          const extraCols = uNames.filter((c) => !eNames.includes(c));
+
+          const uPks = ut.cols.filter((c) => c.pk).map((c) => normCol(c.name));
+          const ePks = et.pks.map(normCol);
+          const missPk = ePks.filter((c) => !uPks.includes(c));
+          const extraPk = uPks.filter((c) => !ePks.includes(c));
+
+          const uFks = ut.cols.filter((c) => c.fk).map((c) => normCol(c.name));
+          const eFks = et.fks.map(normCol);
+          const missFk = eFks.filter((c) => !uFks.includes(c));
+          const extraFk = uFks.filter((c) => !eFks.includes(c));
+
+          const problems = [];
+          if (missingCols.length) problems.push(`Eksik sütun: ${missingCols.join(", ")}`);
+          if (extraCols.length) problems.push(`Fazla/ayrılması gereken sütun: ${extraCols.join(", ")}`);
+          if (missPk.length) problems.push(`PK işaretlenmemiş: ${missPk.join(", ")}`);
+          if (extraPk.length) problems.push(`Fazladan PK: ${extraPk.join(", ")}`);
+          if (missFk.length) problems.push(`FK işaretlenmemiş: ${missFk.join(", ")}`);
+          if (extraFk.length) problems.push(`Fazladan FK: ${extraFk.join(", ")}`);
+
+          if (problems.length === 0) {
+            okCount++;
+            items.push({ ok: true, title: `${ut.name} (≡ ${et.name}) — Tam 3NF!`, detail: `Sütunlar ve PK/FK rozetleri kusursuz.` });
+          } else {
+            items.push({ ok: false, title: `${ut.name} (≈ ${et.name})`, detail: problems.join(" · ") });
+          }
+        });
+
+        const extraUserTables = userTables.filter((_, ui) => matchedU[ui] === undefined);
+        extraUserTables.forEach((ut) => {
+          items.push({ ok: false, title: `Fazladan Tablo: ${ut.name}`, detail: `Bu soruda ${exp.length} tablo yeterlidir; sütunlarını kontrol et.` });
+        });
+
+        const perfect = okCount === exp.length && extraUserTables.length === 0;
+        state.pEval[pid] = { okCount, total: exp.length, extraCount: extraUserTables.length, items, perfect };
+        if (perfect) state.pDone[pid] = true;
+        saveState();
+        render();
+        if (perfect) showToast(`🏆 ${pid.toUpperCase()} Kusursuz 3NF (${okCount}/${exp.length} tablo)!`);
+        else showToast(`📊 ${okCount}/${exp.length} tablo tam eşleşti`);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      async function copyText(text) {
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast("📋 SQL kodu kopyalandı!");
+      }
+
+      function renderKeyBadge(k) {
+        if (k === "PK") return `<span class="k-pk">PK</span>`;
+        if (k === "FK") return `<span class="k-fk">FK</span>`;
+        if (k === "PKFK") return `<span class="k-pkfk">PK·FK</span>`;
+        return "";
+      }
+
+      function renderTables(tables) {
+        return `<div class="tables-grid">${tables.map((t) => `
+          <div class="tbl-card">
+            <div class="tbl-title"><span>${esc(t.name)}</span><span style="color:var(--muted);font-weight:500">${t.rows.length} örnek satır</span></div>
+            <div class="tbl-scroll">
+              <table class="data-tbl">
+                <thead><tr>${t.cols.map((c) => `<th>${esc(c.n)}${renderKeyBadge(c.k)}</th>`).join("")}</tr></thead>
+                <tbody>
+                  ${t.rows.map((r) => `<tr>${r.map((val, ci) => `<td class="${t.cols[ci].bad ? "bad-cell" : ""}">${esc(val)}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`).join("")}</div>`;
+      }
+
+      function isStageOpen(caseId, idx) {
+        if (!state.stepMode || idx === 0) return true;
+        return (state.revealed[caseId] || 0) >= idx;
+      }
+
+      function renderStage(caseId, idx, cls, label, data) {
+        if (!isStageOpen(caseId, idx)) {
+          const prevOk = isStageOpen(caseId, idx - 1);
+          if (!prevOk) return "";
+          return `<button type="button" class="btn btn-primary stage-reveal-btn" data-reveal="${caseId}" data-idx="${idx}">👁️ ${esc(label)} Adımını Aç →</button>`;
+        }
+        return `
+          <div class="stage-block ${cls}">
+            <div class="stage-head">
+              <span class="stage-title">${esc(label)}</span>
+              ${data.tables ? `<span class="badge">${data.tables.length} tablo</span>` : ""}
+            </div>
+            <p class="stage-note">${data.note}</p>
+            ${renderTables(data.tables)}
+            ${data.fds?.length ? `<div class="fd-box"><strong>Bağımlılıklar / Not:</strong><ul>${data.fds.map((f) => `<li>${f}</li>`).join("")}</ul></div>` : ""}
+            ${data.trap ? `<div class="trap-box"><strong>⚠️ Sınav Tuzağı:</strong> ${data.trap}</div>` : ""}
+          </div>`;
+      }
+
+      function renderPracticeCard(p) {
+        const done = !!state.pDone[p.id];
+        const hintsOpen = pHintLvl[p.id] || 0;
+        const solOpen = !!pSolOpen[p.id];
+        const letters = ["A", "B", "C"];
+        const board = ensureBoard(p.id);
+        const activeTbl = board.tables.find((t) => t.id === board.activeId) || board.tables[0];
+        const ev = state.pEval[p.id];
+
+        // Track which pool columns are already used in at least one table
+        const usedCols = new Set();
+        board.tables.forEach((t) => t.cols.forEach((c) => usedCols.add(normCol(c.name))));
+
+        const poolHtml = p.pool.map((col) => {
+          const used = usedCols.has(normCol(col));
+          return `<button type="button" class="pool-chip ${used ? "used" : ""}" data-add-col="${p.id}" data-col="${esc(col)}" title="Seçili tabloya (${esc(activeTbl.name)}) ekle">${used ? "✓ " : "+ "}${esc(col)}</button>`;
+        }).join("");
+
+        const tablesHtml = board.tables.map((t) => {
+          const isActive = t.id === board.activeId;
+          const colsHtml = t.cols.length
+            ? t.cols.map((c, ci) => `
+                <div class="build-col-row">
+                  <span class="build-col-name">${esc(c.name)}${c.pk && c.fk ? ' <span class="k-pkfk">PK·FK</span>' : c.pk ? ' <span class="k-pk">PK</span>' : c.fk ? ' <span class="k-fk">FK</span>' : ""}</span>
+                  <span class="build-col-btns">
+                    <button type="button" class="kf-btn ${c.pk ? "on-pk" : ""}" data-tog-kf="${p.id}" data-tid="${t.id}" data-ci="${ci}" data-kind="pk" title="Birincil Anahtar (PK)">PK</button>
+                    <button type="button" class="kf-btn ${c.fk ? "on-fk" : ""}" data-tog-kf="${p.id}" data-tid="${t.id}" data-ci="${ci}" data-kind="fk" title="Yabancı Anahtar (FK)">FK</button>
+                    <button type="button" class="kf-del" data-del-col="${p.id}" data-tid="${t.id}" data-ci="${ci}" title="Sütunu kaldır">×</button>
+                  </span>
+                </div>`).join("")
+            : `<div class="build-empty">Bu tablo boş — üstteki sütunlara tıkla!</div>`;
+
+          return `
+            <div class="build-tbl ${isActive ? "active-tbl" : ""}" data-tbl-card="${p.id}:${t.id}">
+              <div class="build-tbl-head">
+                <input type="text" class="build-tbl-name" value="${esc(t.name)}" data-tbl-name="${p.id}" data-tid="${t.id}" aria-label="Tablo adı" />
+                <button type="button" class="active-tag" data-sel-tbl="${p.id}" data-tid="${t.id}">${isActive ? "● Aktif" : "Seç"}</button>
+                <button type="button" class="kf-del" data-del-tbl="${p.id}" data-tid="${t.id}" title="Tabloyu sil">✕</button>
+              </div>
+              <div class="build-cols">${colsHtml}</div>
+              <div class="build-custom-row">
+                <input type="text" class="build-custom-in" id="cust_${p.id}_${t.id}" placeholder="Özel sütun yaz..." />
+                <button type="button" class="btn btn-sm" data-add-custom="${p.id}" data-tid="${t.id}">+ Ekle</button>
+              </div>
+            </div>`;
+        }).join("");
+
+        const mcqsHtml = p.mcqs.map((m, mi) => {
+          const key = `${p.id}_m${mi}`;
+          const picked = state.pMcq[key];
+          const answered = picked !== undefined;
+          const ok = picked === m.ans;
+          return `
+            <div class="mcq-box">
+              <p class="mcq-q">❓ Kontrol ${mi + 1}: ${esc(m.q)}</p>
+              <div class="mcq-opts">
+                ${m.opts.map((opt, oi) => {
+                  let cls = "";
+                  if (answered) {
+                    if (oi === m.ans) cls = "ok";
+                    else if (oi === picked) cls = "bad";
+                  }
+                  return `<button type="button" class="mcq-opt ${cls}" data-mcq="${key}" data-oi="${oi}"><span class="mcq-opt-l">${letters[oi]}</span><span>${esc(opt)}</span></button>`;
+                }).join("")}
+              </div>
+              ${answered ? `<div class="mcq-exp ${ok ? "ok" : "bad"}"><strong>${ok ? "✓ Doğru!" : "✗ Doğrusu " + letters[m.ans] + ":"}</strong> ${esc(m.exp)}</div>` : ""}
+            </div>`;
+        }).join("");
+
+        const evalHtml = ev
+          ? `<div class="eval-box ${ev.perfect ? "perfect" : ""}">
+               <div class="eval-head">
+                 <span>${ev.perfect ? "🏆 Kusursuz 3NF! Tüm Tablolar ve PK/FK Rozetleri Doğru" : `📊 Sonuç: ${ev.okCount} / ${ev.total} tablo tam eşleşti`}</span>
+               </div>
+               <ul class="eval-list">
+                 ${ev.items.map((it) => `<li class="${it.ok ? "pass" : "miss"}">${it.ok ? "✓" : "✗"} <strong>${esc(it.title)}</strong><div class="eval-sub">${esc(it.detail)}</div></li>`).join("")}
+               </ul>
+             </div>`
+          : "";
+
+        const hintsHtml = p.hints.slice(0, hintsOpen).map((h) => `<div class="hint-box">💡 ${esc(h)}</div>`).join("");
+
+        const solHtml = solOpen
+          ? `<div style="margin-top:12px">
+               <div class="stage-block s-1nf"><div class="stage-head"><span class="stage-title">1NF Tabloları</span></div><p class="stage-note">${p.nf1.note}</p>${renderTables(p.nf1.tables)}</div>
+               <div class="stage-block s-2nf"><div class="stage-head"><span class="stage-title">2NF Tabloları</span></div><p class="stage-note">${p.nf2.note}</p>${renderTables(p.nf2.tables)}</div>
+               <div class="stage-block s-3nf"><div class="stage-head"><span class="stage-title">3NF Final Tabloları</span><span class="badge ok">${p.nf3.tables.length} tablo</span></div><p class="stage-note">${p.nf3.note}</p>${renderTables(p.nf3.tables)}</div>
+             </div>`
+          : "";
+
+        return `
+          <article class="case-card ${done ? "done-card" : ""}" id="${p.id}">
+            <div class="case-head">
+              <div>
+                <div class="badge-row">
+                  <span class="badge violet">${esc(p.level)}</span>
+                  <span class="badge warn">${esc(p.tag)}</span>
+                  ${done ? '<span class="badge ok">✓ Çözüldü</span>' : ""}
+                </div>
+                <h3>${esc(p.title)}</h3>
+              </div>
+              <button type="button" class="btn ${done ? "btn-emerald" : ""}" data-pdone="${p.id}">
+                ${done ? "✓ Çözdüm" : "○ Çözdüm İşaretle"}
+              </button>
+            </div>
+            <p class="case-desc">${esc(p.desc)}</p>
+
+            <div class="stage-block s-unf">
+              <div class="stage-head"><span class="stage-title">0. Verilen Ham Tablo (UNF)</span></div>
+              <p class="stage-note">${p.unf.note}</p>
+              ${renderTables(p.unf.tables)}
+            </div>
+
+            <div class="builder-toolbar">
+              <div>
+                <strong style="font-size:13.2px;color:#7dd3fc">🧱 Görsel 3NF Tablo Çizicin</strong>
+                <span style="font-size:12px;color:var(--muted);margin-left:8px">Şu an aktif: <strong>${esc(activeTbl.name)}</strong> (çipe tıkla → bu tabloya eklenir)</span>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary btn-sm" data-add-tbl="${p.id}">+ Yeni Tablo Ekle</button>
+                <button type="button" class="btn btn-danger btn-sm" data-clear-board="${p.id}">↺ Çizimi Temizle</button>
+              </div>
+            </div>
+
+            <div class="col-pool-wrap">
+              <span class="col-pool-label">Sütun Havuzu — Seçili tabloya eklemek için tıkla (FK için aynı sütunu birden fazla tabloya ekleyebilirsin!):</span>
+              <div class="col-pool">${poolHtml}</div>
+            </div>
+
+            <div class="builder-grid">${tablesHtml}</div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-emerald" data-pcheck="${p.id}">▶ Çizdiğim 3NF Tablolarını Kontrol Et</button>
+              <button type="button" class="btn btn-amber" data-phint="${p.id}" ${hintsOpen >= p.hints.length ? "disabled" : ""}>💡 İpucu Göster (${hintsOpen}/${p.hints.length})</button>
+              <button type="button" class="btn btn-primary" data-psol="${p.id}">${solOpen ? "🙈 Çözümü Gizle" : "👁️ 1NF → 2NF → 3NF Tablo Çözümünü Göster"}</button>
+            </div>
+            ${evalHtml}
+            ${hintsHtml}
+            ${solHtml}
+
+            <div class="mcq-grid">${mcqsHtml}</div>
+          </article>`;
+      }
+
+      function render() {
+        const doneCount = CASES.filter((c) => state.done[c.id]).length;
+        const pDoneCount = PRACTICE_CASES.filter((p) => state.pDone[p.id]).length;
+        document.getElementById("progPill").textContent = `Örnek ${doneCount}/${CASES.length} · Çözülen ${pDoneCount}/${PRACTICE_CASES.length}`;
+
+        document.querySelectorAll("#tabBar .tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === state.tab);
+        });
+
+        const mBtn = document.getElementById("modeToggleBtn");
+        mBtn.style.display = state.tab === "solved" ? "" : "none";
+        mBtn.textContent = state.stepMode ? "👁️ Tüm Adımları Göster" : "🧪 Adım Adım Test Moduna Geç";
+        mBtn.className = state.stepMode ? "btn btn-primary" : "btn btn-amber";
+
+        if (state.tab === "practice") {
+          document.getElementById("jumpStrip").innerHTML = PRACTICE_CASES.map((p, i) => {
+            const d = !!state.pDone[p.id];
+            return `<a class="jump-chip ${d ? "done" : ""}" href="#${p.id}">${d ? "✓ " : ""}P${i + 1}. ${esc(p.title)}</a>`;
+          }).join("");
+          document.getElementById("casesContainer").innerHTML = PRACTICE_CASES.map(renderPracticeCard).join("");
+          return;
+        }
+
+        document.getElementById("jumpStrip").innerHTML = CASES.map((c, i) => {
+          const d = !!state.done[c.id];
+          return `<a class="jump-chip ${d ? "done" : ""}" href="#${c.id}">${d ? "✓ " : ""}${i + 1}. ${esc(c.title)}</a>`;
+        }).join("");
+
+        document.getElementById("casesContainer").innerHTML = CASES.map((c) => {
+          const d = !!state.done[c.id];
+          const sqlOpen = isStageOpen(c.id, 4);
+          const sqlPrevOpen = isStageOpen(c.id, 3);
+          const sqlHtml = sqlOpen
+            ? `<div class="stage-block s-sql">
+                 <div class="stage-head">
+                   <span class="stage-title">🗄️ 3NF MySQL CREATE TABLE &amp; Kayıpsız INNER JOIN Kanıtı</span>
+                   <button type="button" class="btn btn-sm" data-copy="${c.id}">📋 SQL Kopyala</button>
+                 </div>
+                 <div class="code-wrap">
+                   <div class="code-bar"><span>MySQL 8 · ${esc(c.id.toUpperCase())}</span><span>Kayıpsız 3NF · JOIN &amp; WHERE</span></div>
+                   <pre class="code-pre"><code>${highlightSql(c.sql)}</code></pre>
+                 </div>
+               </div>`
+            : (sqlPrevOpen ? `<button type="button" class="btn btn-primary stage-reveal-btn" data-reveal="${c.id}" data-idx="4">👁️ 3NF MySQL &amp; Kayıpsız JOIN SQL'ini Aç →</button>` : "");
+
+          return `
+            <article class="case-card ${d ? "done-card" : ""}" id="${c.id}">
+              <div class="case-head">
+                <div>
+                  <div class="badge-row">
+                    <span class="badge sky">${esc(c.level)}</span>
+                    <span class="badge warn">${esc(c.tag)}</span>
+                    ${d ? '<span class="badge ok">✓ Anlaşıldı</span>' : ""}
+                  </div>
+                  <h3>${esc(c.title)}</h3>
+                </div>
+                <button type="button" class="btn ${d ? "btn-emerald" : ""}" data-done="${c.id}">
+                  ${d ? "✓ Anladım" : "○ Anladım İşaretle"}
+                </button>
+              </div>
+              <p class="case-desc">${esc(c.desc)}</p>
+
+              ${renderStage(c.id, 0, "s-unf", "0. Başlangıç (UNF · Ham Tablo)", c.unf)}
+              ${renderStage(c.id, 1, "s-1nf", "1. Aşama · 1NF (Atomik Değer & PK)", c.nf1)}
+              ${renderStage(c.id, 2, "s-2nf", "2. Aşama · 2NF (Kısmi Bağımlılık Temizliği)", c.nf2)}
+              ${renderStage(c.id, 3, "s-3nf", "3. Aşama · 3NF (Geçişli Bağımlılık Temizliği)", c.nf3)}
+              ${sqlHtml}
+            </article>`;
+        }).join("");
+      }
+
+      document.getElementById("tabBar").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-tab]");
+        if (!b) return;
+        state.tab = b.dataset.tab;
+        saveState();
+        render();
+      });
+
+      document.getElementById("modeToggleBtn").addEventListener("click", () => {
+        state.stepMode = !state.stepMode;
+        if (state.stepMode) state.revealed = {};
+        saveState();
+        render();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (!confirm("Tüm normalizasyon ilerlemen ve çizdiğin tablolar sıfırlansın mı?")) return;
+        state = defaultState();
+        saveState();
+        render();
+        showToast("↺ İlerleme sıfırlandı.");
+      });
+
+      document.getElementById("casesContainer").addEventListener("input", (e) => {
+        const nm = e.target.closest("[data-tbl-name]");
+        if (nm) {
+          const b = ensureBoard(nm.dataset.tblName);
+          const t = b.tables.find((x) => x.id === Number(nm.dataset.tid));
+          if (t) {
+            t.name = nm.value;
+            saveState();
+          }
+        }
+      });
+
+      document.getElementById("casesContainer").addEventListener("click", (e) => {
+        // Table builder actions
+        const addTbl = e.target.closest("[data-add-tbl]");
+        if (addTbl) {
+          const b = ensureBoard(addTbl.dataset.addTbl);
+          const nid = b.nextId++;
+          b.tables.push({ id: nid, name: `Tablo ${nid}`, cols: [] });
+          b.activeId = nid;
+          saveState();
+          render();
+          return;
+        }
+        const selTbl = e.target.closest("[data-sel-tbl]");
+        if (selTbl) {
+          const b = ensureBoard(selTbl.dataset.selTbl);
+          b.activeId = Number(selTbl.dataset.tid);
+          saveState();
+          render();
+          return;
+        }
+        const delTbl = e.target.closest("[data-del-tbl]");
+        if (delTbl) {
+          const pid = delTbl.dataset.delTbl;
+          const b = ensureBoard(pid);
+          if (b.tables.length <= 1) {
+            b.tables[0].cols = [];
+          } else {
+            b.tables = b.tables.filter((x) => x.id !== Number(delTbl.dataset.tid));
+            if (!b.tables.some((x) => x.id === b.activeId)) b.activeId = b.tables[0].id;
+          }
+          saveState();
+          render();
+          return;
+        }
+        const addCol = e.target.closest("[data-add-col]");
+        if (addCol) {
+          const b = ensureBoard(addCol.dataset.addCol);
+          const t = b.tables.find((x) => x.id === b.activeId) || b.tables[0];
+          const cname = addCol.dataset.col;
+          if (!t.cols.some((c) => normCol(c.name) === normCol(cname))) {
+            t.cols.push({ name: cname, pk: false, fk: false });
+            saveState();
+            render();
+          } else {
+            showToast(`"${cname}" zaten ${t.name} tablosunda var.`);
+          }
+          return;
+        }
+        const addCust = e.target.closest("[data-add-custom]");
+        if (addCust) {
+          const pid = addCust.dataset.addCustom;
+          const tid = Number(addCust.dataset.tid);
+          const inp = document.getElementById(`cust_${pid}_${tid}`);
+          const cname = (inp?.value || "").trim();
+          if (!cname) return;
+          const b = ensureBoard(pid);
+          const t = b.tables.find((x) => x.id === tid);
+          if (t && !t.cols.some((c) => normCol(c.name) === normCol(cname))) {
+            t.cols.push({ name: cname, pk: false, fk: false });
+            saveState();
+            render();
+          }
+          return;
+        }
+        const togKf = e.target.closest("[data-tog-kf]");
+        if (togKf) {
+          const b = ensureBoard(togKf.dataset.togKf);
+          const t = b.tables.find((x) => x.id === Number(togKf.dataset.tid));
+          const col = t?.cols[Number(togKf.dataset.ci)];
+          if (col) {
+            col[togKf.dataset.kind] = !col[togKf.dataset.kind];
+            saveState();
+            render();
+          }
+          return;
+        }
+        const delCol = e.target.closest("[data-del-col]");
+        if (delCol) {
+          const b = ensureBoard(delCol.dataset.delCol);
+          const t = b.tables.find((x) => x.id === Number(delCol.dataset.tid));
+          if (t) {
+            t.cols.splice(Number(delCol.dataset.ci), 1);
+            saveState();
+            render();
+          }
+          return;
+        }
+        const clr = e.target.closest("[data-clear-board]");
+        if (clr) {
+          const pid = clr.dataset.clearBoard;
+          state.pBoards[pid] = { nextId: 2, activeId: 1, tables: [{ id: 1, name: "Tablo 1", cols: [] }] };
+          delete state.pEval[pid];
+          saveState();
+          render();
+          showToast("↺ Çizim temizlendi.");
+          return;
+        }
+        const chk = e.target.closest("[data-pcheck]");
+        if (chk) { evaluateBoard(chk.dataset.pcheck); return; }
+
+        const mcq = e.target.closest("[data-mcq]");
+        if (mcq) {
+          state.pMcq[mcq.dataset.mcq] = Number(mcq.dataset.oi);
+          saveState();
+          render();
+          return;
+        }
+        const ph = e.target.closest("[data-phint]");
+        if (ph) {
+          const id = ph.dataset.phint;
+          const obj = PRACTICE_CASES.find((x) => x.id === id);
+          if (obj) pHintLvl[id] = Math.min(obj.hints.length, (pHintLvl[id] || 0) + 1);
+          render();
+          return;
+        }
+        const ps = e.target.closest("[data-psol]");
+        if (ps) {
+          const id = ps.dataset.psol;
+          pSolOpen[id] = !pSolOpen[id];
+          render();
+          return;
+        }
+        const pd = e.target.closest("[data-pdone]");
+        if (pd) {
+          const id = pd.dataset.pdone;
+          state.pDone[id] = !state.pDone[id];
+          saveState();
+          render();
+          return;
+        }
+        const rev = e.target.closest("[data-reveal]");
+        if (rev) {
+          state.revealed[rev.dataset.reveal] = Number(rev.dataset.idx);
+          saveState();
+          render();
+          return;
+        }
+        const dn = e.target.closest("[data-done]");
+        if (dn) {
+          const id = dn.dataset.done;
+          state.done[id] = !state.done[id];
+          saveState();
+          render();
+          return;
+        }
+        const cp = e.target.closest("[data-copy]");
+        if (cp) {
+          const c = CASES.find((x) => x.id === cp.dataset.copy);
+          if (c) copyText(c.sql);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

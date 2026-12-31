@@ -744,7 +744,10 @@
                </div>`
             : c.id === "vt1"
             ? `<div class="arduino-lab-cta-row">
-                 <a href="vt_lab.html" class="arduino-lab-cta cta-primary">🗄️ SQL & 3NF Sanal Lab (1–15) →</a>
+                 <a href="vt_normalizasyon.html" class="arduino-lab-cta cta-primary">📐 Normalizasyon (5+5) →</a>
+                 <a href="vt_chen_notasyonu.html" class="arduino-lab-cta">🔷 Chen Sembolleri →</a>
+                 <a href="vt_sql_kaliplari.html" class="arduino-lab-cta">🧾 SQL Kalıpları (7 Banko) →</a>
+                 <a href="vt_lab.html" class="arduino-lab-cta">🗄️ SQL & 3NF Sanal Lab (1–15) →</a>
                </div>`
             : ""
         }
